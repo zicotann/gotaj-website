@@ -1,0 +1,281 @@
+---
+import GlobalNetwork from './GlobalNetwork.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import Ticks from './Ticks.astro';
+
+const facts = [
+  { lead: 'What we make:', text: 'ceramic formers for surgical, examination, industrial / PPE, house and PVC / vinyl gloves, plus custom shapes.' },
+  { lead: 'Where we are:', text: 'Selangor, Malaysia.', gap: 'confirm Klang and Kapar addresses' },
+  { lead: 'When we started:', text: '2000.', gap: 'confirm year, the current site says 2000 and 2001' },
+  { lead: 'How we work:', text: 'from a drawing or the former you use now, with a sample approved before mass production.' },
+];
+
+const steps = [
+  { title: 'Forming', text: 'Each former is shaped to the drawing or to the former the buyer uses now.', tag: 'sample', photo: 'Former being formed' },
+  { title: 'Coating', text: 'The former is dipped to build one even coating layer.', tag: 'sample', photo: 'Former being dipped, coating evenness' },
+  { title: 'Checking', text: 'Formers are inspected before packing.', tag: 'gap: describe the checks', photo: 'Former being checked' },
+  { title: 'Packing', text: 'Approved formers are packed for export.', tag: 'gap: packing and shipping details', photo: 'Formers packed for export' },
+];
+
+const journey = [
+  { date: '10 August 2000', text: 'Gotaj Ceramics Sdn. Bhd. was formed.' },
+  { date: 'June 2001', text: 'Operations commenced.' },
+  { date: '2010', text: 'Shifted into new factory at Klang, Selangor.' },
+  { date: '2011', text: 'Expanded into international markets.' },
+  { date: '2017', text: 'Developed new patterned former, “Birkin former”, for better grip.' },
+  { date: '2019', text: 'Officially launched coloured formers / moulds to improve efficiency and vastly reduce cost of rework and replacement of formers.' },
+  { date: 'July 2020', text: 'Gotaj Ceramics (Kapar) Sdn. Bhd. (Plant 2) was established to fulfil our esteemed clients’ demand.' },
+];
+---
+
+<section class="ab section">
+  <div class="container ab__split">
+    <div class="ab__copy">
+      <p class="eyebrow">At a glance</p>
+      <h2 class="h2">Who we <span class="accent">are.</span></h2>
+      <div class="ab__body"><Ticks items={facts} /></div>
+      <p class="ab__note">Company facts are <span class="tag-sample">sample</span> until confirmed.</p>
+    </div>
+    <ImagePlaceholder note="Gotaj factory or team, Selangor" />
+  </div>
+</section>
+
+<GlobalNetwork />
+
+<section class="ab section" id="how-we-do-it">
+  <div class="container">
+    <div class="ab__head">
+      <div>
+        <p class="eyebrow">In the factory</p>
+        <h2 class="h2">How we <span class="accent">do it.</span></h2>
+      </div>
+      <p class="ab__intro">
+        Formers are made, coated and checked before packing. The exact checks, photos and site details are still
+        to be confirmed.
+      </p>
+    </div>
+
+    <ol class="ab__steps">
+      {steps.map((s) => (
+        <li class="make">
+          <ImagePlaceholder note={s.photo} ratio="16 / 8" />
+          <h3 class="make__title">{s.title}</h3>
+          <p class="make__text">{s.text} <span class="tag-sample">{s.tag}</span></p>
+        </li>
+      ))}
+    </ol>
+    <p class="ab__note">
+      Factory photos, site details and the full quality-check list <span class="tag-sample">gap: to be supplied</span>
+    </p>
+  </div>
+</section>
+
+<section class="ab ab--light section">
+  <div class="container ab__split">
+    <ImagePlaceholder note="Founder photo" />
+    <div class="ab__copy">
+      <p class="eyebrow">Founder</p>
+      <h2 class="h2">The person <span class="accent">behind Gotaj.</span></h2>
+      <p class="ab__text">In their own words, with the experience that shapes how formers are made and checked.</p>
+      <h3 class="ab__name">Founder name <span class="tag-sample">gap: name</span></h3>
+      <p class="ab__small">Placeholder for the founder's role and experience in ceramic formers and glove production.</p>
+      <p class="ab__small">
+        The founder's history and why they started Gotaj will be added here.
+        <span class="tag-sample">gap: photo, experience and approved wording</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="journey section" id="journey">
+  <div class="container">
+    <div class="ab__head">
+      <div>
+        <p class="eyebrow eyebrow--light">Dedicated to sustainable growth</p>
+        <h2 class="h2 journey__title">Our <span class="accent">journey.</span></h2>
+      </div>
+      <p class="ab__intro journey__intro">
+        Over the years, we have grown and remain committed to achieving sustained success in our market alongside
+        our clients. Our goal is to become a market leader by driving innovation and fostering growth.
+      </p>
+    </div>
+
+    <ol class="journey__line">
+      {journey.map((j) => (
+        <li class="stop">
+          <h3 class="stop__date">{j.date}</h3>
+          <p class="stop__text">{j.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ab { background: var(--cream); padding-block: 96px; }
+  .ab--light { background: var(--cream-2); }
+
+  .ab__split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .ab__head {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .ab__intro {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .ab__body { margin-top: 26px; }
+
+  .ab__text {
+    margin-top: 16px;
+    max-width: 54ch;
+    color: var(--ink-soft);
+  }
+
+  .ab__small {
+    margin-top: 8px;
+    max-width: 58ch;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .ab__note {
+    margin-top: 20px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .ab__name {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 1.2rem;
+    font-variation-settings: 'wdth' 110;
+  }
+
+  .ab__steps {
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .make {
+    padding: 14px 14px 22px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .make__title {
+    margin: 18px 6px 0;
+    font-size: 1.2rem;
+    font-variation-settings: 'wdth' 110;
+  }
+
+  .make__text {
+    margin: 8px 6px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Timeline */
+  .journey { background: var(--dark); }
+  .journey__title { color: var(--on-dark); }
+  .journey__intro { color: var(--on-dark-soft); }
+
+  .journey__line {
+    list-style: none;
+    margin: 56px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .stop {
+    position: relative;
+    padding: 30px 18px 0 0;
+  }
+
+  /* line to the next stop, then the dot on top of it */
+  .stop::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(243, 233, 223, 0.28);
+  }
+
+  .stop:last-child::before { display: none; }
+
+  .stop::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--on-dark-soft);
+    border-radius: 50%;
+    background: var(--dark);
+  }
+
+  .stop:last-child::after {
+    border-color: var(--orange);
+    background: var(--orange);
+  }
+
+  .stop__date {
+    font-size: 15px;
+    line-height: 1.25;
+    font-variation-settings: 'wdth' 108;
+    color: var(--on-dark);
+  }
+
+  .stop__text {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--on-dark-soft);
+  }
+
+  @media (max-width: 1000px) {
+    .journey__line { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+
+    .stop { padding: 0 0 28px 32px; }
+    .stop:last-child { padding-bottom: 0; }
+
+    .stop::before {
+      top: 3px;
+      left: 6px;
+      width: 1px;
+      height: 100%;
+    }
+
+    .stop::after { top: 3px; }
+  }
+
+  @media (max-width: 900px) {
+    .ab { padding-block: 64px; }
+
+    .ab__split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .ab__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+
+  @media (max-width: 600px) {
+    .ab__steps { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

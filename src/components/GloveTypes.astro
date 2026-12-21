@@ -1,0 +1,181 @@
+---
+import FormerImage from './FormerImage.astro';
+import GloveFormer from './GloveFormer.astro';
+import BootFormer from './BootFormer.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const types = [
+  {
+    title: 'Surgical glove former',
+    img: 'former-surgical.jpg',
+    text: 'Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.',
+    points: ['Glazed or matte glazed finish', 'Ambidextrous or hand-specific', 'Length and shape to your glove spec'],
+  },
+  {
+    title: 'Examination glove former',
+    img: 'former-examination.jpg',
+    text: 'Formers for examination and general hand gloves, in the finish your line needs.',
+    points: ['Glazed, matte glazed or unglazed', 'Ambidextrous', 'Length and shape to your glove spec'],
+  },
+  {
+    title: 'Industrial / PPE former',
+    img: 'former-industrial.jpg',
+    tone: 'beige' as const,
+    text: 'Ambidextrous or hand-specific formers for chemical-resistant PPE and electrical gloves.',
+    points: ['Sand blast, spray-on or pattern texture', 'Ambidextrous or hand-specific', 'Length cut for the task'],
+  },
+  {
+    title: 'House and PVC / vinyl former',
+    img: 'former-household.jpg',
+    textured: true,
+    text: 'Formers for household gloves and for food and beverage industry gloves, in the finish your line needs.',
+    points: ['Glazed, matte glazed or unglazed', 'White, green or custom colour', 'Length and shape to your glove spec'],
+  },
+  {
+    title: 'Custom shapes',
+    img: 'former-custom.jpg',
+    boot: true,
+    text: 'Rubber footwear, cattle hoof protectors, miniatures, or a shape not listed here. Send a drawing or a sample and we will review it.',
+    points: ['Shape taken from your drawing or sample', 'Finish and texture to suit the job', 'Quantity and target date'],
+  },
+];
+
+const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'images', file));
+---
+
+<section class="types section" id="glove-types">
+  <div class="container">
+    <div class="types__head">
+      <p class="eyebrow">Glove types</p>
+      <h2 class="h2">A former for <span class="accent">each glove.</span></h2>
+    </div>
+
+    <ul class="types__list">
+      {types.map((t, i) => (
+        <li class="type">
+          <div class="type__img">
+            {hasPhoto(t.img) ? (
+              <FormerImage file={t.img} alt={t.title} />
+            ) : (
+              <div class={t.boot ? 'type__boot' : 'type__glove'}>
+                {t.boot ? <BootFormer /> : <GloveFormer tone={t.tone ?? 'white'} textured={t.textured} />}
+              </div>
+            )}
+          </div>
+          <div class="type__body">
+            <span class="type__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="type__title">{t.title}</h3>
+            <p class="type__text">{t.text}</p>
+            <ul class="type__points">
+              {t.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <a href="#request" class="btn btn--primary btn--sm">Request a quote <span class="arrow">→</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .types {
+    background: var(--cream-2);
+  }
+
+  .types__list,
+  .type__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .types__list { margin-top: 44px; }
+
+  .type {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 44px;
+    align-items: center;
+    padding-block: 36px;
+    border-top: 1px solid var(--line);
+  }
+
+  .type:last-child { padding-bottom: 0; }
+
+  .type__img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: linear-gradient(160deg, #f6ece2 0%, #ead8c7 100%);
+  }
+
+  .type__glove,
+  .type__boot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .type__glove {
+    top: 10%;
+    bottom: 6%;
+    width: 36%;
+  }
+
+  .type__boot {
+    top: 16%;
+    bottom: 14%;
+    width: 64%;
+  }
+
+  .type__n {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--orange);
+  }
+
+  .type__title {
+    font-size: 1.5rem;
+    font-variation-settings: 'wdth' 110;
+    margin-top: 8px;
+  }
+
+  .type__text {
+    margin-top: 10px;
+    max-width: 52ch;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .type__points {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0 20px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .type__points li {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .type__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 1.5px;
+    background: var(--orange);
+  }
+
+  @media (max-width: 760px) {
+    .type {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

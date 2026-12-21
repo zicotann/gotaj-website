@@ -1,0 +1,365 @@
+---
+import FormerImage from './FormerImage.astro';
+
+type Former = { name: string; desc: string; use: string; sizes: string; img: string; tone?: 'white' | 'beige' | 'green' };
+
+interface Props {
+  eyebrow?: string;
+  intro?: string;
+  footnote?: string;
+  /** summary bar under the grid */
+  bar?: boolean;
+  tone?: 'light' | 'warm';
+}
+
+const {
+  eyebrow = 'Our ceramic range',
+  intro = 'Made from top-grade clay to your specification, with consistent performance across every production run.',
+  footnote = 'Every former is made to your drawing, sample or the formers on the drawing page.',
+  bar = true,
+  tone = 'light',
+} = Astro.props;
+
+const general: Former[] = [
+  { name: 'Examination glove former', img: 'former-examination.jpg', desc: 'For examination, industrial and general food gloves.', use: 'Examination gloves', sizes: 'To your spec' },
+  { name: 'Surgical glove former', img: 'former-surgical.jpg', desc: 'For gloves for surgical use.', use: 'Surgical gloves', sizes: 'To your spec' },
+  { name: 'Electrical glove former', img: 'former-electrical.jpg', desc: 'For gloves for electrical insulation.', use: 'Electrical gloves', sizes: 'To your spec' },
+  { name: 'House glove former', img: 'former-household.jpg', desc: 'For gloves for household use.', use: 'Household gloves', sizes: 'To your spec' },
+  { name: 'PVC / vinyl glove former', img: 'former-pvc.jpg', desc: 'For gloves for food and beverage industry.', use: 'Food and beverage', sizes: 'To your spec' },
+  { name: 'Industrial former, ambidextrous or hand-specific', img: 'former-industrial.jpg', desc: 'For gloves for chemical, thermal resistance, a form of personal protective equipment (PPE).', use: 'Industrial PPE', sizes: 'To your spec', tone: 'beige' },
+];
+
+const niche: Former[] = [
+  { name: 'Long-cuff chemical former', img: 'former-long-cuff.jpg', desc: 'Extended cuff for chemical-resistant gauntlets.', use: 'Chemical gloves', sizes: 'To your spec' },
+  { name: 'Finger cot former', img: 'former-finger-cot.jpg', desc: 'Single-finger formers for cots and covers.', use: 'Finger cots', sizes: 'To your spec', tone: 'beige' },
+  { name: 'Textured grip former', img: 'former-textured.jpg', desc: 'Patterned surface for fish-scale or diamond grip.', use: 'Grip gloves', sizes: 'To your spec' },
+  { name: 'Custom shape former', img: 'former-custom.jpg', desc: 'Made to your drawing or sample.', use: 'Any', sizes: 'To your drawing', tone: 'beige' },
+];
+---
+
+<section class:list={['range section', { 'range--warm': tone === 'warm' }]} id="product-lines">
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <div class="range__head">
+      <div>
+        <h2 class="h2">
+          <slot name="title">A wide range of <span class="accent">ceramic<br />formers</span> <span class="tag-sample">sample</span></slot>
+        </h2>
+        <p class="range__intro">{intro}</p>
+      </div>
+      <label class="range__search">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <span class="sr-only">Search formers</span>
+        <input type="search" placeholder="Search formers, e.g. nitrile, surgical" data-range-search />
+      </label>
+    </div>
+
+    <div class="range__tabs" role="tablist" aria-label="Former categories">
+      <button class="range__tab is-active" role="tab" aria-selected="true" data-tab="general">
+        <span class="range__tab-title">General</span>
+        <span class="range__tab-sub">Glove formers · {general.length}</span>
+      </button>
+      <button class="range__tab" role="tab" aria-selected="false" data-tab="niche">
+        <span class="range__tab-title">Niche</span>
+        <span class="range__tab-sub">Uncommon, specialty & custom · {niche.length}</span>
+      </button>
+    </div>
+
+    {[{ key: 'general', items: general }, { key: 'niche', items: niche }].map((group) => (
+      <div class="range__grid" data-panel={group.key} hidden={group.key !== 'general'}>
+        {group.items.map((f) => (
+          <article class="card" data-name={`${f.name} ${f.desc} ${f.use}`.toLowerCase()}>
+            <div class="card__img">
+              <FormerImage file={f.img} alt={f.name} tone={f.tone ?? 'white'} fallbackClass="card__glove" />
+            </div>
+            <div class="card__body">
+              <h3 class="card__name">{f.name}</h3>
+              <p class="card__desc">{f.desc}</p>
+              <dl class="card__meta">
+                <div><dt class="mono-label">Use</dt><dd>{f.use}</dd></div>
+                <div><dt class="mono-label">Sizes</dt><dd>{f.sizes}</dd></div>
+              </dl>
+              <div class="card__actions">
+                <button type="button" class="btn btn--primary btn--sm" data-add-to-basket data-id={f.name} data-use={f.use} data-name={f.name}>Add to quote</button>
+                <a href="#request" class="btn btn--outline btn--sm">Specifications</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    ))}
+
+    <p class="range__footnote">{footnote}</p>
+
+    {bar && <div class="range__bar">
+      <p>
+        General glove formers are bisque, semi-glazed or unglazed, with matt finish, spray-on or pattern texture.
+        Niche shapes are made to a drawing or sample.
+      </p>
+      <div class="range__bar-actions">
+        <a href="#request" class="btn btn--primary btn--sm">Request a quote <span class="arrow">→</span></a>
+        <a href="#request" class="btn btn--outline btn--sm">View quote basket</a>
+      </div>
+    </div>}
+  </div>
+</section>
+
+<script>
+  import { addItem } from '../scripts/basket';
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.range__tab');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        t.classList.toggle('is-active', t === tab);
+        t.setAttribute('aria-selected', String(t === tab));
+      });
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-add-to-basket]').forEach((btn) => {
+    let timer: number | undefined;
+    btn.addEventListener('click', () => {
+      addItem({ id: btn.dataset.id!, name: btn.dataset.name!, use: btn.dataset.use! });
+      window.dispatchEvent(new CustomEvent('toast:show', { detail: btn.dataset.name }));
+      // confirm briefly, then go back so the same former can be added again
+      btn.textContent = 'Added ✓';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (btn.textContent = 'Add to quote'), 1400);
+    });
+  });
+
+  const search = document.querySelector<HTMLInputElement>('[data-range-search]');
+  search?.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.range .card').forEach((c) => {
+      c.style.display = !q || (c.dataset.name ?? '').includes(q) ? '' : 'none';
+    });
+  });
+</script>
+
+<style>
+  .range {
+    background: var(--cream-2);
+  }
+
+  .range--warm { background: var(--cream); }
+
+  .range__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .range__head .tag-sample { font-size: 8.5px; transform: translateY(-4px); }
+
+  .range__intro {
+    color: var(--muted);
+    margin-top: 18px;
+    max-width: 50ch;
+  }
+
+  .range__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 340px;
+    max-width: 100%;
+    padding: 0 14px;
+    height: 46px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    color: var(--muted);
+  }
+
+  .range__search input {
+    border: 0;
+    outline: 0;
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 12.5px;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .range__search:focus-within { border-color: var(--orange); }
+
+  .range__tabs {
+    display: flex;
+    gap: 6px;
+    margin: 56px 0 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .range__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background: none;
+    border: 0;
+    padding: 0 22px 14px 0;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .range__tab.is-active {
+    border-bottom-color: var(--orange);
+    color: var(--ink);
+  }
+
+  .range__tab-title {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 112;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .range__tab-sub { font-size: 10.5px; }
+
+  .range__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .range__grid[hidden] { display: none; }
+
+  .card {
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .card__img {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(70% 60% at 50% 45%, #f7ede3 0%, #efe2d4 100%);
+  }
+
+  .card__img :global(.card__glove) {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    bottom: 6%;
+    width: 46%;
+    transform: translateX(-50%);
+  }
+
+  .card__body {
+    padding: 18px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card__name {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 108;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .card__desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.55;
+    min-height: 36px;
+  }
+
+  .card__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: auto 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+  }
+
+  .card__meta dt { font-size: 8.5px; }
+
+  .card__meta dd {
+    margin: 4px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .card__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .card__actions .btn {
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .range__footnote {
+    margin-top: 18px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .range__bar {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: var(--sand);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+
+  .range__bar p {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  .range__bar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 1000px) {
+    .range__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .range__head,
+    .range__bar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .range__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .range__grid { grid-template-columns: 1fr; }
+  }
+</style>

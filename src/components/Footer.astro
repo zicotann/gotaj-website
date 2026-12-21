@@ -1,0 +1,133 @@
+---
+import { cases } from '../data/cases';
+
+const groups = [
+  {
+    title: 'Formers',
+    links: [
+      ['Product range', '/formers#product-lines'],
+      ['Glove types', '/formers#glove-types'],
+      ['Match your former', '/formers#match'],
+    ],
+  },
+  {
+    title: 'Innovations',
+    links: [
+      ['Overview', '/innovations'],
+      ['Green Formers', '/innovations#green-formers'],
+      ['Dipped coating', '/innovations#dipped-coating'],
+      ['Future innovations', '/innovations#future-innovations'],
+    ],
+  },
+  {
+    title: 'Results',
+    links: [['All case studies', '/results'], ...cases.map((c) => [c.title, `/results/${c.slug}`])],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['Home', '/'],
+      ['About Gotaj', '/about'],
+      ['How we do it', '/about#how-we-do-it'],
+      ['Our journey', '/about#journey'],
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      ['Contact us', '/contact'],
+      ['Request a quote', '/contact#request'],
+      ['Questions', '/contact#questions'],
+    ],
+  },
+];
+
+// placeholders until the policy pages exist
+const policies = [
+  ['Privacy', '#'],
+  ['Terms', '#'],
+  ['Cookies', '#'],
+];
+---
+
+<footer class="footer" id="contact">
+  <div class="container">
+    <nav class="footer__main" aria-label="Sitemap">
+      {groups.map((group) => (
+        <div>
+          <h2 class="footer__title">{group.title}</h2>
+          <ul class="footer__links">
+            {group.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </nav>
+    <ul class="footer__policies">
+      {policies.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--footer);
+    color: var(--on-dark);
+    padding-block: 96px 40px;
+  }
+
+  /* columns are as wide as their longest link, so the last one ends on the page edge */
+  .footer__main {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 56px 32px;
+  }
+
+  .footer__title {
+    font-size: 15px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--orange);
+    margin-bottom: 24px;
+  }
+
+  .footer__links,
+  .footer__policies {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer__links {
+    display: grid;
+    gap: 16px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .footer__policies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 96px;
+    font-size: 15px;
+  }
+
+  .footer a { text-underline-offset: 4px; }
+  .footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 1100px) {
+    .footer__main {
+      grid-template-columns: repeat(3, auto);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .footer { padding-block: 64px 32px; }
+    .footer__main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px 20px;
+    }
+    .footer__policies { margin-top: 56px; }
+  }
+</style>

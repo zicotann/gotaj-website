@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Range from '../components/Range.astro';
+import GloveTypes from '../components/GloveTypes.astro';
+import CustomCta from '../components/CustomCta.astro';
+import Choices from '../components/Choices.astro';
+import MatchFormer from '../components/MatchFormer.astro';
+import Approval from '../components/Approval.astro';
+import Sample from '../components/Sample.astro';
+import CrossSell from '../components/CrossSell.astro';
+import Footer from '../components/Footer.astro';
+import Cart from '../components/Cart.astro';
+---
+
+<BaseLayout
+  title="Ceramic glove formers — Gotaj"
+  description="Ceramic formers for surgical, examination, industrial, household and PVC / vinyl gloves, plus custom shapes made from a drawing or sample."
+>
+  <Navbar />
+  <main>
+    <PageHero crumb="Formers" eyebrow="Ceramic formers">
+      <Fragment slot="title">Made to your<br />specification.</Fragment>
+      <p class="formers-lede">
+        We make formers for surgical, examination, industrial, household and PVC / vinyl gloves, and review
+        custom shapes from a drawing or sample.
+      </p>
+      <div class="formers-actions">
+        <a href="#request" class="btn btn--primary">Request a quote <span class="arrow">→</span></a>
+        <a href="#glove-types" class="btn btn--outline">See the glove types</a>
+      </div>
+    </PageHero>
+
+    <Range
+      tone="warm"
+      bar={false}
+      eyebrow="Our ceramic range"
+      intro="Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors."
+      footnote="Every former is made to your drawing or sample and confirmed at the sampling stage."
+    >
+      <Fragment slot="title">Superior Clay. <span class="accent">Innovative<br />Craftsmanship.</span></Fragment>
+    </Range>
+
+    <GloveTypes />
+    <CustomCta />
+    <Choices />
+    <MatchFormer />
+    <Approval />
+
+    <Sample
+      stepped
+      eyebrow="Product enquiry"
+      text="Send the glove type, the options you need and any drawing or photo. Missing details are fine."
+    >
+      <Fragment slot="title">Request a <span class="sample__dark">quote.</span></Fragment>
+    </Sample>
+
+    <CrossSell />
+  </main>
+  <Footer />
+  <Cart />
+</BaseLayout>
+
+<style>
+  .formers-lede {
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 48ch;
+  }
+
+  .formers-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+</style>

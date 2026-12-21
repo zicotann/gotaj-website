@@ -1,0 +1,297 @@
+---
+---
+
+<section class="hides section" id="innovations">
+  <div class="container hides__grid">
+    <div>
+      <div class="split" data-split style="--pos:50%">
+        <img
+          class="split__img"
+          src="/images/compare-former-white.jpeg"
+          alt="White ceramic hand former on a stone base; residue is hard to see"
+          width="895"
+          height="1120"
+          loading="lazy"
+        />
+        <img
+          class="split__img split__img--green"
+          src="/images/compare-former-green.jpeg"
+          alt="The same former in green ceramic; white residue streaks are clearly visible"
+          width="895"
+          height="1120"
+          loading="lazy"
+        />
+        <span class="split__tag">White former</span>
+        <span class="split__tag split__tag--green">Green former</span>
+
+        <div class="split__handle" aria-hidden="true"><span>‹ ›</span></div>
+        <input class="split__range" type="range" min="5" max="95" value="50" aria-label="Compare white and green former" />
+      </div>
+
+      <div class="split__captions">
+        <div>
+          <p class="split__cap-title">White former</p>
+          <p class="split__cap-text">Leftover residue blends into the white surface. Cleaning can look complete when it is not.</p>
+        </div>
+        <div>
+          <p class="split__cap-title">Green former</p>
+          <p class="split__cap-text">Residue stands out, so it is clear what is left. <span class="tag-sample">sample</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hides__copy">
+      <p class="eyebrow eyebrow--muted">Green formers</p>
+      <h2 class="h2">White hides residue.<br /><span class="accent-green">Green shows it.</span></h2>
+      <p class="hides__text">
+        Leftover production residue is hard to see on a white former and stands out on a green one.
+        That helps a new line catch a line already running.
+      </p>
+      <p class="hides__why">
+        <strong>Why a colour works:</strong> Green heightens contrast, so residue is easy to spot. <span class="tag-sample">sample</span>
+      </p>
+
+      <div class="chart">
+        <div class="chart__head">
+          <span><strong>Green chemical change</strong> <span class="tag-sample">sample</span></span>
+          <span>Cleaning interval as change</span>
+        </div>
+        <div class="chart__row">
+          <span class="chart__label">White</span>
+          <div class="chart__track"><span class="chart__bar chart__bar--white" style="width:72%">Every 3 days</span></div>
+        </div>
+        <div class="chart__row">
+          <span class="chart__label">Green</span>
+          <div class="chart__track"><span class="chart__bar chart__bar--green" style="width:96%">Every 5 days</span></div>
+        </div>
+        <p class="chart__note">
+          Illustrative values shown as a guide. Actual gains depend on your compound, cleaning cycle and line speed.
+          Ask for a <span class="tag-sample">sample</span> trial to compare on your own line, or <a href="#request">talk to an engineer</a>.
+        </p>
+      </div>
+
+      <p class="hides__text hides__text--small">
+        What it shows you can improve the cleaning bath and make it last longer. Savings depend on your line.
+      </p>
+
+      <div class="hides__actions">
+        <a href="#request" class="btn btn--green">Request a quote <span class="arrow">→</span></a>
+        <a href="/innovations#green-formers" class="btn btn--outline">Read about Green Formers in Innovations</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+    const range = el.querySelector<HTMLInputElement>('.split__range');
+    range?.addEventListener('input', () => el.style.setProperty('--pos', `${range.value}%`));
+  });
+</script>
+
+<style>
+  .hides {
+    /* overlaps the wall by a pixel, so no hairline shows where the two creams meet */
+    position: relative;
+    margin-top: -1px;
+    background: var(--cream);
+  }
+
+  .hides__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  /* Comparison split */
+  .split {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    background: #6b6a66;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .split__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .split__img--green {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+
+  .split__tag {
+    position: absolute;
+    z-index: 1;
+    top: 14px;
+    left: 14px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+
+  .split__tag--green {
+    left: auto;
+    right: 14px;
+    background: var(--green);
+    color: #fff;
+  }
+
+  .split__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+
+  .split__handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    box-shadow: var(--shadow);
+  }
+
+  .split__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+
+  .split__captions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 18px;
+  }
+
+  .split__cap-title {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .split__cap-text {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Copy */
+  .hides__text {
+    color: var(--muted);
+    margin-top: 18px;
+    max-width: 56ch;
+  }
+
+  .hides__text--small { font-size: 13.5px; margin-top: 22px; }
+
+  .hides__why {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .hides__why strong { color: var(--ink); }
+
+  .chart {
+    margin-top: 26px;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chart__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .chart__head strong { color: var(--ink); font-weight: 600; }
+
+  .chart__row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .chart__label { font-size: 11px; color: var(--muted); }
+
+  .chart__track {
+    height: 18px;
+    background: #f6efe8;
+    border-radius: 3px;
+  }
+
+  .chart__bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 9.5px;
+    font-weight: 600;
+    border-radius: 3px;
+  }
+
+  .chart__bar--white { background: #ead7c5; color: var(--ink-soft); }
+  .chart__bar--green { background: var(--green); color: #fff; }
+
+  .chart__note {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  .chart__note a { color: var(--orange); text-decoration: underline; }
+
+  .hides__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 900px) {
+    .hides__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>

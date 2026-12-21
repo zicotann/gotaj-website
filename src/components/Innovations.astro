@@ -1,0 +1,439 @@
+---
+import ImagePlaceholder from './ImagePlaceholder.astro';
+
+const sections = [
+  { id: 'green-formers', label: 'Green Formers' },
+  { id: 'dipped-coating', label: 'Dipped Coating' },
+  { id: 'future-innovations', label: 'Future innovations' },
+];
+---
+
+<section class="inno section">
+  <div class="container inno__grid">
+    <nav class="inno__nav" aria-label="Innovations on this page" data-spy>
+      {sections.map((s, i) => (
+        <a href={`#${s.id}`} aria-current={i === 0 ? 'true' : undefined}>{s.label}</a>
+      ))}
+    </nav>
+
+    <div class="inno__panels">
+      <article class="panel" id="green-formers">
+        <h2 class="h2 panel__title"><span class="accent-green">Green</span> Formers</h2>
+        <p class="panel__lede">
+          Green Formers are ceramic formers coloured green so leftover production residue is easier to see during cleaning.
+        </p>
+
+        <div class="panel__pair">
+          <div class="shot">
+            <ImagePlaceholder note="White former after cleaning, residue hard to see" />
+            <h3 class="panel__h4">White former</h3>
+            <p class="panel__text">Leftover dip material blends into the white surface. Cleaning can look complete when it is not.</p>
+          </div>
+          <div class="shot">
+            <ImagePlaceholder note="Green former after cleaning, residue visible" />
+            <h3 class="panel__h4">Green former</h3>
+            <p class="panel__text">Residue stands out on green. That makes the former easier to inspect during cleaning.</p>
+          </div>
+        </div>
+
+        <div class="panel__split">
+          <div>
+            <h3 class="panel__h3">Why a colour works</h3>
+            <p class="panel__text">
+              A coloured former is only useful if the coating is even enough to read. Dipping gives the surface
+              that evenness, so the colour helps you inspect the former.
+            </p>
+            <p class="panel__note">Photos and video to be added. <span class="tag-sample">gap: trial photos and video</span></p>
+          </div>
+          <div class="callout">
+            <h3 class="panel__h3">Fewer chemical changes <span class="tag-sample">sample</span></h3>
+            <p class="panel__text">
+              Because residue shows on a green former, one glove line could monitor cleaning and stretch its
+              cleaning-chemical change from every 5 days to every 7 <span class="tag-sample">sample</span>.
+              Fewer changes, lower chemical spend. Client identity and line data
+              <span class="tag-sample">gap: to be confirmed</span>
+            </p>
+            <p class="panel__text callout__foot">
+              <strong>What it shows:</strong> you can monitor the cleaning bath and make it last longer. Savings
+              depend on your line.
+            </p>
+          </div>
+        </div>
+
+        <ul class="panel__links">
+          <li><a href="/results/residue-hard-to-see">Residue hard to see during cleaning</a> <span class="tag-sample">sample</span> Related case study</li>
+          <li><a href="/results">See all case studies on Results</a></li>
+        </ul>
+      </article>
+
+      <article class="panel" id="dipped-coating">
+        <h2 class="h2 panel__title"><span class="accent">Dipped</span> Coating</h2>
+        <p class="panel__lede">
+          Dipped Coating is built by dipping the former in one even layer, leaving a thicker coating with more
+          material to wear through.
+        </p>
+
+        <div class="panel__pair">
+          <div class="stat">
+            <h3 class="mono-label">Standard dip</h3>
+            <p class="stat__value"><span data-count="14">14</span>–<span data-count="19">19</span> <span class="stat__unit">microns</span> <span class="tag-sample">sample</span></p>
+            <div class="stat__bar"><span style="width:28%"></span></div>
+            <p class="panel__text">A thinner coating leaves less material to wear through.</p>
+          </div>
+          <div class="stat stat--hl">
+            <h3 class="mono-label">Gotaj dip</h3>
+            <p class="stat__value">~<span data-count="63">63</span> <span class="stat__unit">microns</span> <span class="tag-sample">sample</span></p>
+            <div class="stat__bar"><span style="width:100%"></span></div>
+            <p class="panel__text">A thicker, more even coating.</p>
+          </div>
+        </div>
+        <p class="panel__note">
+          A micron is one thousandth of a millimetre. Illustrative comparison.
+          <span class="tag-sample">gap: measured coating report</span>
+        </p>
+
+        <div class="panel__split">
+          <ImagePlaceholder note="Former being dipped, showing coating evenness" ratio="8 / 5" />
+          <div>
+            <h3 class="panel__h3">What to check</h3>
+            <ul class="ticks">
+              <li><strong>Evenness:</strong> compare the coating across the former, not at one point.</li>
+              <li>
+                <strong>Thickness:</strong> ask for the measured figures for your former.
+                <span class="tag-sample">gap: measured coating report</span>
+              </li>
+              <li><strong>Trial:</strong> <a href="#request">ask about a trial on one line</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="panel__links">
+          <li><a href="/results/coating-wear">Coating wear on a running line</a> <span class="tag-sample">sample</span> Related case study</li>
+          <li><a href="/results">See all case studies on Results</a></li>
+        </ul>
+      </article>
+
+      <article class="panel" id="future-innovations">
+        <h2 class="h2 panel__title">Future innovations</h2>
+        <p class="panel__lede">
+          Each new innovation gets its own section and its own shared link when it is confirmed.
+          <span class="tag-sample">gap: new innovations to be added when confirmed</span>
+        </p>
+
+        <div class="future">
+          <h3 class="panel__h3">Future innovation example <span class="tag-sample">sample</span></h3>
+          <div class="panel__split">
+            <ImagePlaceholder note="Future innovation, to be confirmed" ratio="8 / 5" />
+            <div>
+              <p class="panel__text">
+                Placeholder for the next innovation.
+                <span class="tag-sample">gap: describe the innovation and its evidence</span>
+              </p>
+              <ul class="dashes">
+                <li>What it improves on the line</li>
+                <li>How it was measured <span class="tag-sample">gap</span></li>
+                <li>Related case study, when there is one</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  // highlight the section being read in the side menu
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy] a')];
+  const panels = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = window.innerHeight * 0.35;
+    let active = 0;
+    panels.forEach((p, i) => {
+      if (p.getBoundingClientRect().top <= line) active = i;
+    });
+    links.forEach((a, i) => {
+      if (i === active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+</script>
+
+<style>
+  .inno {
+    background: var(--cream);
+    padding-block: 72px 112px;
+  }
+
+  .inno__grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Side menu */
+  .inno__nav {
+    position: sticky;
+    top: 100px;
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .inno__nav a {
+    padding: 10px 12px;
+    border-radius: var(--radius-xs);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .inno__nav a:hover { color: var(--orange); }
+
+  .inno__nav a[aria-current] {
+    background: var(--orange-050);
+    color: var(--orange-600);
+    font-weight: 600;
+  }
+
+  /* Panels */
+  .inno__panels {
+    display: grid;
+    gap: 20px;
+  }
+
+  .panel {
+    padding: 40px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    scroll-margin-top: 100px;
+  }
+
+  .panel__title { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+
+  .panel__lede {
+    margin-top: 16px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  .panel__h3 {
+    font-size: 1.2rem;
+    font-variation-settings: 'wdth' 110;
+    line-height: 1.25;
+  }
+
+  .panel__h4 {
+    margin-top: 16px;
+    font-size: 15px;
+    font-variation-settings: 'wdth' 108;
+  }
+
+  .panel__text {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .panel__text strong { color: var(--ink); }
+
+  .panel__note {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .panel__pair,
+  .panel__split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .panel__split {
+    gap: 32px;
+    align-items: start;
+    margin-top: 36px;
+  }
+
+  .shot {
+    padding: 14px 14px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .callout {
+    padding: 22px;
+    background: var(--green-050);
+    border-radius: var(--radius);
+  }
+
+  .callout .panel__text { color: var(--ink-soft); }
+
+  .callout__foot {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(79, 122, 69, 0.2);
+  }
+
+  /* Coating figures: same look as the homepage stats */
+  .stat {
+    padding: 22px 22px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .stat--hl {
+    border-color: #e7b8a5;
+    box-shadow: 0 0 0 1px #f1d2c4;
+  }
+
+  .stat h3 { line-height: 1.6; font-variation-settings: normal; }
+
+  .stat__value {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .stat__unit {
+    margin-left: 4px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat__bar {
+    height: 4px;
+    margin: 18px 0 12px;
+    border-radius: 99px;
+    background: var(--sand);
+    overflow: hidden;
+  }
+
+  .stat__bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #6c625a;
+  }
+
+  .stat--hl .stat__bar span { background: var(--orange); }
+
+  /* Lists */
+  .ticks,
+  .dashes,
+  .panel__links {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .ticks strong { color: var(--ink); }
+
+  .ticks li,
+  .dashes li {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 4px;
+    width: 5px;
+    height: 9px;
+    border: solid var(--orange);
+    border-width: 0 1.8px 1.8px 0;
+    transform: rotate(45deg);
+  }
+
+  .dashes li { color: var(--ink-soft); }
+
+  .dashes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 1.5px;
+    background: var(--orange);
+  }
+
+  .panel__links {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .ticks a,
+  .panel__links a {
+    color: var(--orange);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .panel__links a { font-weight: 600; }
+
+  .ticks a:hover,
+  .panel__links a:hover { color: var(--orange-600); }
+
+  .future {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .future .panel__split { margin-top: 18px; }
+  .future .panel__text { margin-top: 0; }
+
+  @media (max-width: 960px) {
+    .inno__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+    .inno__nav {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .panel { scroll-margin-top: 68px; }
+  }
+
+  @media (max-width: 720px) {
+    .inno { padding-block: 40px 72px; }
+    .panel { padding: 28px 20px; }
+
+    .panel__pair,
+    .panel__split { grid-template-columns: minmax(0, 1fr); }
+
+    .panel__split { gap: 24px; }
+  }
+</style>

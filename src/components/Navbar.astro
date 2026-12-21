@@ -1,0 +1,388 @@
+---
+import { quoteHref } from '../data/site';
+
+const links = [
+  { label: 'Formers', href: '/formers' },
+  { label: 'Innovations', href: '/innovations' },
+  { label: 'Results', href: '/results' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// 'true' marks the parent section, e.g. Results while reading a case study
+const current = (href: string) => (href === path ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Gotaj home">
+      <span class="nav__logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <circle cx="16" cy="16" r="16" fill="var(--orange)" />
+          <path d="M11 22V13.5c0-.8.6-1.5 1.4-1.5s1.4.7 1.4 1.5V12c0-.8.6-1.5 1.4-1.5s1.4.7 1.4 1.5v.5c0-.8.6-1.5 1.4-1.5s1.4.7 1.4 1.5v1.5c0-.8.6-1.4 1.3-1.4s1.3.6 1.3 1.4V19c0 1.7-1 3-2.5 3H11z" fill="#fff" />
+        </svg>
+      </span>
+      <span class="nav__logo-text">
+        <span class="nav__logo-name">Gotaj</span>
+        <span class="nav__logo-sub">Ceramic glove formers</span>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    </nav>
+
+    <div class="nav__cta">
+      <button type="button" class="nav__basket" aria-label="Quote basket, empty" aria-controls="cart" aria-haspopup="dialog" data-basket-button>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z" />
+          <path d="M9 10V6.5a3 3 0 0 1 6 0V10" />
+        </svg>
+        <span class="nav__badge" data-basket-count hidden>0</span>
+      </button>
+      <a href={quoteHref(Astro.url.pathname)} class="btn btn--primary btn--sm nav__quote">Request a quote</a>
+      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="mobile-menu">
+    <div class="container menu__inner">
+      <nav aria-label="Mobile">
+        <ul class="menu__links">
+          {links.map((l, i) => (
+            <li style={`--i:${i}`}>
+              <a href={l.href} aria-current={current(l.href)}>{l.label} <span aria-hidden="true">→</span></a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="menu__foot" style={`--i:${links.length}`}>
+        <a href={quoteHref(Astro.url.pathname)} class="btn btn--primary">Request a quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { subscribe, totalQty } from '../scripts/basket';
+
+  const nav = document.querySelector<HTMLElement>('.nav')!;
+  const toggle = nav.querySelector<HTMLButtonElement>('.nav__toggle')!;
+  const menu = nav.querySelector<HTMLElement>('.menu')!;
+  const behind = document.querySelectorAll<HTMLElement>('main, footer');
+
+  const setOpen = (open: boolean) => {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    // lock the page behind the menu for scrolling, keyboard and screen readers
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    behind.forEach((el) => (el.inert = open));
+  };
+
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+
+  // any link in the header closes the menu, so the page can scroll to its section
+  nav.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // back to the desktop bar (rotation, window resize)
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+
+  // quote basket: the button opens the slide-over and the badge shows the live count
+  const basketButton = nav.querySelector<HTMLButtonElement>('[data-basket-button]')!;
+  const basketCount = nav.querySelector<HTMLElement>('[data-basket-count]')!;
+
+  basketButton.addEventListener('click', () => {
+    setOpen(false);
+    window.dispatchEvent(new Event('cart:open'));
+  });
+
+  subscribe((items) => {
+    const total = totalQty(items);
+    basketCount.textContent = String(total);
+    basketCount.hidden = total === 0;
+    basketButton.setAttribute(
+      'aria-label',
+      total === 0 ? 'Quote basket, empty' : `Quote basket, ${total} ${total === 1 ? 'item' : 'items'}`,
+    );
+  });
+</script>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246, 244, 240, 0.78);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid rgba(35, 26, 21, 0.08);
+  }
+
+  .nav__inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .nav__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav__logo-mark { display: inline-flex; flex-shrink: 0; }
+
+  .nav__logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .nav__logo-name {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 112;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+
+  .nav__logo-sub {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 34px;
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .nav__links a { transition: color 0.15s ease; }
+  .nav__links a:hover { color: var(--orange); }
+
+  /* current page: dark pill; the negative margin keeps the other links where they were */
+  .nav__links a[aria-current] {
+    margin: -5px -14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--dark);
+    color: var(--on-dark);
+  }
+
+  .nav__cta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 18px;
+  }
+
+  .nav__basket {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav__basket:hover { border-color: var(--ink); color: var(--ink); }
+
+  .nav__badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .nav__badge[hidden] { display: none; }
+
+  .nav__toggle,
+  .menu { display: none; }
+
+  @media (max-width: 960px) {
+    .nav__links { display: none; }
+    .nav__logo-sub { white-space: nowrap; }
+    .nav__cta { gap: 10px; margin-left: auto; }
+    .nav__basket { width: 44px; height: 44px; }
+
+    .nav.is-open { background: var(--cream-2); }
+
+    .nav__toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* two bars that cross into an X */
+    .nav__bars {
+      position: relative;
+      width: 22px;
+      height: 10px;
+    }
+
+    .nav__bars::before,
+    .nav__bars::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 1px;
+      background: currentColor;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .nav__bars::before { top: 0; }
+    .nav__bars::after { bottom: 0; }
+    .is-open .nav__bars::before { transform: translateY(4px) rotate(45deg); }
+    .is-open .nav__bars::after { transform: translateY(-4px) rotate(-45deg); }
+
+    .menu {
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      height: calc(100vh - 76px);
+      height: calc(100dvh - 76px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--cream-2);
+      /* visibility also keeps the closed links out of the tab order */
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.25s ease, visibility 0s 0.25s;
+    }
+
+    .is-open .menu {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.25s ease, visibility 0s;
+    }
+
+    .menu__inner {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      padding-top: 12px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .menu__links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu__links li { border-bottom: 1px solid var(--line); }
+
+    .menu__links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      font-family: var(--font-display);
+      font-variation-settings: 'wdth' 112;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .menu__links a span {
+      font-size: 18px;
+      color: var(--orange);
+    }
+
+    .menu__links a[aria-current],
+    .menu__links a:hover,
+    .menu__links a:active { color: var(--orange); }
+
+    .menu__foot .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* the quote button lives in the menu on phones, in the bar above that */
+  @media (max-width: 560px) {
+    .nav__cta .nav__quote { display: none; }
+  }
+
+  @media (min-width: 561px) {
+    .menu__foot { display: none; }
+  }
+
+  @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+    .menu__links li,
+    .menu__foot {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .is-open .menu__links li,
+    .is-open .menu__foot {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.4s ease calc(var(--i) * 45ms + 60ms),
+        transform 0.5s var(--ease-out) calc(var(--i) * 45ms + 60ms);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .is-open .menu,
+    .nav__bars::before,
+    .nav__bars::after { transition: none; }
+  }
+</style>

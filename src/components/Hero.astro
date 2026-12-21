@@ -1,0 +1,258 @@
+---
+const uses = ['Surgical', 'Examination', 'Industrial/PPE', 'Electrical', 'Household', 'PVC / Vinyl'];
+
+// Wide photo for landscape screens, tall one for phones and upright tablets.
+const wall = '/images/factory-wall';
+const wide = [[1920, 1080], [2560, 1440], [3840, 2160]]
+  .map(([w, h]) => `${wall}-desktop-${w}x${h}.webp ${w}w`)
+  .join(', ');
+// The tall photo with cement grain added, to match the texture below it.
+const tall = `${wall}-mobile-grain-1290x2796.webp`;
+---
+
+<section class="hero" id="top">
+  <!--
+    The window photo covers the hero. A mirrored copy hangs below it and fades out, so the
+    wall carries on past the end of the hero. The light and the rest of the wall live in
+    FactoryWall.astro.
+  -->
+  <div class="hero__scene" aria-hidden="true">
+    {['hero__bg', 'hero__bg hero__bg--mirror'].map((cls) => (
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset={tall} width="1290" height="2796" />
+        <img
+          class={cls}
+          src={`${wall}-desktop-1920x1080.webp`}
+          srcset={wide}
+          sizes="max(100vw, 178vh)"
+          alt=""
+          width="3840"
+          height="2160"
+          fetchpriority="high"
+        />
+      </picture>
+    ))}
+  </div>
+
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Ceramic formers · Malaysia</p>
+      <h1 class="hero__title">
+        <span class="hero__line"><span>Better gloves start</span></span>
+        <span class="hero__line accent"><span>with better formers.</span></span>
+      </h1>
+      <p class="hero__lede">
+        Gotaj is an <strong>innovative Malaysian</strong> maker of <strong>ceramic formers</strong>,
+        also called moulds, for <strong>glove lines</strong>. The surface, shape and coating
+        decide how your gloves release, wear and look.
+      </p>
+
+      <!-- <ul class="hero__uses">
+        <li class="mono-label">Formers for</li>
+        {uses.map((u) => <li>{u}</li>)}
+      </ul> -->
+
+      <div class="hero__actions">
+        <a href="/formers" class="btn btn--primary">See our formers <span class="arrow">→</span></a>
+        <a href="#request" class="btn hero__quote">Request a quote</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: var(--nav-h);
+    /* fill the first screen; the former from the next section peeks in at the bottom */
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Photo scene ---------- */
+  .hero__scene {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: right bottom;
+  }
+
+  /* gone before it reaches the window sill, so only plain wall is ever mirrored */
+  .hero__bg--mirror {
+    /* overlaps by a pixel, so no hairline shows at the join */
+    top: calc(100% - 1px);
+    transform: scaleY(-1);
+    -webkit-mask-image: linear-gradient(to top, #000 2%, transparent 15%);
+    mask-image: linear-gradient(to top, #000 2%, transparent 15%);
+  }
+
+  /* ---------- Copy ---------- */
+  .hero > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero > .hero__grid {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* --peek: how far the former reaches into the hero (set in FactoryWall.astro) */
+    padding-block: 32px calc(var(--peek) + 36px);
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    text-align: center;
+  }
+
+  /* the text sits straight on the wall, so it uses darker tones than elsewhere */
+  .hero .eyebrow { color: var(--ink); }
+  .hero .eyebrow::before { content: none; }
+  .hero__title .accent { color: #7d2c15; }
+
+  .hero__title {
+    /* same size as the page titles (PageHero.astro) */
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1;
+  }
+
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    /* room for descenders (g, y) inside the mask */
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+
+  .hero__line > span {
+    display: inline-block;
+  }
+
+  .hero__lede {
+    color: var(--ink);
+    /* max-width: 56ch; */
+    text-wrap: balance;
+    margin: 28px auto 0;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .hero__lede strong {
+    font-weight: 600;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 34px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* same frosted cream as the navbar */
+  .hero__quote {
+    background: rgba(246, 244, 240, 0.78);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
+    color: var(--ink);
+  }
+
+  .hero__quote:hover { background: rgba(246, 244, 240, 0.95); }
+
+  /* ---------- "Formers for" list ---------- */
+  .hero__uses {
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .hero__uses li:not(:first-child)::before {
+    content: '·';
+    margin-right: 18px;
+  }
+
+  .hero__uses li:nth-child(2)::before { content: none; }
+  .hero__uses .mono-label { color: var(--ink); }
+
+  /* ---------- Load-in sequence (only when motion is allowed) ---------- */
+  :global(.motion) .hero__scene {
+    animation: hero-fade 1.4s ease both;
+  }
+
+  :global(.motion) .hero .eyebrow {
+    animation: hero-fade-up 0.8s var(--ease-out) 0.1s both;
+  }
+
+  :global(.motion) .hero__line > span {
+    animation: hero-line 1.1s var(--ease-out) both;
+  }
+
+  :global(.motion) .hero__line:nth-child(1) > span { animation-delay: 0.2s; }
+  :global(.motion) .hero__line:nth-child(2) > span { animation-delay: 0.32s; }
+
+  :global(.motion) .hero__lede {
+    animation: hero-fade-up 0.9s var(--ease-out) 0.7s both;
+  }
+
+  :global(.motion) .hero__actions .btn {
+    animation: hero-fade-up 0.8s var(--ease-out) both;
+  }
+
+  :global(.motion) .hero__actions .btn:nth-child(1) { animation-delay: 0.94s; }
+  :global(.motion) .hero__actions .btn:nth-child(2) { animation-delay: 1.02s; }
+
+  :global(.motion) .hero__uses {
+    animation: hero-fade-up 0.8s var(--ease-out) 0.82s both;
+  }
+
+  @keyframes hero-line {
+    from { transform: translate3d(0, 105%, 0); }
+    to { transform: none; }
+  }
+
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes hero-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* the tall photo has its window at the top, so keep the top in view */
+  @media (max-aspect-ratio: 4/5) {
+    .hero__bg { object-position: right top; }
+  }
+
+  /* ---------- Phones / small tablets ---------- */
+  @media (max-width: 900px) {
+    /* the list wraps here, which would leave dots at the start of lines */
+    .hero__uses { gap: 8px 20px; }
+    .hero__uses li:not(:first-child)::before { content: none; }
+    .hero__uses li:first-child { width: 100%; text-align: center; }
+  }
+</style>

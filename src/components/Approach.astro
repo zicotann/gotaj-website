@@ -1,0 +1,53 @@
+---
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import Ticks from './Ticks.astro';
+
+const points = [
+  { lead: 'Check the former and coating first:', text: 'finish, texture and coating on the line now, and the size it should match.' },
+  { lead: 'Look for the cause on the line:', text: 'cleaning, dipping, holder fit and the approved sample.' },
+  { lead: 'Agree the change and how to check it:', text: 'one change at a time, with a sample approved before mass production.' },
+];
+---
+
+<section class="approach section">
+  <div class="container approach__grid">
+    <div class="approach__copy">
+      <p class="eyebrow">How we work</p>
+      <h2 class="h2">Find the cause <span class="accent">first.</span></h2>
+      <div class="approach__points"><Ticks items={points} /></div>
+      <p class="approach__note">
+        Real client names, dates and line data to be confirmed.
+        <span class="tag-sample">gap: publish permission and approved case data</span>
+      </p>
+    </div>
+    <div class="approach__img">
+      <ImagePlaceholder note="Gotaj team checking a former on the line" ratio="4 / 3" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach { background: var(--cream); }
+
+  .approach__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .approach__points { margin-top: 26px; }
+
+  .approach__note {
+    margin-top: 22px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .approach__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+  }
+</style>

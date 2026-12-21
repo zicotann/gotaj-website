@@ -1,0 +1,126 @@
+---
+const questions = [
+  {
+    q: 'What is the lead time?',
+    a: 'It depends on the shape, finish and quantity. We confirm the lead time before you commit.',
+    gap: 'typical lead time',
+  },
+  {
+    q: 'Is there a minimum order?',
+    a: 'Tell us the quantity you have in mind and we will confirm what is possible for that former.',
+    gap: 'minimum order quantity',
+  },
+  {
+    q: 'What does a sample cost?',
+    a: 'It depends on the former. We confirm the cost before a sample is made.',
+    gap: 'sample cost and terms',
+  },
+];
+---
+
+<section class="faq section" id="questions">
+  <div class="container faq__grid">
+    <div class="faq__head">
+      <p class="eyebrow">Before you ask</p>
+      <h2 class="h2">Common <span class="accent">questions.</span></h2>
+      <a href="#request" class="btn btn--outline faq__cta">Start with the form <span class="arrow">→</span></a>
+    </div>
+
+    <div class="faq__list">
+      {questions.map((f) => (
+        <details class="faq__item">
+          <summary>{f.q} <span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>{f.a} <span class="tag-sample">gap: {f.gap}</span></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { background: var(--cream-2); }
+
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .faq__cta { margin-top: 26px; }
+
+  .faq__list { border-top: 1px solid var(--line); }
+
+  .faq__item { border-bottom: 1px solid var(--line); }
+  .faq__item[open] { border-bottom: 2px solid var(--orange); }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 0;
+    list-style: none;
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 112;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    transition: color 0.18s ease;
+  }
+
+  .faq__item summary::-webkit-details-marker { display: none; }
+
+  .faq__item summary:hover,
+  .faq__item[open] summary { color: var(--orange); }
+
+  .faq__item summary:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+  }
+
+  .faq__item p {
+    max-width: 60ch;
+    padding-bottom: 26px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .faq__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 1.5px;
+    background: var(--muted);
+    transform: translate(-50%, -50%);
+  }
+
+  .faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+  [open] .faq__icon {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+
+  [open] .faq__icon::before { background: #fff; }
+  [open] .faq__icon::after { opacity: 0; }
+
+  @media (max-width: 900px) {
+    .faq__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  }
+</style>

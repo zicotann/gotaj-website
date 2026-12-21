@@ -1,0 +1,105 @@
+---
+import { quoteHref } from '../data/site';
+---
+
+<section class="cross">
+  <!-- slow ripples, like the surface of a dipping tank -->
+  <div class="cross__waves" aria-hidden="true">
+    <span class="cross__wave"></span>
+    <span class="cross__wave cross__wave--2"></span>
+    <span class="cross__wave cross__wave--3"></span>
+  </div>
+
+  <div class="container cross__head">
+    <div>
+      <p class="eyebrow eyebrow--light">Beyond glove formers</p>
+      <h2 class="cross__title">Need something other<br /> than glove formers?</h2>
+      <p class="cross__sub">Gotaj also makes other ceramic shapes.</p>
+    </div>
+    <a href={quoteHref(Astro.url.pathname)} class="btn btn--light">Tell us what you need <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<style>
+  .cross {
+    position: relative;
+    overflow: hidden;
+    background: var(--darker);
+    color: var(--on-dark);
+    padding-block: 64px;
+  }
+
+  .cross__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .cross__title {
+    color: var(--on-dark);
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  }
+
+  .cross__sub {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--on-dark-soft);
+  }
+
+  /* Each wave is one 1200px tile, repeated. Moving it by exactly one tile loops without a jump. */
+  .cross__waves {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* fade out behind the heading */
+    -webkit-mask-image: linear-gradient(90deg, transparent 25%, #000 65%);
+    mask-image: linear-gradient(90deg, transparent 25%, #000 65%);
+  }
+
+  .cross__wave {
+    position: absolute;
+    left: 0;
+    bottom: 8%;
+    width: calc(100% + 1200px);
+    height: 120px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='120' fill='none' stroke='%23c4593a' stroke-width='1.5'%3E%3Cpath d='M0 60C200 10 400 10 600 60S1000 110 1200 60'/%3E%3C/svg%3E") repeat-x;
+    opacity: 0.5;
+    animation: cross-drift 38s linear infinite;
+  }
+
+  .cross__wave--2 {
+    bottom: 22%;
+    opacity: 0.28;
+    animation-duration: 54s;
+    animation-direction: reverse;
+  }
+
+  .cross__wave--3 {
+    bottom: 38%;
+    opacity: 0.16;
+    animation-duration: 72s;
+  }
+
+  @keyframes cross-drift {
+    to { transform: translate3d(-1200px, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cross__wave { animation: none; }
+  }
+
+  @media (max-width: 720px) {
+    .cross { padding-block: 52px; }
+    .cross__title br { display: none; }
+    .cross__waves {
+      -webkit-mask-image: linear-gradient(transparent 45%, #000 90%);
+      mask-image: linear-gradient(transparent 45%, #000 90%);
+    }
+    .cross__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

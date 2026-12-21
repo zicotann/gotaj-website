@@ -1,0 +1,95 @@
+---
+const choices = [
+  { title: 'Ambidextrous or hand-specific', text: 'An ambidextrous former serves for a left or right hand. A hand-specific former is made for one hand only, to mould one glove shape.' },
+  { title: 'Finish', text: 'The surface the glove is dipped on: glazed, matte glazed or unglazed. The finish changes how the glove surface looks and releases from the former.' },
+  { title: 'Texture', text: 'A pattern on the former surface, such as sand blast, spray-on or a cut pattern. It sets the texture the glove comes out with.' },
+  { title: 'Shape', text: 'The three-dimensional form of the former, matched to the glove type and the hand your buyer expects.' },
+  { title: 'Length', text: 'How long the former is, matched to the cuff length in your glove specification. Send the length you need, or a drawing that shows it.' },
+];
+---
+
+<section class="choices section">
+  <div class="container">
+    <div class="choices__head">
+      <div>
+        <p class="eyebrow">Options</p>
+        <h2 class="h2">Choices for <span class="accent">every former.</span></h2>
+      </div>
+      <p class="choices__intro">
+        Each former needs these choices. Each term is explained below. The full option list is still to be
+        confirmed. <span class="tag-sample">gap</span>
+      </p>
+    </div>
+
+    <ul class="choices__grid">
+      {choices.map((c) => (
+        <li class="choice">
+          <h3 class="choice__title">{c.title}</h3>
+          <p class="choice__text">{c.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .choices { background: var(--cream); }
+
+  .choices__head {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .choices__head .h2 { font-size: clamp(2rem, 3vw, 2.5rem); }
+
+  .choices__intro {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .choices__grid {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+
+  .choice {
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+    padding: 20px 18px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .choice__title {
+    font-size: 14px;
+    line-height: 1.25;
+    font-variation-settings: 'wdth' 108;
+  }
+
+  .choice__text {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1000px) {
+    .choices__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    .choices__head {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .choices__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .choices__grid { grid-template-columns: 1fr; }
+  }
+</style>

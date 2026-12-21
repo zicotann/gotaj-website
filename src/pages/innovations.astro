@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Innovations from '../components/Innovations.astro';
+import Trial from '../components/Trial.astro';
+import CrossSell from '../components/CrossSell.astro';
+import Footer from '../components/Footer.astro';
+import Cart from '../components/Cart.astro';
+---
+
+<BaseLayout
+  title="Innovations: Green Formers and Dipped Coating — Gotaj"
+  description="Green Formers make leftover residue easier to see during cleaning. Dipped Coating leaves a thicker, more even layer on the former."
+>
+  <Navbar />
+  <main>
+    <PageHero crumb="Innovations" eyebrow="Innovations">
+      <Fragment slot="title">We improve<br />what matters.</Fragment>
+      <p class="inno-lede">
+        By adhering to the highest quality standards, we ensure the production of top-notch, durable
+        glove-dipping ceramic formers and moulds. We are committed to continuously improving our craftsmanship
+        and driving innovation to not only meet but exceed our customers' expectations.
+      </p>
+    </PageHero>
+
+    <Innovations />
+    <Trial />
+    <CrossSell />
+  </main>
+  <Footer />
+  <Cart />
+</BaseLayout>
+
+<style>
+  .inno-lede {
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 52ch;
+  }
+</style>

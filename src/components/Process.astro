@@ -1,0 +1,328 @@
+---
+const steps = [
+  {
+    img: 'process-3.jpg',
+    title: 'Send drawing or sample',
+    text: 'A drawing, a photo or a physical former. We review the shape, tolerances and finish.',
+    cta: 'Send a drawing',
+  },
+  {
+    img: 'process-2.jpg',
+    title: 'Modelling',
+    text: 'We model the former to your spec and fix details before a sample is made.',
+    cta: 'Find a model to start from',
+  },
+  {
+    img: 'former-3.jpg',
+    title: 'Sample and line trial',
+    text: 'A sample former is made ready to run on your line for your trials.',
+    cta: 'Book sample time on the line',
+  },
+  {
+    img: 'process-4.jpg',
+    title: 'Sign-off, then production',
+    text: 'Runs production starts only after you sign the sample for approval.',
+    cta: 'Track approvals before the production run',
+  },
+];
+
+const asks = [
+  'Former type: ambidextrous or hand-specific',
+  'Glove type: surgical, examination, industrial, household or PVC / vinyl',
+  'Material: latex, nitrile, neoprene or PVC',
+  'Finish and texture: glazed, matte glazed, unglazed, sand blast, spray-on or pattern',
+  'Length, quantity and target date',
+  'A drawing, a photo or a sample former',
+];
+---
+
+<section class="process section" id="process">
+  <div class="container process__grid">
+    <aside class="process__aside">
+      <p class="eyebrow eyebrow--light">Process</p>
+      <h2 class="process__title">See it. Approve<br />it. <span class="accent">Then we make<br />the run.</span></h2>
+      <p class="process__lede">
+        We model a former from your drawing or sample before any production batch. The sample is where the decisions are confirmed.
+      </p>
+
+      <ol class="process__nav">
+        {steps.map((s, i) => (
+          <li class={i === 0 ? 'is-active' : ''} data-step-link={i}>
+            <span class="process__dot" aria-hidden="true">{i + 1}</span>
+            <a href={`#step-${i + 1}`}>{s.title}</a>
+          </li>
+        ))}
+      </ol>
+
+      <a href="#request" class="btn btn--light">Request a quote <span class="arrow">→</span></a>
+    </aside>
+
+    <div class="process__steps">
+      {steps.map((s, i) => (
+        <article class="step" id={`step-${i + 1}`} data-step={i}>
+          <div class="step__img">
+            <img src={`/images/${s.img}`} alt="" width="1200" height="720" loading="lazy" />
+            <span class="step__tag">Step {i + 1}</span>
+          </div>
+          <h3 class="step__title">{s.title}</h3>
+          <p class="step__text">{s.text}</p>
+          <a href="#request" class="btn btn--ghost-light btn--sm step__cta">{s.cta} <span class="arrow">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="process__footer">
+      <div>
+        <h3 class="process__foot-title">What to send, or what we will ask</h3>
+        <ul class="process__asks">
+          {asks.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3 class="process__foot-title">A photo is enough to start</h3>
+        <p class="process__foot-text">
+          If you do not have a drawing, photograph the former you use now next to a ruler and send it with
+          the glove type. We will take it from there.
+        </p>
+        <p class="process__foot-note">
+          No final drawing, final pattern or confidential files at this stage; we sign an NDA before those.
+        </p>
+        <a href="#request" class="btn btn--light btn--sm">Request a quote <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const stepEls = document.querySelectorAll<HTMLElement>('[data-step]');
+  const links = document.querySelectorAll<HTMLElement>('[data-step-link]');
+  if ('IntersectionObserver' in window && stepEls.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const idx = (e.target as HTMLElement).dataset.step;
+          links.forEach((l) => l.classList.toggle('is-active', l.dataset.stepLink === idx));
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    stepEls.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .process {
+    background: var(--dark);
+    color: var(--on-dark);
+    padding-block: 120px 96px;
+  }
+
+  .process__grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .process__aside {
+    position: sticky;
+    top: 110px;
+  }
+
+  .process__title {
+    color: var(--on-dark);
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+  }
+
+  .process__lede {
+    color: var(--on-dark-soft);
+    font-size: 13px;
+    margin-top: 22px;
+    max-width: 42ch;
+  }
+
+  .process__nav {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 34px;
+    position: relative;
+  }
+
+  .process__nav::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: var(--dark-line);
+  }
+
+  .process__nav li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 0;
+  }
+
+  .process__nav a {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 112;
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: -0.015em;
+    color: rgba(243, 233, 223, 0.5);
+    transition: color 0.2s ease;
+  }
+
+  .process__nav li.is-active a,
+  .process__nav a:hover {
+    color: var(--on-dark);
+  }
+
+  .process__dot {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: rgba(243, 233, 223, 0.5);
+    background: var(--dark);
+    border: 1px solid rgba(243, 233, 223, 0.22);
+    transition: all 0.2s ease;
+  }
+
+  .is-active .process__dot {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+  }
+
+  .process__steps {
+    display: grid;
+    gap: 96px;
+  }
+
+  .step__img {
+    position: relative;
+    aspect-ratio: 2.15 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #1a100b;
+  }
+
+  .step__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) sepia(0.12);
+  }
+
+  .step__tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on-dark);
+    background: rgba(34, 21, 15, 0.7);
+    padding: 5px 9px;
+    border-radius: 3px;
+  }
+
+  .step__title {
+    color: var(--on-dark);
+    font-size: 1.6rem;
+    margin-top: 24px;
+  }
+
+  .step__text {
+    color: var(--on-dark-soft);
+    font-size: 12.5px;
+    margin-top: 10px;
+    max-width: 62ch;
+  }
+
+  .step__cta {
+    margin-top: 18px;
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+
+  .process__footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 96px;
+    padding-top: 48px;
+    border-top: 1px solid var(--dark-line);
+  }
+
+  .process__foot-title {
+    color: var(--on-dark);
+    font-size: 1.1rem;
+    font-variation-settings: 'wdth' 108;
+    letter-spacing: -0.01em;
+  }
+
+  .process__asks {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: grid;
+    gap: 9px;
+  }
+
+  .process__asks li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 12px;
+    color: var(--on-dark-soft);
+  }
+
+  .process__asks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .process__foot-text {
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: var(--on-dark-soft);
+    max-width: 56ch;
+  }
+
+  .process__foot-note {
+    margin: 14px 0 20px;
+    font-size: 11px;
+    color: rgba(243, 233, 223, 0.45);
+    max-width: 60ch;
+  }
+
+  @media (max-width: 900px) {
+    .process__grid,
+    .process__footer {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .process__aside { position: static; }
+    .process__steps { gap: 64px; }
+  }
+</style>

@@ -1,0 +1,329 @@
+---
+import { contact } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  text?: string;
+  /** progress bars and "I would like to" heading above the form */
+  stepped?: boolean;
+}
+
+const {
+  eyebrow = 'Start a request',
+  text = 'Tell us what you are making and what you need to improve. We will confirm the shape, finish, quantity and lead time before you commit.',
+  stepped = false,
+} = Astro.props;
+
+const intents = ['Request samples', 'Send a drawing', 'Get a quote'];
+const gloveTypes = ['Examination', 'Surgical', 'Electrical', 'Household', 'PVC / vinyl', 'Industrial / PPE', 'Other'];
+---
+
+<section class="sample section" id="request">
+  <div class="container">
+    <div class="sample__card">
+      <div class="sample__intro">
+        <p class="eyebrow eyebrow--light">{eyebrow}</p>
+        <h2 class="sample__title">
+          <slot name="title">Send a drawing, a<br />photo, <span class="sample__dark">or a<br />sample.</span></slot>
+        </h2>
+        <p class="sample__text">{text}</p>
+
+        <ul class="sample__contact">
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+            <a href={contact.phoneHref}>{contact.phone}</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </li>
+        </ul>
+
+        <div class="sample__progress">
+          <span>{stepped ? 'Lead time' : 'Step 1 of 2'}</span>
+          <span class="sample__progress-chip">{stepped ? 'To be confirmed' : 'What do you need?'}</span>
+        </div>
+
+        <div class="basket">
+          <div class="basket__head">
+            <span>Quote basket</span>
+            <span>1 item · Clear</span>
+          </div>
+          <div class="basket__row">
+            <div>
+              <p>Examination glove former</p>
+              <p class="basket__sub">Qty to confirm</p>
+            </div>
+            <span class="basket__qty">×1</span>
+          </div>
+          <a href="#product-lines" class="basket__add">+ Add more</a>
+        </div>
+      </div>
+
+      <form class="sample__form" aria-label="Start a request">
+        {stepped && (
+          <div>
+            <div class="steps-bar" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+            <h3 class="sample__form-title" aria-hidden="true">I would like to</h3>
+            <p class="sample__form-step">Step 1 of 3</p>
+          </div>
+        )}
+
+        <fieldset class="intent">
+          <legend class="sr-only">{stepped ? 'I would like to' : 'What do you need?'}</legend>
+          {intents.map((t, i) => (
+            <label class="intent__opt">
+              <input type="radio" name="intent" value={t} checked={i === 2} />
+              <span>{t}</span>
+            </label>
+          ))}
+        </fieldset>
+
+        <div class="field">
+          <label for="glove-type">Glove type</label>
+          <select id="glove-type" name="glove-type">
+            {gloveTypes.map((g) => <option>{g}</option>)}
+          </select>
+        </div>
+
+        <div class="sample__submit">
+          <button type="submit" class="btn btn--primary">Continue <span class="arrow">→</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sample {
+    background: var(--cream-2);
+    padding-block: 120px;
+  }
+
+  .sample__card {
+    display: grid;
+    grid-template-columns: 0.82fr 1fr;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: var(--paper);
+  }
+
+  .sample__intro {
+    background: var(--orange);
+    color: #fff;
+    padding: 52px 44px 44px;
+  }
+
+  .sample__intro .eyebrow { color: rgba(255, 255, 255, 0.75); }
+
+  .sample__title {
+    color: #fff;
+    font-size: clamp(2rem, 3.4vw, 2.7rem);
+  }
+
+  /* :global so the accent also applies to a title passed in by a page */
+  .sample__title :global(.sample__dark) { color: var(--ink); }
+
+  .sample__text {
+    margin-top: 18px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 44ch;
+  }
+
+  .sample__contact {
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 0;
+    display: grid;
+    gap: 8px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .sample__contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sample__progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .sample__progress-chip {
+    background: #fff;
+    color: var(--orange-600);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .basket {
+    margin-top: 22px;
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 16px 16px 14px;
+    font-size: 11.5px;
+  }
+
+  .basket__head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 14px;
+  }
+
+  .basket__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .basket__sub {
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 2px;
+  }
+
+  .basket__qty {
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+
+  .basket__add {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .sample__form {
+    padding: 52px 44px;
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .steps-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .steps-bar span {
+    height: 3px;
+    border-radius: 99px;
+    background: var(--sand);
+  }
+
+  .steps-bar .is-on { background: var(--orange); }
+
+  .sample__form-title { font-size: 1.25rem; }
+
+  .sample__form-step {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .intent {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .intent__opt input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .intent__opt span {
+    display: block;
+    padding: 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .intent__opt span:hover { border-color: var(--muted); }
+
+  .intent__opt input:checked + span {
+    border: 1.5px solid var(--orange);
+    background: #fdf6f2;
+    color: var(--ink);
+  }
+
+  .intent__opt input:focus-visible + span {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .field select {
+    font: inherit;
+    font-size: 13px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .field select:focus {
+    outline: none;
+    border-color: var(--orange);
+  }
+
+  .sample__submit {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 900px) {
+    .sample__card { grid-template-columns: 1fr; }
+    .sample__intro,
+    .sample__form { padding: 36px 26px; }
+  }
+
+  @media (max-width: 520px) {
+    .intent { grid-template-columns: 1fr; }
+  }
+</style>

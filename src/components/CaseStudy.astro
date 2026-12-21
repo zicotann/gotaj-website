@@ -1,0 +1,314 @@
+---
+// The full story of one case, always in the same order: problem, what we found,
+// what changed, result. Steps run down a line on the left, photos are staggered on the right.
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import Ticks from './Ticks.astro';
+import type { Case } from '../data/cases';
+
+interface Props {
+  study: Case;
+}
+
+const { study } = Astro.props;
+const { problem, finding, change, result, related } = study;
+
+const withColon = (points: Case['finding']['points']) => points.map((p) => ({ ...p, lead: `${p.lead}:` }));
+
+const facts = [
+  { title: 'How it was measured', ...result.measured },
+  { title: 'Over what period', ...result.period },
+  { title: 'Limits', ...result.limits },
+];
+---
+
+<section class="story">
+  <div class="container story__grid">
+    <div class="story__steps">
+      <section class="story-step">
+        <h2 class="story-step__label">The problem</h2>
+        <p class="story-step__text">{problem.text} <span class="tag-sample">sample</span></p>
+        <p class="story-step__note">Client line details <span class="tag-sample">gap: to be confirmed</span></p>
+      </section>
+
+      <section class="story-step">
+        <h2 class="story-step__label">What we found</h2>
+        <p class="story-step__lead">{finding.title}</p>
+        <p class="story-step__text">{finding.text} <span class="tag-sample">sample</span></p>
+        <div class="story-step__points"><Ticks items={withColon(finding.points)} /></div>
+        <p class="story-step__note">{finding.note} <span class="tag-sample">gap: {finding.gap}</span></p>
+      </section>
+
+      <section class="story-step">
+        <h2 class="story-step__label">What changed</h2>
+        <p class="story-step__lead">{change.title}</p>
+        <p class="story-step__text">{change.text} <span class="tag-sample">sample</span></p>
+        <div class="story-step__points"><Ticks items={withColon(change.points)} /></div>
+        <p class="story-step__note"><span class="tag-sample">gap: {change.gap}</span></p>
+      </section>
+
+      <section class="story-step">
+        <h2 class="story-step__label">The result</h2>
+        <p class="story-step__lead">{result.title}</p>
+        <p class="story-step__text">{result.text} <span class="tag-sample">sample</span></p>
+
+        <div class="story__cards">
+          {[result.before, result.after].map((s) => (
+            <div class="story-card story-card--photo">
+              <ImagePlaceholder note={s.photo} ratio="16 / 10" />
+              <h3 class="story-card__title">{s.title}</h3>
+              <p class="story-card__text">{s.text} <span class="tag-sample">sample</span></p>
+            </div>
+          ))}
+          {facts.map((f) => (
+            <div class="story-card">
+              <h3 class="story-card__title">{f.title}</h3>
+              <p class="story-card__text">
+                {f.text}
+                {f.sample && <span class="tag-sample">sample</span>}
+                {f.gap && <span class="tag-sample">gap: {f.gap}</span>}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p class="story-step__note">
+          Figures and dates to be confirmed. <span class="tag-sample">gap: approved photos, checklist and exact dates</span>
+        </p>
+      </section>
+    </div>
+
+    <div class="story__media">
+      <div class="story__photo story__photo--wide"><ImagePlaceholder note={problem.photo} ratio="14 / 9" /></div>
+      <div class="story__photo story__photo--tall"><ImagePlaceholder note={finding.photo} ratio="2 / 3" /></div>
+      <div class="story__photo story__photo--wide"><ImagePlaceholder note={change.photo} ratio="4 / 5" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs section">
+  <div class="container cs__related">
+    <div class="cs__copy">
+      <p class="eyebrow">Related</p>
+      <h2 class="h2">{related.title}</h2>
+      <p class="cs__text">{related.text}</p>
+    </div>
+    <ul class="cs__links">
+      {related.links.map((l) => (
+        <li>
+          <a href={l.href}>
+            <span class="cs__link-label">{l.label}</span>
+            <span class="cs__small">{l.text} {l.sample && <span class="tag-sample">sample</span>}</span>
+            <span class="cs__link-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Story: continues the page header's background */
+  .story {
+    position: relative;
+    overflow: hidden;
+    background: var(--cream-2);
+    padding-block: 24px 112px;
+  }
+
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+
+  .story__steps {
+    display: grid;
+    gap: 52px;
+    border-left: 1px solid var(--line);
+  }
+
+  .story-step {
+    position: relative;
+    padding-left: 26px;
+  }
+
+  /* marker on the line, beside each heading */
+  .story-step::before {
+    content: '';
+    position: absolute;
+    left: -2.5px;
+    top: -3px;
+    width: 4px;
+    height: 32px;
+    border-radius: 2px;
+    background: var(--orange);
+  }
+
+  .story-step__label {
+    font-size: 1.3rem;
+    line-height: 26px;
+    font-variation-settings: 'wdth' 110;
+  }
+
+  .story-step__lead {
+    margin-top: 14px;
+    font-weight: 600;
+  }
+
+  .story-step__text {
+    margin-top: 6px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  .story-step__label + .story-step__text { margin-top: 14px; }
+
+  .story-step__points { margin-top: 18px; }
+
+  .story-step__note {
+    margin-top: 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .story__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .story-card {
+    padding: 20px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .story-card--photo { padding: 10px 10px 20px; }
+  .story-card--photo .story-card__title { margin: 16px 10px 0; }
+  .story-card--photo .story-card__text { margin-inline: 10px; }
+
+  .story-card__title {
+    font-size: 15px;
+    line-height: 1.25;
+    font-variation-settings: 'wdth' 108;
+  }
+
+  .story-card__text {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .story-card:last-child { grid-column: 1 / -1; }
+
+  /* Staggered photos, with a ring behind them */
+  .story__media {
+    position: relative;
+    /* spread the photos down the full height of the story */
+    align-self: stretch;
+    align-content: space-between;
+    display: grid;
+    gap: 28px;
+  }
+
+  .story__media::before {
+    content: '';
+    position: absolute;
+    top: 230px;
+    right: -60px;
+    width: 420px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(200deg, rgba(196, 89, 58, 0.04), rgba(196, 89, 58, 0.26));
+    -webkit-mask: radial-gradient(closest-side, transparent 71%, #000 71.5%);
+    mask: radial-gradient(closest-side, transparent 71%, #000 71.5%);
+  }
+
+  .story__photo { position: relative; }
+  .story__photo :global(.ph) { border-radius: var(--radius-lg); }
+  .story__photo--wide { width: 84%; justify-self: end; }
+  .story__photo--tall { width: 82%; }
+
+  /* Related pages */
+  .cs { background: var(--cream); padding-block: 88px; }
+
+  .cs__related {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .cs .h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+
+  .cs__text {
+    margin-top: 16px;
+    max-width: 58ch;
+    color: var(--ink-soft);
+  }
+
+  .cs__small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .cs__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .cs__links li { border-bottom: 1px solid var(--line); }
+
+  .cs__links a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 20px;
+    padding: 18px 0;
+  }
+
+  .cs__link-label {
+    font-weight: 600;
+    transition: color 0.18s ease;
+  }
+
+  .cs__links .cs__small {
+    grid-column: 1;
+    margin-top: 2px;
+  }
+
+  .cs__links .cs__small::first-letter { text-transform: uppercase; }
+
+  .cs__link-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: var(--orange);
+    transition: transform 0.18s ease;
+  }
+
+  .cs__links a:hover .cs__link-label { color: var(--orange); }
+  .cs__links a:hover .cs__link-arrow { transform: translateX(3px); }
+
+  @media (max-width: 900px) {
+    .story { padding-block: 8px 64px; }
+    .story__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+
+    /* photos sit in a row under the story */
+    .story__media { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .story__media::before { display: none; }
+    .story__photo { width: 100%; }
+    .story__photo :global(.ph) { aspect-ratio: 3 / 4 !important; }
+
+    .cs { padding-block: 64px; }
+    .cs__related { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+
+  @media (max-width: 600px) {
+    .story-step { padding-left: 20px; }
+    .story__cards { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

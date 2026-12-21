@@ -1,0 +1,95 @@
+---
+import Ticks from './Ticks.astro';
+
+interface Props {
+  eyebrow?: string;
+  text?: string;
+  points?: { lead: string; text: string }[];
+  cardTitle?: string;
+  cardText?: string;
+  link?: { label: string; href: string };
+}
+
+const {
+  eyebrow = 'Start small',
+  text = 'Try Green Formers or Dipped Coating on a single line first. A drawing, a photo or a sample former is enough to start.',
+  points = [
+    { lead: 'Send what you have:', text: 'a drawing, a photo or a sample.' },
+    { lead: 'You approve the sample', text: 'before mass production.' },
+    { lead: 'We confirm', text: 'shape, finish, quantity and lead time before you commit.' },
+  ],
+  cardTitle = 'Start with the Contact form',
+  cardText = 'Tell us the glove type, the former you use now and what you want to improve. Missing details are fine.',
+  link = { label: 'Match the former you use now', href: '/formers#match' },
+} = Astro.props;
+---
+
+<section class="trial section" id="request">
+  <div class="container trial__grid">
+    <div class="trial__copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h2"><slot name="title">Ask about <span class="accent">a trial.</span></slot></h2>
+      <p class="trial__text">{text}</p>
+      <div class="trial__points"><Ticks items={points} /></div>
+    </div>
+
+    <div class="trial__card">
+      <h3 class="trial__card-title">{cardTitle}</h3>
+      <p class="trial__text">{cardText}</p>
+      <div class="trial__actions">
+        <a href="/contact#request" class="btn btn--primary">Request a quote <span class="arrow">→</span></a>
+        <a href={link.href} class="btn btn--outline">{link.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trial { background: var(--cream-2); }
+
+  .trial__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .trial__text {
+    margin-top: 16px;
+    max-width: 50ch;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .trial__points { margin-top: 24px; }
+
+  .trial__card {
+    padding: 36px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .trial__card-title {
+    font-size: 1.5rem;
+    font-variation-settings: 'wdth' 110;
+  }
+
+  .trial__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .trial__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .trial__card { padding: 26px 20px; }
+  }
+</style>

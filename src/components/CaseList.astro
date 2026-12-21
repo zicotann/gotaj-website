@@ -1,0 +1,308 @@
+---
+// Top of the Results page: every case study, with topic tabs, sorting and a list / grid switch.
+import Breadcrumbs from './Breadcrumbs.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import { cases } from '../data/cases';
+
+const topics = ['All', ...new Set(cases.map((c) => c.topic))];
+---
+
+<section class="cases" id="case-studies" data-cases>
+  <div class="container">
+    <Breadcrumbs crumb="Results" />
+
+    <div class="cases__head">
+      <h1 class="cases__title">Case studies <span class="accent">by problem.</span></h1>
+      <p class="cases__intro">
+        See how Gotaj diagnoses and resolves real manufacturing bottlenecks for glove makers.
+      </p>
+    </div>
+
+    <div class="cases__bar">
+      <div class="cases__tabs" role="group" aria-label="Filter case studies by topic">
+        {topics.map((t, i) => (
+          <button type="button" class="cases__tab" aria-pressed={i === 0 ? 'true' : 'false'} data-topic={t}>{t}</button>
+        ))}
+      </div>
+
+      <div class="cases__tools">
+        <label class="cases__sort">
+          <span>Sort</span>
+          <select data-sort>
+            <option value="default">Default</option>
+            <option value="az">A to Z</option>
+            <option value="za">Z to A</option>
+          </select>
+        </label>
+        <div class="cases__views" role="group" aria-label="Layout">
+          <button type="button" aria-label="Grid view" aria-pressed="false" data-view="grid">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5" /><rect x="11" y="2" width="7" height="7" rx="1.5" /><rect x="2" y="11" width="7" height="7" rx="1.5" /><rect x="11" y="11" width="7" height="7" rx="1.5" /></svg>
+          </button>
+          <button type="button" aria-label="List view" aria-pressed="true" data-view="list">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5h11M7 10h11M7 15.5h11M2.5 4.5h.01M2.5 10h.01M2.5 15.5h.01" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="cases__list" data-list>
+      {cases.map((c) => (
+        <li class="case-row" data-topic={c.topic} data-title={c.title}>
+          <div class="case-row__img"><ImagePlaceholder note={c.photo} ratio="16 / 10" /></div>
+          <div class="case-row__meta">
+            <span class="case-row__topic">{c.topic}</span>
+            {c.date ? <span class="case-row__date">{c.date}</span> : <span class="tag-sample">gap: date</span>}
+          </div>
+          <div class="case-row__body">
+            <h2 class="case-row__title">
+              <a href={`/results/${c.slug}`}>{c.title}</a> <span class="tag-sample">sample</span>
+            </h2>
+            <p class="case-row__text">{c.card.changed} {c.card.result}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="cases__note">
+      Client identity and exact line data <span class="tag-sample">gap: to be confirmed</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cases]')!;
+  const list = root.querySelector<HTMLElement>('[data-list]')!;
+  const rows = [...list.querySelectorAll<HTMLElement>('.case-row')];
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('.cases__tab')];
+  const views = [...root.querySelectorAll<HTMLButtonElement>('[data-view]')];
+  const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+
+  const press = (group: HTMLButtonElement[], active: HTMLButtonElement) =>
+    group.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
+
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      press(tabs, tab);
+      const topic = tab.dataset.topic;
+      rows.forEach((r) => (r.hidden = topic !== 'All' && r.dataset.topic !== topic));
+    }),
+  );
+
+  views.forEach((view) =>
+    view.addEventListener('click', () => {
+      press(views, view);
+      list.classList.toggle('is-grid', view.dataset.view === 'grid');
+    }),
+  );
+
+  const applySort = () => {
+    const sorted = [...rows];
+    if (sort.value !== 'default') {
+      const dir = sort.value === 'az' ? 1 : -1;
+      sorted.sort((a, b) => dir * a.dataset.title!.localeCompare(b.dataset.title!));
+    }
+    list.append(...sorted);
+  };
+  sort.addEventListener('change', applySort);
+  // browsers can restore the last choice on reload
+  if (sort.value !== 'default') applySort();
+</script>
+
+<style>
+  .cases {
+    /* run behind the sticky nav, like PageHero */
+    margin-top: -76px;
+    padding: 140px 0 32px;
+    background:
+      radial-gradient(45% 560px at 100% 0%, rgba(196, 89, 58, 0.14), transparent 70%),
+      var(--cream-2);
+  }
+
+  .cases__title { font-size: clamp(2.4rem, 5vw, 3.9rem); }
+
+  .cases__intro {
+    margin-top: 22px;
+    max-width: 68ch;
+    color: var(--ink-soft);
+  }
+
+  /* Tabs and tools */
+  .cases__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-top: 56px;
+  }
+
+  .cases__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+  }
+
+  .cases__bar button {
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    transition: color 0.18s ease;
+  }
+
+  .cases__bar button:hover,
+  .cases__bar button[aria-pressed='true'] { color: var(--ink); }
+
+  .cases__bar :is(button, select):focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .cases__tab {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 110;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .cases__tools,
+  .cases__sort,
+  .cases__views {
+    display: flex;
+    align-items: center;
+  }
+
+  .cases__tools { gap: 28px; }
+
+  .cases__sort {
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .cases__sort select {
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .cases__views { gap: 14px; }
+  .cases__views button { display: grid; padding: 6px; }
+
+  /* List view */
+  .cases__list {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+
+  .case-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 23% minmax(0, 1fr);
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-row[hidden] { display: none; }
+
+  .case-row__img { display: none; }
+
+  .case-row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 4px;
+    font-size: 13px;
+  }
+
+  .case-row__topic { font-weight: 500; }
+  .case-row__date { color: var(--muted); }
+
+  .case-row__title {
+    font-size: 1.5rem;
+    font-variation-settings: 'wdth' 110;
+    line-height: 1.2;
+  }
+
+  .case-row__title a { transition: color 0.18s ease; }
+  .case-row:hover .case-row__title a { color: var(--orange); }
+
+  /* the whole row is clickable */
+  .case-row__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .case-row__title a:focus-visible { outline: none; }
+  .case-row__title a:focus-visible::after { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+  .case-row__text {
+    margin-top: 14px;
+    max-width: 66ch;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  /* Grid view */
+  .is-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+
+  .is-grid .case-row {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+  }
+
+  .is-grid .case-row[hidden] { display: none; }
+  .is-grid .case-row__img { display: block; }
+
+  .is-grid .case-row__meta {
+    flex-direction: row;
+    align-items: center;
+    padding: 18px 0 10px;
+  }
+
+  .is-grid .case-row__title { font-size: 1.25rem; }
+  .is-grid .case-row__text { margin-top: 10px; font-size: 13px; }
+
+  .cases__note {
+    margin-top: 28px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .cases { padding: 112px 0 16px; }
+    .is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    .cases__bar { margin-top: 40px; }
+    .cases__tabs { gap: 4px 20px; }
+
+    .case-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      padding: 28px 0;
+    }
+
+    .case-row__meta { flex-direction: row; align-items: center; }
+    .is-grid .case-row { gap: 0; }
+  }
+
+  @media (max-width: 560px) {
+    .is-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

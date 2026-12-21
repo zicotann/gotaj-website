@@ -1,0 +1,344 @@
+/* ============================================================
+   Gotaj — Global styles, design tokens & shared primitives
+   ============================================================ */
+
+:root {
+  --cream: #f6efe8;
+  --cream-2: #faf6f2;
+  --sand: #f0e4d7;
+  --sand-2: #ece0d0;
+  --paper: #ffffff;
+
+  --ink: #231a15;
+  --ink-soft: #4d423b;
+  --muted: #847870;
+
+  --orange: #c4593a;
+  --orange-600: #a84629;
+  --orange-050: #f8e3d8;
+
+  --green: #4f7a45;
+  --green-600: #3f6537;
+  --green-050: #eef0e6;
+
+  --dark: #321d16;
+  --darker: #22150f;
+  --footer: #2d1b15;
+  --on-dark: #f3e9df;
+  --on-dark-soft: rgba(243, 233, 223, 0.66);
+  --dark-line: rgba(243, 233, 223, 0.12);
+
+  --line: #e3d8cc;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --container: 1200px;
+  --gutter: 28px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Archivo', 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-sm: 0 1px 2px rgba(35, 26, 21, 0.05), 0 1px 3px rgba(35, 26, 21, 0.04);
+  --shadow: 0 10px 30px rgba(35, 26, 21, 0.08);
+  --shadow-lg: 0 30px 70px rgba(35, 26, 21, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--cream);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* slide-in reveals start off to the side; never let them cause sideways scroll */
+  overflow-x: clip;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 118%;
+  font-variation-settings: 'wdth' 118;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.accent { color: var(--orange); }
+.accent-green { color: var(--green); }
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: 112px;
+}
+
+.h2 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+}
+
+/* Small mono eyebrow with a leading rule: "—— THE FORMER, UP CLOSE" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 18px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.eyebrow--muted { color: var(--muted); }
+.eyebrow--green { color: var(--green); }
+.eyebrow--light { color: var(--on-dark-soft); }
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* "sample" placeholder chip used next to illustrative numbers */
+.tag-sample {
+  display: inline-block;
+  vertical-align: middle;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: var(--orange-050);
+  color: var(--orange-600);
+  font-style: normal;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 14px 20px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn .arrow {
+  font-size: 1.05em;
+  transition: transform 0.18s ease;
+}
+
+.btn:hover .arrow { transform: translateX(3px); }
+
+.btn--primary { background: var(--orange); color: #fff; }
+.btn--primary:hover { background: var(--orange-600); }
+
+.btn--green { background: var(--green); color: #fff; }
+.btn--green:hover { background: var(--green-600); }
+
+.btn--outline {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn--outline:hover { border-color: var(--ink); }
+
+.btn--light { background: #fff; color: var(--ink); }
+.btn--light:hover { background: var(--sand); }
+
+.btn--ghost-light {
+  background: transparent;
+  color: var(--on-dark);
+  border-color: rgba(243, 233, 223, 0.28);
+}
+.btn--ghost-light:hover { border-color: rgba(243, 233, 223, 0.6); }
+
+.btn--sm {
+  padding: 10px 14px;
+  font-size: 12.5px;
+}
+
+.btn--block { width: 100%; }
+
+/* ---------- Screen reader ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .section { padding-block: 72px; }
+  :root { --gutter: 20px; }
+}
+
+/* ============================================================
+   Scroll motion
+   `.motion` is added to <html> by the script in BaseLayout, so
+   without JS (or with reduced motion) everything stays visible.
+   ============================================================ */
+:root {
+  --ease-out: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    clip-path 1.1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+
+.motion [data-reveal='fade'] { transform: none; }
+.motion [data-reveal='scale'] { transform: scale(0.94) translate3d(0, 18px, 0); }
+.motion [data-reveal='left'] { transform: translate3d(-36px, 0, 0); }
+.motion [data-reveal='right'] { transform: translate3d(36px, 0, 0); }
+.motion [data-reveal='clip'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0 round var(--radius));
+}
+
+.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0 round var(--radius));
+}
+
+/* Bars grow once their card is on screen */
+.motion .stat__bar span,
+.motion .chart__bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.3s var(--ease-out) 0.35s;
+}
+
+.motion .is-bars .stat__bar span,
+.motion .is-bars .chart__bar { transform: scaleX(1); }
+
+.motion .is-bars .chart__row + .chart__row .chart__bar { transition-delay: 0.55s; }
+
+/* Accent words sweep in after their heading. Accents that span a line
+   break only fade, because inline-block would reflow the heading. */
+.motion [data-reveal] .accent,
+.motion [data-reveal] .accent-green {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + 220ms);
+}
+
+.motion [data-reveal] .accent:not(:has(br)),
+.motion [data-reveal] .accent-green:not(:has(br)) {
+  display: inline-block;
+  transform: translate3d(0, 0.35em, 0);
+}
+
+.motion [data-reveal].is-in .accent,
+.motion [data-reveal].is-in .accent-green {
+  opacity: 1;
+  transform: none;
+}
+
+/* Parallax targets get a little overscan so edges never show */
+.motion [data-parallax] {
+  will-change: transform;
+}
+
+/* Nav gains a hairline + shadow once the page scrolls */
+.nav { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+.motion .nav { animation: nav-in 0.8s var(--ease-out) both; }
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translate3d(0, -14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.nav.is-scrolled {
+  box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(35, 26, 21, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* section padding is tighter on small screens: keep menu jumps clear of the sticky nav */
+@media (max-width: 960px) {
+  html { scroll-padding-top: 28px; }
+}

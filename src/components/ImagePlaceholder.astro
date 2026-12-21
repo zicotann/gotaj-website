@@ -1,0 +1,32 @@
+---
+// Blank blurred grey stand-in for a photo that has not been supplied yet.
+// `note` says what the photo should show. It is only visible in the markup,
+// so visitors and screen readers are not told about an image that is not there.
+interface Props {
+  note: string;
+  ratio?: string;
+}
+
+const { note, ratio = '4 / 3' } = Astro.props;
+---
+
+<div class="ph" style={`aspect-ratio:${ratio}`} data-image-needed={note} aria-hidden="true"></div>
+
+<style>
+  .ph {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: #cfccc9;
+  }
+
+  .ph::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(38% 46% at 34% 32%, #e6e4e2 0%, transparent 100%),
+      radial-gradient(42% 50% at 72% 70%, #b3afac 0%, transparent 100%);
+    filter: blur(28px);
+  }
+</style>

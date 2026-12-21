@@ -1,0 +1,40 @@
+---
+/**
+ * Shows /public/images/<file> when it exists; otherwise falls back to the
+ * SVG hand-former render so the layout still works before photos arrive.
+ * See IMAGE-PROMPTS.md for the photo each filename expects.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import GloveFormer from './GloveFormer.astro';
+
+interface Props {
+  file: string;
+  alt: string;
+  tone?: 'white' | 'beige' | 'green';
+  class?: string;
+  /** wrapper class used for the SVG fallback (positions the drawing) */
+  fallbackClass?: string;
+  loading?: 'lazy' | 'eager';
+  base?: boolean;
+}
+
+const { file, alt, tone = 'white', class: className = '', fallbackClass = '', loading = 'lazy', base = true } = Astro.props;
+const hasPhoto = existsSync(join(process.cwd(), 'public', 'images', file));
+---
+
+{hasPhoto ? (
+  <img class={`former-photo ${className}`} src={`/images/${file}`} alt={alt} loading={loading} decoding="async" />
+) : (
+  <div class={fallbackClass}><GloveFormer tone={tone} base={base} /></div>
+)}
+
+<style>
+  .former-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

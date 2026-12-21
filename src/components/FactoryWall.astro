@@ -1,0 +1,151 @@
+---
+/**
+ * One continuous factory wall behind the hero and the section after it.
+ * The hero brings the window photo (see Hero.astro); this adds the plain wall
+ * below it, one set of moving daylight over everything, and the fade to cream.
+ */
+---
+
+<div class="wall">
+  <div class="wall__texture" aria-hidden="true"></div>
+  <slot />
+  <div class="wall__shade" aria-hidden="true"></div>
+  <div class="wall__light" aria-hidden="true">
+    <div class="wall__glow"></div>
+    <div class="wall__rays"></div>
+  </div>
+  <div class="wall__fade" aria-hidden="true"></div>
+</div>
+
+<style>
+  .wall {
+    --nav-h: 76px;
+    /* how much of the former shows at the foot of the hero */
+    --peek: 170px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* slide under the sticky nav so the wall runs behind it */
+    margin-top: calc(var(--nav-h) * -1);
+    background: #b8b1a5;
+  }
+
+  @media (max-width: 1100px) {
+    .wall { --peek: 100px; }
+  }
+
+  /* Layers, back to front: texture -3, hero photo -2, light and fade -1, content */
+  .wall__texture,
+  .wall__shade,
+  .wall__light,
+  .wall__fade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* repeats at a fixed size, so it stays sharp however tall the section gets */
+  .wall__texture {
+    z-index: -3;
+    background: url('/images/factory-wall-texture.webp') center top / 768px repeat;
+  }
+
+  @media (max-width: 900px) {
+    .wall__texture { background-size: 512px; }
+  }
+
+  .wall__shade {
+    background: radial-gradient(ellipse at 18% 40%, rgba(37, 37, 41, 0.58), rgba(50, 49, 49, 0.29) 43%, transparent 80%);
+    mix-blend-mode: multiply;
+    opacity: 0.14;
+  }
+
+  .wall__light {
+    overflow: hidden;
+    mix-blend-mode: screen;
+  }
+
+  .wall__glow {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(ellipse at 78% 26%, rgba(255, 247, 225, 0.85), rgba(255, 244, 219, 0.55) 18%, rgba(255, 245, 225, 0.17) 35%, transparent 53%),
+      radial-gradient(ellipse at 68% 75%, rgba(255, 246, 225, 0.48), rgba(255, 244, 219, 0.25) 20%, transparent 49%);
+    opacity: 0.35;
+  }
+
+  .wall__rays {
+    position: absolute;
+    inset: -25%;
+    background: linear-gradient(
+      145deg,
+      transparent 22%,
+      rgba(255, 245, 226, 0.12) 31%,
+      rgba(255, 246, 228, 0.75) 40%,
+      rgba(255, 245, 225, 0.45) 47%,
+      transparent 58%,
+      rgba(255, 245, 222, 0.38) 67%,
+      transparent 82%
+    );
+    filter: blur(24px);
+    transform-origin: 85% 12%;
+    opacity: 0.35;
+  }
+
+  /* eased steps, so the wall melts into the cream with no visible edge */
+  .wall__fade {
+    top: auto;
+    /* 1px over the edge, so rounding never leaves a hairline of wall */
+    bottom: -1px;
+    height: 640px;
+    background: linear-gradient(
+      to top,
+      rgb(246, 239, 232) 0%,
+      rgb(246, 239, 232) 8%,
+      rgba(246, 239, 232, 0.92) 22%,
+      rgba(246, 239, 232, 0.7) 42%,
+      rgba(246, 239, 232, 0.38) 63%,
+      rgba(246, 239, 232, 0.12) 83%,
+      rgba(246, 239, 232, 0) 100%
+    );
+  }
+
+  /* three loops of different lengths, so the light never visibly repeats */
+  :global(.motion) .wall__glow { animation: wall-glow 23.7s ease-in-out infinite; }
+  :global(.motion) .wall__rays { animation: wall-rays 17.3s ease-in-out infinite; }
+  :global(.motion) .wall__shade { animation: wall-shade 29.1s ease-in-out infinite; }
+
+  @keyframes wall-glow {
+    0%, 100% { transform: translate(5%, -3%) scale(1.01); opacity: 0.28; }
+    15% { transform: translate(-17%, 9%) scale(1.2); opacity: 1; }
+    26% { transform: translate(-15%, 7%) scale(1.18); opacity: 0.9; }
+    40% { transform: translate(-5%, -1%) scale(1.06); opacity: 0.42; }
+    48% { transform: translate(-12%, 4%) scale(1.14); opacity: 0.74; }
+    68% { transform: translate(10%, -5%) scale(0.95); opacity: 0.16; }
+    84% { transform: translate(-8%, 10%) scale(1.17); opacity: 0.8; }
+    92% { transform: translate(-7%, 7%) scale(1.12); opacity: 0.61; }
+  }
+
+  @keyframes wall-rays {
+    0%, 100% { transform: rotate(-3deg) translateX(12%); opacity: 0.29; }
+    18% { transform: rotate(2deg) translateX(-13%); opacity: 0.88; }
+    33% { transform: rotate(6deg) translateX(-20%); opacity: 0.72; }
+    48% { transform: rotate(3deg) translateX(-10%); opacity: 0.44; }
+    57% { transform: rotate(7deg) translateX(-18%); opacity: 0.98; }
+    67% { transform: rotate(4deg) translateX(-8%); opacity: 0.68; }
+    87% { transform: rotate(-5deg) translateX(17%); opacity: 0.11; }
+  }
+
+  /* kept light: any darker and the text on the wall gets hard to read */
+  @keyframes wall-shade {
+    0%, 100% { opacity: 0.25; }
+    13% { opacity: 0.02; }
+    20% { opacity: 0.05; }
+    39% { opacity: 0.31; }
+    52% { opacity: 0.17; }
+    59% { opacity: 0.04; }
+    77% { opacity: 0.08; }
+    88% { opacity: 0.32; }
+  }
+</style>

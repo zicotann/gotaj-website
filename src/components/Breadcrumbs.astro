@@ -1,0 +1,25 @@
+---
+interface Props {
+  crumb: string;
+  /** page between Home and this one */
+  parent?: { label: string; href: string };
+}
+
+const { crumb, parent } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span aria-hidden="true">/</span>
+  {parent && <><a href={parent.href}>{parent.label}</a> <span aria-hidden="true">/</span></>}
+  <span aria-current="page">{crumb}</span>
+</nav>
+
+<style>
+  .crumbs {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  .crumbs a:hover { color: var(--orange); }
+</style>
