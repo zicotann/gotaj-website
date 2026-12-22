@@ -188,7 +188,7 @@ const current = (href: string) => (href === path ? 'page' : path.startsWith(`${h
   .nav__links a[aria-current] {
     margin: -5px -14px;
     padding: 5px 14px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--dark);
     color: var(--on-dark);
   }

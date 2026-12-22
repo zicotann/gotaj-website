@@ -1,0 +1,146 @@
+---
+// Homepage route into the range: pick a glove, land on its entry on /formers.
+// The full catalogue is Range.astro. href targets are the ids set in GloveTypes.astro.
+const gloves = [
+  { title: 'Surgical', img: 'preview-surgical.png', href: '/formers#type-surgical', cta: 'See surgical formers' },
+  { title: 'Examination', img: 'preview-examination.png', href: '/formers#type-examination', cta: 'See examination formers' },
+  { title: 'House and PVC / vinyl', img: 'preview-household.png', href: '/formers#type-household', cta: 'See house formers' },
+  { title: 'Industrial / PPE', img: 'preview-industrial.png', href: '/formers#type-industrial', cta: 'See industrial formers' },
+];
+---
+
+<section class="preview section" id="product-lines">
+  <div class="container">
+    <div class="preview__head">
+      <h2 class="h2">Every glove needs<br /><span class="accent">its own former.</span></h2>
+      <p class="preview__intro">Find the one for the glove you make. We shape and finish it to your specification.</p>
+    </div>
+
+    <ul class="preview__grid">
+      {gloves.map((g) => (
+        <li class="peek">
+          <a href={g.href}>
+            <span class="peek__img">
+              <img src={`/images/${g.img}`} alt="" width="800" height="652" loading="lazy" decoding="async" />
+            </span>
+            <h3 class="peek__title">{g.title}</h3>
+            <span class="peek__cta"><span class="peek__label">{g.cta}</span> <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="preview__all">
+      <a href="/formers" class="btn btn--primary">See all ceramic formers <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .preview { background: var(--cream-2); }
+
+  .preview__head { text-align: center; }
+
+  .preview__all {
+    margin-top: 48px;
+    text-align: center;
+  }
+
+  .preview__intro {
+    margin: 18px auto 0;
+    max-width: 50ch;
+    text-wrap: balance;
+    color: var(--muted);
+  }
+
+  .preview__grid {
+    list-style: none;
+    margin: 56px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* light panel with the picture inset, a shade darker than the section */
+  .peek a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    background: #f1e8de;
+  }
+
+  .peek a:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+  }
+
+  /* blurred cement wall; each card shows a different patch of it */
+  .peek__img {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 800 / 652;
+    border-radius: var(--radius-sm);
+    background: #8c887d url('/images/cement-blur.webp') 0% 30% / 190% auto;
+  }
+
+  .peek:nth-child(2) .peek__img { background-position: 35% 80%; }
+  .peek:nth-child(3) .peek__img { background-position: 65% 10%; }
+  .peek:nth-child(4) .peek__img { background-position: 100% 60%; }
+
+  .peek__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: drop-shadow(0 10px 16px rgba(35, 26, 21, 0.32));
+    transform-origin: 50% 100%;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .peek a:hover img { transform: scale(1.04); }
+
+  .peek__title {
+    margin: 18px 6px 12px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    font-variation-settings: 'wdth' 108;
+  }
+
+  /* looks like a text link; the whole card is the link */
+  .peek__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: auto 6px 8px;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .peek__label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .peek__cta .arrow { transition: transform 0.2s ease; }
+
+  .peek a:hover .peek__cta { color: var(--orange); }
+  .peek a:hover .arrow { transform: translateX(3px); }
+
+  @media (max-width: 1100px) {
+    .preview__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 600px) {
+    .preview__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .peek__img img { transition: none; }
+    .peek a:hover img { transform: none; }
+  }
+</style>

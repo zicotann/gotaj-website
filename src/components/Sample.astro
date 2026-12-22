@@ -14,6 +14,9 @@ const {
   stepped = false,
 } = Astro.props;
 
+// the cards that add to the basket are on /formers
+const rangeHref = Astro.url.pathname.startsWith('/formers') ? '#product-lines' : '/formers#product-lines';
+
 const intents = ['Request samples', 'Send a drawing', 'Get a quote'];
 const gloveTypes = ['Examination', 'Surgical', 'Electrical', 'Household', 'PVC / vinyl', 'Industrial / PPE', 'Other'];
 ---
@@ -56,7 +59,7 @@ const gloveTypes = ['Examination', 'Surgical', 'Electrical', 'Household', 'PVC /
             </div>
             <span class="basket__qty">×1</span>
           </div>
-          <a href="#product-lines" class="basket__add">+ Add more</a>
+          <a href={rangeHref} class="basket__add">+ Add more</a>
         </div>
       </div>
 
@@ -264,7 +267,8 @@ const gloveTypes = ['Examination', 'Surgical', 'Electrical', 'Household', 'PVC /
     display: block;
     padding: 14px 12px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-pill);
+    text-align: center;
     font-size: 11.5px;
     font-weight: 500;
     color: var(--ink-soft);

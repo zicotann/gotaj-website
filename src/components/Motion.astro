@@ -20,6 +20,7 @@
 
   if (reduce || !('IntersectionObserver' in window)) return;
   root.classList.add('motion');
+  window.addEventListener('load', () => setTimeout(() => root.classList.add('is-loaded'), 100));
 
   // [selector, reveal type, stagger step in ms]
   const groups = [
@@ -28,11 +29,14 @@
     // Features.astro fades its own title and pills in and out.
     ['.look__stage', 'fade', 0],
     ['.stat', 'up', 120],
-    ['.stats__note', 'fade', 0],
 
     ['.split', 'scale', 0],
     ['.split__captions > div', 'up', 100],
     ['.hides__copy > *', 'up', 70],
+
+    ['.preview__head > *', 'up', 90],
+    ['.preview__all', 'up', 0],
+    ['.peek', 'up', 90],
 
     ['.range > .container > .eyebrow', 'up', 0],
     ['.range__head > *', 'up', 120],

@@ -41,7 +41,7 @@
     </div>
 
     <div class="hides__copy">
-      <p class="eyebrow eyebrow--muted">Green formers</p>
+      <p class="eyebrow eyebrow--muted">Then there’s colour</p>
       <h2 class="h2">White hides residue.<br /><span class="accent-green">Green shows it.</span></h2>
       <p class="hides__text">
         Leftover production residue is hard to see on a white former and stands out on a green one.
@@ -85,22 +85,64 @@
 <script>
   document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
     const range = el.querySelector<HTMLInputElement>('.split__range');
-    range?.addEventListener('input', () => el.style.setProperty('--pos', `${range.value}%`));
+    if (!range) return;
+    const setPos = (pos: number) => el.style.setProperty('--pos', `${pos}%`);
+
+    let touched = false;
+    range.addEventListener('input', () => {
+      touched = true;
+      el.classList.remove('is-white');
+      setPos(Number(range.value));
+    });
+
+    // Opens as the plain white former from the section above, then the green slides
+    // across to the middle. Skipped with reduced motion: the photo just starts half and half.
+    if (!document.documentElement.classList.contains('motion')) return;
+    el.classList.add('is-white');
+    setPos(100);
+
+    const slide = () => {
+      if (touched) return;
+      el.classList.remove('is-white');
+      const start = performance.now();
+      const step = (now: number) => {
+        if (touched) return;
+        const t = Math.min(Math.max((now - start) / 1600, 0), 1);
+        const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+        setPos(100 - 50 * eased);
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        // long enough to register the white former first
+        window.setTimeout(slide, 700);
+      },
+      { threshold: 0.55 },
+    );
+    seen.observe(el);
   });
 </script>
 
 <style>
   .hides {
+    --container: 1320px; /* a little narrower than the page */
     /* overlaps the wall by a pixel, so no hairline shows where the two creams meet */
     position: relative;
     margin-top: -1px;
+    padding-top: 72px;
     background: var(--cream);
   }
 
   .hides__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    /* the photo is 4:5, so its width sets its height: 500px wide is 625px tall */
+    grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+    gap: clamp(48px, 6.6vw, 96px);
     align-items: center;
   }
 
@@ -128,7 +170,10 @@
     clip-path: inset(0 0 0 var(--pos));
   }
 
+  .is-white :is(.split__tag--green, .split__handle) { opacity: 0; }
+
   .split__tag {
+    transition: opacity 0.6s ease;
     position: absolute;
     z-index: 1;
     top: 14px;
@@ -151,6 +196,7 @@
   }
 
   .split__handle {
+    transition: opacity 0.3s ease;
     position: absolute;
     top: 0;
     bottom: 0;
@@ -290,7 +336,8 @@
 
   @media (max-width: 900px) {
     .hides__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 460px);
+      justify-content: center;
       gap: 40px;
     }
   }

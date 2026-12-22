@@ -7,18 +7,21 @@ import { join } from 'node:path';
 
 const types = [
   {
+    id: 'type-surgical',
     title: 'Surgical glove former',
     img: 'former-surgical.jpg',
     text: 'Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.',
     points: ['Glazed or matte glazed finish', 'Ambidextrous or hand-specific', 'Length and shape to your glove spec'],
   },
   {
+    id: 'type-examination',
     title: 'Examination glove former',
     img: 'former-examination.jpg',
     text: 'Formers for examination and general hand gloves, in the finish your line needs.',
     points: ['Glazed, matte glazed or unglazed', 'Ambidextrous', 'Length and shape to your glove spec'],
   },
   {
+    id: 'type-industrial',
     title: 'Industrial / PPE former',
     img: 'former-industrial.jpg',
     tone: 'beige' as const,
@@ -26,6 +29,7 @@ const types = [
     points: ['Sand blast, spray-on or pattern texture', 'Ambidextrous or hand-specific', 'Length cut for the task'],
   },
   {
+    id: 'type-household',
     title: 'House and PVC / vinyl former',
     img: 'former-household.jpg',
     textured: true,
@@ -33,6 +37,7 @@ const types = [
     points: ['Glazed, matte glazed or unglazed', 'White, green or custom colour', 'Length and shape to your glove spec'],
   },
   {
+    id: 'type-custom',
     title: 'Custom shapes',
     img: 'former-custom.jpg',
     boot: true,
@@ -53,7 +58,7 @@ const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'ima
 
     <ul class="types__list">
       {types.map((t, i) => (
-        <li class="type">
+        <li class="type" id={t.id}>
           <div class="type__img">
             {hasPhoto(t.img) ? (
               <FormerImage file={t.img} alt={t.title} />
@@ -98,6 +103,7 @@ const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'ima
     gap: 44px;
     align-items: center;
     padding-block: 36px;
+    scroll-margin-top: 76px; /* sticky nav */
     border-top: 1px solid var(--line);
   }
 

@@ -8,7 +8,7 @@ const choices = [
 ];
 ---
 
-<section class="choices section">
+<section class="choices section" id="choices">
   <div class="container">
     <div class="choices__head">
       <div>
@@ -29,6 +29,10 @@ const choices = [
         </li>
       ))}
     </ul>
+
+    <p class="choices__note">
+      Ask about our dipped coating. <a href="/innovations#dipped-coating">See how it compares</a>
+    </p>
   </div>
 </section>
 
@@ -76,6 +80,20 @@ const choices = [
     font-size: 11.5px;
     color: var(--muted);
   }
+
+  .choices__note {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .choices__note a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .choices__note a:hover { color: var(--orange-600); }
 
   @media (max-width: 1000px) {
     .choices__grid { grid-template-columns: repeat(3, 1fr); }

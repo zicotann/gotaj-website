@@ -6,22 +6,26 @@ const features = [
   {
     view: 'coating',
     title: 'Coating',
-    body: 'Our dipped coating is around 63 microns against 14–19 <span class="tag-sample">sample</span> — a micron is one thousandth of a millimetre.',
+    body: 'Our dipped coating is about 63 microns thick. A typical one is 14–19 <span class="tag-sample">sample</span>. Thicker coating takes longer to wear down.',
+    link: { label: 'See how it compares', href: '/innovations#dipped-coating' },
   },
   {
     view: 'finish',
     title: 'Surface finish',
     body: 'Glazed, semi-glazed or bisque. The finish sets how the compound wets the former and how cleanly the glove strips.',
+    link: { label: 'See the finishes', href: '/formers#choices' },
   },
   {
     view: 'shape',
     title: 'Shape and length',
     body: 'Hand profile, finger spacing and cuff length are modelled to your drawing, so the glove fits the way you specify.',
+    link: { label: 'See shapes and lengths', href: '/formers#choices' },
   },
   {
     view: 'material',
     title: 'Raw material',
     body: 'A dense, high-fired ceramic body resists thermal shock in the dipping line and keeps its shape run after run.',
+    link: { label: 'See how formers are made', href: '/about#how-we-do-it' },
   },
 ];
 
@@ -74,16 +78,12 @@ const needsStandin = photos.length < views.length;
                 </button>
                 <p class="look__card" tabindex="-1">
                   <strong>{f.title}.</strong> <Fragment set:html={f.body} />
+                  <a href={f.link.href} class="look__link">{f.link.label}</a>
                 </p>
               </div>
             </li>
           ))}
         </ul>
-
-        <div class="features__actions">
-          <a href="#request" class="btn btn--primary">Request a quote <span class="arrow">→</span></a>
-          <a href="#product-lines" class="btn btn--outline">See the options</a>
-        </div>
       </div>
 
       <div class="look__stage">
@@ -101,24 +101,6 @@ const needsStandin = photos.length < views.length;
         ))}
       </div>
     </div>
-
-    <div class="stats">
-      <div class="stat">
-        <p class="mono-label">Typical competitor coating</p>
-        <p class="stat__value"><span data-count="14">14</span>–<span data-count="19">19</span> <span class="stat__unit">microns</span> <span class="tag-sample">sample</span></p>
-        <div class="stat__bar"><span style="width:28%"></span></div>
-        <p class="stat__label">A thinner coating wears down sooner on each dip.</p>
-      </div>
-      <div class="stat stat--hl">
-        <p class="mono-label">Gotaj dip coating</p>
-        <p class="stat__value">~<span data-count="63">63</span> <span class="stat__unit">microns</span> <span class="tag-sample">sample</span></p>
-        <div class="stat__bar"><span style="width:100%"></span></div>
-        <p class="stat__label">A thicker, more even coating.</p>
-      </div>
-    </div>
-    <p class="stats__note">
-      Illustrative comparison. <a href="#request">Ask for test data</a> on the Gotaj coating build.
-    </p>
   </div>
 </section>
 
@@ -202,14 +184,15 @@ const needsStandin = photos.length < views.length;
   /* no background: this section sits on the shared wall (FactoryWall.astro),
      so its text and lines use darker tones than on cream */
   .features {
+    /* narrower than the page, so the text sits closer to the former */
+    --container: 1200px;
     --line: rgba(35, 26, 21, 0.2);
     --muted: var(--ink);
     padding-top: 0;
+    padding-bottom: 48px; /* runs on into the green formers section */
   }
 
   .features .h2 .accent { color: #7d2c15; }
-
-  .stat { --muted: #6f635b; }
 
   .features__head { margin-bottom: 26px; }
 
@@ -313,6 +296,20 @@ const needsStandin = photos.length < views.length;
     outline: none;
   }
 
+  .look__link {
+    display: table; /* own line, but only as wide as the text */
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 0.18s ease;
+  }
+
+  .look__link:hover { color: #7d2c15; }
+  .look__link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
   .look__list { container-type: inline-size; }
 
   .is-open .look__pill { display: none; }
@@ -382,6 +379,15 @@ const needsStandin = photos.length < views.length;
     mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent);
   }
 
+  /* side by side: once a card is open, the former moves into the empty space on the right */
+  @media (min-width: 1101px) {
+    .look__stage { transition: transform 1s cubic-bezier(0.32, 0.72, 0, 1); }
+    /* half of what is left over beside the stage would put it flush right; stop a little short */
+    .look:not([data-view='overview']) .look__stage {
+      transform: translateX(calc((min(100vw, var(--container)) - 2 * var(--gutter) - 680px) / 2 * 0.85));
+    }
+  }
+
   .look__photo {
     position: absolute;
     inset: 0;
@@ -422,94 +428,15 @@ const needsStandin = photos.length < views.length;
   [data-view='material'] .look__standin { --zoom: 1.9; --x: 50%; --y: 75%; }
 
   @media (prefers-reduced-motion: reduce) {
+    .look__stage,
     .look__photo,
     .look__standin { transition: none; }
   }
 
-  .features__actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 28px;
-    flex-wrap: wrap;
-  }
-
-  /* Stats */
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 32px;
-  }
-
-  .stat {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 22px 22px 20px;
-  }
-
-  .stat--hl {
-    border-color: #e7b8a5;
-    box-shadow: 0 0 0 1px #f1d2c4;
-  }
-
-  .stat__value {
-    font-family: var(--font-mono);
-    font-size: 2rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-top: 16px;
-  }
-
-  .stat__unit {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-left: 4px;
-  }
-
-  .stat__bar {
-    height: 4px;
-    border-radius: 99px;
-    background: var(--sand);
-    margin-top: 18px;
-    overflow: hidden;
-  }
-
-  .stat__bar span {
-    display: block;
-    height: 100%;
-    background: #6c625a;
-    border-radius: inherit;
-  }
-
-  .stat--hl .stat__bar span { background: var(--orange); }
-
-  .stat__label {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 12px;
-  }
-
-  .stats__note {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 14px;
-  }
-
-  .stats__note a {
-    color: var(--orange);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  /* The title, pills and buttons fade in once the hero is mostly scrolled away, and fade out
+  /* The title and pills fade in once the hero is mostly scrolled away, and fade out
      again on the way back up. Always visible without JavaScript or with reduced motion. */
   :global(.motion) .look__side .features__head,
-  :global(.motion) .look__item,
-  :global(.motion) .look__side .features__actions {
+  :global(.motion) .look__item {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
@@ -519,8 +446,7 @@ const needsStandin = photos.length < views.length;
 
   :global(.motion) .is-near .look__side .features__head,
   :global(.motion) .is-near .look__item,
-  :global(.motion) .is-near .look__side .features__actions,
-  :global(.motion) .look__side:has(:focus-visible) :is(.features__head, .look__item, .features__actions) {
+  :global(.motion) .look__side:has(:focus-visible) :is(.features__head, .look__item) {
     opacity: 1;
     transform: none;
   }
@@ -530,7 +456,6 @@ const needsStandin = photos.length < views.length;
   :global(.motion) .is-near .look__item:nth-child(2) { transition-delay: 0.12s; }
   :global(.motion) .is-near .look__item:nth-child(3) { transition-delay: 0.18s; }
   :global(.motion) .is-near .look__item:nth-child(4) { transition-delay: 0.24s; }
-  :global(.motion) .is-near .look__side .features__actions { transition-delay: 0.3s; }
 
   /* picture on top, pills underneath */
   @media (max-width: 1100px) {
@@ -544,11 +469,6 @@ const needsStandin = photos.length < views.length;
   }
 
   @media (max-width: 900px) {
-    .stats {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
     .look__list { gap: 10px; }
     .look__pill { height: 52px; font-size: 16px; }
     .look__card { font-size: 16px; padding: 22px 24px 24px; }
