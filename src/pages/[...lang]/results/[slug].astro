@@ -25,12 +25,11 @@ const study = getCases(text, path).find((c) => c.slug === Astro.params.slug)!;
 <BaseLayout title={fill(t.metaTitle, { title: study.title })} description={`${study.card.problem} ${study.card.changed}`}>
   <Navbar />
   <main>
-    <PageHero crumb={study.title} parent={{ label: text.results.list.crumb, href: path('/results') }} eyebrow={t.eyebrow} compact story>
+    <PageHero back={{ label: t.back, href: path('/results') }} compact story>
       <Fragment slot="title">{study.title}</Fragment>
       <p class="case-lede">
         {study.intro} {!isAnswered('results.facts') && <Rich text={t.draft} />}
       </p>
-      <a href={path('/results')} class="btn btn--outline btn--sm case-back">{t.back}</a>
     </PageHero>
 
     <CaseStudy study={study} />
@@ -47,6 +46,4 @@ const study = getCases(text, path).find((c) => c.slug === Astro.params.slug)!;
     font-size: 14px;
     max-width: 52ch;
   }
-
-  .case-back { margin-top: 22px; }
 </style>

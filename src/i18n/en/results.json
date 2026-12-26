@@ -4,8 +4,7 @@
     "description": "Case studies by problem: residue that is hard to see, coating wear and uneven glove release, and what changed on the line."
   },
   "list": {
-    "crumb": "Results",
-    "title": "Case studies <accent>by problem.</accent>",
+    "title": "Case Studies",
     "intro": "See how Gotaj diagnoses and resolves real manufacturing bottlenecks for glove makers.",
     "filterLabel": "Filter case studies by topic",
     "topics": {
@@ -49,9 +48,8 @@
   },
   "study": {
     "metaTitle": "{title} — Gotaj case study",
-    "eyebrow": "Case study",
     "draft": "Facts below are <note id=\"results.facts\"/> until the client confirms them.",
-    "back": "Back to Results list",
+    "back": "Back to results",
     "problem": "The problem",
     "problemNote": "Client line details",
     "finding": "What we found",
