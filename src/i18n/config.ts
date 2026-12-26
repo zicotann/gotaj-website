@@ -8,3 +8,6 @@ export const languages = ['en'] as const;
 export type Language = (typeof languages)[number];
 
 export const defaultLanguage: Language = 'en';
+
+/** True when the site is built for the staging editor (see docs/editor.md). */
+export const editing = process.env.SITE_EDITOR === '1';

@@ -1,8 +1,12 @@
 // Small text helpers, safe to import in browser scripts (they load no JSON).
 
+let wrapValue = (_name: string, value: string | number) => String(value);
+/** Lets the staging build mark the values that fill() puts in. */
+export const onFill = (wrap: typeof wrapValue) => (wrapValue = wrap);
+
 /** Fills {name} style placeholders. */
 export const fill = (text: string, values: Record<string, string | number>) =>
-  text.replace(/\{(\w+)\}/g, (match, key) => (key in values ? String(values[key]) : match));
+  text.replace(/\{(\w+)\}/g, (match, key) => (key in values ? wrapValue(key, values[key]) : match));
 
 /** Forms of a counted text. Languages can add zero, two, few and many. */
 export type Plural = { other: string } & Partial<Record<Intl.LDMLPluralRule, string>>;

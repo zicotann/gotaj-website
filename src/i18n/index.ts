@@ -2,7 +2,8 @@
 //   const { text, path } = useI18n(Astro.url);
 //   text.contact.form.email   path('/formers')
 // Strings with tags such as <accent> are rendered with Rich.astro.
-import { defaultLanguage, languages, type Language } from './config';
+import { mark } from '../editor/marks';
+import { defaultLanguage, editing, languages, type Language } from './config';
 import about from './en/about.json';
 import common from './en/common.json';
 import contact from './en/contact.json';
@@ -10,6 +11,7 @@ import formers from './en/formers.json';
 import home from './en/home.json';
 import innovations from './en/innovations.json';
 import results from './en/results.json';
+import { onFill } from './format';
 
 const base = { about, common, contact, formers, home, innovations, results };
 export type Text = typeof base;
@@ -25,11 +27,22 @@ function merge<T>(under: T, over: unknown): T {
   return result as T;
 }
 
+/** Staging only: marks every string with its key, so the editor knows what was clicked. */
+function markAll<T>(value: T, key: string): T {
+  if (typeof value === 'string') return mark(key, value) as T;
+  if (Array.isArray(value)) return value.map((v, i) => markAll(v, `${key}.${i}`)) as T;
+  return Object.fromEntries(Object.entries(value as object).map(([k, v]) => [k, markAll(v, key ? `${key}.${k}` : k)])) as T;
+}
+if (editing) onFill((name, value) => mark(`=${name}`, value));
+
 const texts = Object.fromEntries(
   languages.map((language) => [
     language,
     Object.fromEntries(
-      Object.entries(base).map(([name, value]) => [name, merge<unknown>(value, files[`./${language}/${name}.json`])]),
+      Object.entries(base).map(([name, value]) => {
+        const text = merge<unknown>(value, files[`./${language}/${name}.json`]);
+        return [name, editing ? markAll(text, name) : text];
+      }),
     ),
   ]),
 ) as Record<Language, Text>;

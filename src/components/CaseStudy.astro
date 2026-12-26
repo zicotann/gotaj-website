@@ -14,12 +14,14 @@ interface Props {
 const { study } = Astro.props;
 const { text } = useI18n(Astro.url);
 const t = text.results.study;
+// notes for one part of this case; parts without an entry in notes.json show none
+const note = (part: string) => `results.cases.${study.slug}.${part}`;
 const { problem, finding, change, result, related } = study;
 
 const facts = [
-  { title: t.measured, ...result.measured },
-  { title: t.period, ...result.period },
-  { title: t.limits, ...result.limits },
+  { id: 'measured', title: t.measured, text: result.measured },
+  { id: 'period', title: t.period, text: result.period },
+  { id: 'limits', title: t.limits, text: result.limits },
 ];
 ---
 
@@ -28,37 +30,37 @@ const facts = [
     <div class="story__steps">
       <section class="story-step">
         <h2 class="story-step__label">{t.problem}</h2>
-        <p class="story-step__text">{problem.text} <Note id="sample" /></p>
-        <p class="story-step__note">{t.problemNote} <Note id="toBeConfirmed" /></p>
+        <p class="story-step__text">{problem.text} <Note id={note('problem')} /></p>
+        <p class="story-step__note">{t.problemNote} <Note id={note('client')} /></p>
       </section>
 
       <section class="story-step">
         <h2 class="story-step__label">{t.finding}</h2>
         <p class="story-step__lead">{finding.title}</p>
-        <p class="story-step__text">{finding.text} <Note id="sample" /></p>
+        <p class="story-step__text">{finding.text} <Note id={note('finding')} /></p>
         <div class="story-step__points"><Ticks items={finding.points} /></div>
-        <p class="story-step__note">{finding.note} <Note id={finding.gap} /></p>
+        <p class="story-step__note">{finding.note} <Note id={note('findingMedia')} /></p>
       </section>
 
       <section class="story-step">
         <h2 class="story-step__label">{t.change}</h2>
         <p class="story-step__lead">{change.title}</p>
-        <p class="story-step__text">{change.text} <Note id="sample" /></p>
+        <p class="story-step__text">{change.text} <Note id={note('change')} /></p>
         <div class="story-step__points"><Ticks items={change.points} /></div>
-        <p class="story-step__note"><Note id={change.gap} /></p>
+        <p class="story-step__note"><Note id={note('approvalSheet')} /></p>
       </section>
 
       <section class="story-step">
         <h2 class="story-step__label">{t.result}</h2>
         <p class="story-step__lead">{result.title}</p>
-        <p class="story-step__text">{result.text} <Note id="sample" /></p>
+        <p class="story-step__text">{result.text} <Note id={note('result')} /></p>
 
         <div class="story__cards">
-          {[result.before, result.after].map((s) => (
+          {[{ ...result.before, id: 'before' }, { ...result.after, id: 'after' }].map((s) => (
             <div class="story-card story-card--photo">
               <ImagePlaceholder note={s.photo} ratio="16 / 10" />
               <h3 class="story-card__title">{s.title}</h3>
-              <p class="story-card__text">{s.text} <Note id="sample" /></p>
+              <p class="story-card__text">{s.text} <Note id={note(s.id)} /></p>
             </div>
           ))}
           {facts.map((f) => (
@@ -66,14 +68,13 @@ const facts = [
               <h3 class="story-card__title">{f.title}</h3>
               <p class="story-card__text">
                 {f.text}
-                {f.sample && <Note id="sample" />}
-                {f.gap && <Note id={f.gap} />}
+                <Note id={note(f.id)} />
               </p>
             </div>
           ))}
         </div>
         <p class="story-step__note">
-          {t.resultNote} <Note id="results.evidence" />
+          {t.resultNote} <Note id={note('evidence')} />
         </p>
       </section>
     </div>
@@ -98,7 +99,7 @@ const facts = [
         <li>
           <a href={l.href}>
             <span class="cs__link-label">{l.label}</span>
-            <span class="cs__small">{l.text} {l.sample && <Note id="sample" />}</span>
+            <span class="cs__small">{l.text} <Note id={note(l.id)} /></span>
             <span class="cs__link-arrow" aria-hidden="true">→</span>
           </a>
         </li>

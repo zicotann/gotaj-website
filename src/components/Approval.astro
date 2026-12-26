@@ -1,11 +1,10 @@
 ---
+import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
-import { findNote } from '../i18n/notes';
 
 const { text } = useI18n(Astro.url);
 const t = text.formers.approval;
-const gap = findNote('formers.approvalSheet');
 ---
 
 <section class="approval section">
@@ -14,7 +13,7 @@ const gap = findNote('formers.approvalSheet');
       <h2 class="h2 approval__title"><Rich text={t.title} /></h2>
       <p class="approval__intro">
         {t.intro}
-        {gap && <span class="approval__gap">{gap}</span>}
+        <Note id="formers.approvalSheet" class="approval__gap" />
       </p>
     </div>
 
@@ -53,7 +52,7 @@ const gap = findNote('formers.approvalSheet');
     color: var(--on-dark-soft);
   }
 
-  .approval__gap {
+  .approval__intro :global(.approval__gap) {
     display: table;
     margin-top: 8px;
     padding: 3px 7px;

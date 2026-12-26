@@ -1,0 +1,85 @@
+{
+  "open": "Edit this page",
+  "passcode": {
+    "title": "Edit your website text",
+    "text": "Enter the passcode you were given. Nothing changes on the live site until your developer publishes it.",
+    "label": "Passcode",
+    "button": "Start editing",
+    "checking": "Checking…",
+    "cancel": "Cancel"
+  },
+  "bar": {
+    "label": "Editor",
+    "edit": "Edit text",
+    "use": "Navigate",
+    "other": "Other text",
+    "changes": {
+      "one": "{count} unsaved change",
+      "other": "{count} unsaved changes"
+    },
+    "none": "No unsaved changes",
+    "save": "Save",
+    "saving": "Saving…"
+  },
+  "panel": {
+    "close": "Close",
+    "done": "Done",
+    "undo": "Undo this change",
+    "text": "Text",
+    "hint": "The page updates as you type.",
+    "highlight": "Coloured, bold and linked words keep their style when you change the words inside them.",
+    "values": "Grey boxes are filled in by the site, so they stay as they are.",
+    "shared": "This text is used on more than one page. It changes everywhere.",
+    "later": "You will see this one on the page after saving, once the site has updated.",
+    "recolour": "Highlight the selected words"
+  },
+  "gap": {
+    "title": "Missing detail",
+    "label": "Type the answer",
+    "text": "Your answer replaces the note on the page.",
+    "remove": "Not needed, remove the note",
+    "removed": "This note will be removed."
+  },
+  "sample": {
+    "title": "Is this correct?",
+    "text": "This is marked “sample” because it has not been confirmed. If the text beside it is wrong, close this and click the text to correct it first.",
+    "confirm": "Confirmed",
+    "confirmed": "Confirmed. The sample tag will be removed."
+  },
+  "other": {
+    "title": "Other text on this page",
+    "text": "Text you cannot click: page titles, image descriptions, messages, and parts that are hidden right now.",
+    "search": "Search this list",
+    "empty": "Nothing found."
+  },
+  "changes": {
+    "title": "Unsaved changes",
+    "empty": "You have no unsaved changes.",
+    "undo": "Undo",
+    "removed": "Note removed",
+    "conflict": "Somebody else changed this since you started. Their version:",
+    "mine": "Keep mine",
+    "theirs": "Use theirs"
+  },
+  "status": {
+    "saved": "Saved. The site is updating, which takes a minute or two. You can keep editing.",
+    "live": "Saved, and this site is up to date.",
+    "slow": "Saved. Updating is taking longer than usual, but your changes are safe.",
+    "conflict": "Some text was changed by somebody else. Choose which version to keep, then save again.",
+    "link": "To follow links, switch to “Navigate” first."
+  },
+  "problems": {
+    "empty": "This text cannot be empty.",
+    "long": "This text is too long.",
+    "characters": "The characters < > { } cannot be used here.",
+    "structure": "This text has a linked or filled-in part that has to stay, so it was put back.",
+    "passcode": "That passcode is not right. Please try again.",
+    "off": "Editing is not switched on for this site.",
+    "setup": "Editing is not set up correctly. Please tell your developer.",
+    "github": "The text could not be loaded or saved just now. Your changes are kept on this device. Please try again in a minute.",
+    "busy": "Too many tries. Please wait a minute and try again.",
+    "offline": "No connection. Your changes are kept on this device. Please try again.",
+    "invalid": "One of the changes could not be saved. Please check: {names}",
+    "select": "Select the words to highlight in the box first."
+  }
+}

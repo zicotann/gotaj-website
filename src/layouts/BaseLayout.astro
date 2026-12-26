@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Motion from '../components/Motion.astro';
 import { useI18n } from '../i18n';
+import { editing } from '../i18n/config';
 
 interface Props {
   title: string;
@@ -18,6 +19,8 @@ const { language } = useI18n(Astro.url);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {editing && <meta name="robots" content="noindex, nofollow" />}
+    {editing && <meta name="site-build" content={process.env.COMMIT_REF ?? 'local'} />}
     <title>{title}</title>
     <meta name="description" content={description} />
 

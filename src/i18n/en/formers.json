@@ -19,8 +19,14 @@
     "searchPlaceholder": "Search formers, e.g. nitrile, surgical",
     "tabsLabel": "Former categories",
     "tabs": {
-      "general": { "title": "General", "subtitle": "Glove formers · {count}" },
-      "niche": { "title": "Niche", "subtitle": "Uncommon, specialty & custom · {count}" }
+      "general": {
+        "title": "General",
+        "subtitle": "Glove formers · {count}"
+      },
+      "niche": {
+        "title": "Niche",
+        "subtitle": "Uncommon, specialty & custom · {count}"
+      }
     },
     "use": "Use",
     "sizes": "Sizes",
@@ -101,27 +107,47 @@
       "surgical": {
         "title": "Surgical glove former",
         "text": "Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.",
-        "points": ["Glazed or matte glazed finish", "Ambidextrous or hand-specific", "Length and shape to your glove spec"]
+        "points": [
+          "Glazed or matte glazed finish",
+          "Ambidextrous or hand-specific",
+          "Length and shape to your glove spec"
+        ]
       },
       "examination": {
         "title": "Examination glove former",
         "text": "Formers for examination and general hand gloves, in the finish your line needs.",
-        "points": ["Glazed, matte glazed or unglazed", "Ambidextrous", "Length and shape to your glove spec"]
+        "points": [
+          "Glazed, matte glazed or unglazed",
+          "Ambidextrous",
+          "Length and shape to your glove spec"
+        ]
       },
       "industrial": {
         "title": "Industrial / PPE former",
         "text": "Ambidextrous or hand-specific formers for chemical-resistant PPE and electrical gloves.",
-        "points": ["Sand blast, spray-on or pattern texture", "Ambidextrous or hand-specific", "Length cut for the task"]
+        "points": [
+          "Sand blast, spray-on or pattern texture",
+          "Ambidextrous or hand-specific",
+          "Length cut for the task"
+        ]
       },
       "household": {
         "title": "House and PVC / vinyl former",
         "text": "Formers for household gloves and for food and beverage industry gloves, in the finish your line needs.",
-        "points": ["Glazed, matte glazed or unglazed", "White, green or custom colour", "Length and shape to your glove spec"]
+        "points": [
+          "Glazed, matte glazed or unglazed",
+          "White, green or custom colour",
+          "Length and shape to your glove spec"
+        ]
       },
       "custom": {
         "title": "Custom shapes",
         "text": "Rubber footwear, cattle hoof protectors, miniatures, or a shape not listed here. Send a drawing or a sample and we will review it.",
-        "points": ["Shape taken from your drawing or sample", "Finish and texture to suit the job", "Quantity and target date"]
+        "points": [
+          "Shape taken from your drawing or sample",
+          "Finish and texture to suit the job",
+          "Quantity and target date"
+        ]
       }
     }
   },
@@ -176,10 +202,22 @@
     "title": "Approve the sample<br/><accent>before mass production.</accent>",
     "intro": "No production starts until you sign off the sample.",
     "steps": [
-      { "title": "Brief agreed", "text": "Shape, size, finish and texture matched to your line." },
-      { "title": "Sample made", "text": "One former made for your team to inspect." },
-      { "title": "You trial and approve", "text": "Check it on your line and sign the approval sheet." },
-      { "title": "Run follows approval", "text": "The batch is checked against the approved sample." }
+      {
+        "title": "Brief agreed",
+        "text": "Shape, size, finish and texture matched to your line."
+      },
+      {
+        "title": "Sample made",
+        "text": "One former made for your team to inspect."
+      },
+      {
+        "title": "You trial and approve",
+        "text": "Check it on your line and sign the approval sheet."
+      },
+      {
+        "title": "Run follows approval",
+        "text": "The batch is checked against the approved sample."
+      }
     ]
   },
   "request": {

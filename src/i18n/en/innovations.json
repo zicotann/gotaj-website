@@ -39,7 +39,7 @@
     },
     "chemicals": {
       "title": "Fewer chemical changes",
-      "text": "Because residue shows on a green former, one glove line could monitor cleaning and stretch its cleaning-chemical change from every 5 days to every 7 <note id=\"sample\"/>. Fewer changes, lower chemical spend. Client identity and line data <note id=\"toBeConfirmed\"/>",
+      "text": "Because residue shows on a green former, one glove line could monitor cleaning and stretch its cleaning-chemical change from every 5 days to every 7 <note id=\"innovations.chemicalDays\"/>. Fewer changes, lower chemical spend. Client identity and line data <note id=\"innovations.chemicalClient\"/>",
       "summary": "<strong>What it shows:</strong> you can monitor the cleaning bath and make it last longer. Savings depend on your line."
     }
   },
@@ -81,9 +81,18 @@
     "title": "Ask about <accent>a trial.</accent>",
     "text": "Try Green Formers or Dipped Coating on a single line first. A drawing, a photo or a sample former is enough to start.",
     "points": [
-      { "lead": "Send what you have:", "text": "a drawing, a photo or a sample." },
-      { "lead": "You approve the sample", "text": "before mass production." },
-      { "lead": "We confirm", "text": "shape, finish, quantity and lead time before you commit." }
+      {
+        "lead": "Send what you have:",
+        "text": "a drawing, a photo or a sample."
+      },
+      {
+        "lead": "You approve the sample",
+        "text": "before mass production."
+      },
+      {
+        "lead": "We confirm",
+        "text": "shape, finish, quantity and lead time before you commit."
+      }
     ],
     "cardTitle": "Start with the Contact form",
     "cardText": "Tell us the glove type, the former you use now and what you want to improve. Missing details are fine.",

@@ -1,12 +1,17 @@
 ---
-// Draft note for the team, from i18n/notes.json. Shows nothing once the note is deleted there.
-import { findNote } from '../i18n/notes';
+// A draft note from i18n/notes.json, or the answer once it is filled in on staging.
+import { useI18n } from '../i18n';
+import { noteHtml } from '../i18n/notes';
 
 interface Props {
   id: string;
+  class?: string;
+  /** class for the answer that replaces the note */
+  answerClass?: string;
 }
 
-const note = findNote(Astro.props.id);
+const { id, class: tagClass, answerClass } = Astro.props;
+const { language } = useI18n(Astro.url);
 ---
 
-{note && <span class="tag-sample">{note}</span>}
+<Fragment set:html={noteHtml(id, language, tagClass, answerClass)} />

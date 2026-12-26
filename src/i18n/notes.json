@@ -1,15 +1,69 @@
 {
-  "sample": "sample",
-  "gap": "gap",
-  "toBeConfirmed": "gap: to be confirmed",
+  "home": {
+    "coatingFigures": "sample",
+    "chemicalChanges": "sample"
+  },
   "about": {
+    "companyFacts": "sample",
     "addresses": "gap: confirm Klang and Kapar addresses",
     "year": "gap: confirm year, the current site says 2000 and 2001",
+    "forming": "sample",
+    "coating": "sample",
     "checks": "gap: describe the checks",
     "packing": "gap: packing and shipping details",
     "factory": "gap: to be supplied",
     "founderName": "gap: name",
-    "founder": "gap: photo, experience and approved wording"
+    "founder": "gap: photo, experience and approved wording",
+    "network": "sample",
+    "markets": {
+      "us-ohio": {
+        "figure": "sample",
+        "quote": "sample"
+      },
+      "us-texas": {
+        "figure": "sample"
+      },
+      "mexico": {
+        "figure": "sample",
+        "quote": "sample"
+      },
+      "brazil": {
+        "figure": "sample"
+      },
+      "ukraine": {
+        "figure": "sample",
+        "quote": "sample"
+      },
+      "turkiye": {
+        "figure": "sample"
+      },
+      "poland": {
+        "figure": "sample"
+      },
+      "algeria": {
+        "figure": "sample"
+      },
+      "ethiopia": {
+        "figure": "sample",
+        "quote": "sample"
+      },
+      "iraq": {
+        "figure": "sample"
+      },
+      "pakistan": {
+        "figure": "sample",
+        "quote": "sample"
+      },
+      "kazakhstan": {
+        "figure": "sample"
+      },
+      "thailand": {
+        "figure": "sample"
+      },
+      "vietnam": {
+        "figure": "sample"
+      }
+    }
   },
   "contact": {
     "form": "gap: form not connected, nothing is sent",
@@ -22,25 +76,92 @@
     "sampleCost": "gap: sample cost and terms"
   },
   "formers": {
+    "options": "gap",
     "tolerance": "gap: confirm tolerance",
     "approvalSheet": "gap: confirm the approval sheet"
   },
   "innovations": {
     "trialPhotos": "gap: trial photos and video",
+    "chemicals": "sample",
+    "chemicalDays": "sample",
+    "chemicalClient": "gap: to be confirmed",
+    "standardMicrons": "sample",
+    "gotajMicrons": "sample",
     "coatingReport": "gap: measured coating report",
+    "coatingThickness": "gap: measured coating report",
     "upcoming": "gap: new innovations to be added when confirmed",
-    "example": "gap: describe the innovation and its evidence"
+    "example": "sample",
+    "exampleDetails": "gap: describe the innovation and its evidence",
+    "exampleMeasured": "gap"
   },
   "results": {
-    "date": "gap: date",
+    "clients": "gap: to be confirmed",
     "permission": "gap: publish permission and approved case data",
-    "evidence": "gap: approved photos, checklist and exact dates",
-    "approvalSheet": "gap: sample approval sheet and former photo",
-    "cleaningNotes": "gap: photos and cleaning notes",
-    "coatingMeasurements": "gap: photos and coating measurements",
-    "holderMeasurements": "gap: photos and holder measurements",
-    "measuredFigures": "gap: method and measured figures",
-    "approvedPhotos": "gap: method and approved photos",
-    "trialDates": "gap: dates and length of trial"
+    "facts": "sample",
+    "cases": {
+      "residue-hard-to-see": {
+        "story": "sample",
+        "date": "gap: date",
+        "problem": "sample",
+        "client": "gap: to be confirmed",
+        "finding": "sample",
+        "finding1": "sample",
+        "findingMedia": "gap: photos and cleaning notes",
+        "change": "sample",
+        "change3": "sample",
+        "approvalSheet": "gap: sample approval sheet and former photo",
+        "result": "sample",
+        "before": "sample",
+        "after": "sample",
+        "measured": "sample",
+        "period": "sample",
+        "gloveTypes": "sample",
+        "evidence": "gap: approved photos, checklist and exact dates"
+      },
+      "coating-wear": {
+        "story": "sample",
+        "date": "gap: date",
+        "problem": "sample",
+        "client": "gap: to be confirmed",
+        "finding": "sample",
+        "finding1": "sample",
+        "finding2": "sample",
+        "finding3": "sample",
+        "findingMedia": "gap: photos and coating measurements",
+        "change": "sample",
+        "change1": "sample",
+        "change2": "sample",
+        "change3": "sample",
+        "approvalSheet": "gap: sample approval sheet and former photo",
+        "result": "sample",
+        "before": "sample",
+        "after": "sample",
+        "measured": "gap: method and measured figures",
+        "period": "gap: dates and length of trial",
+        "evidence": "gap: approved photos, checklist and exact dates"
+      },
+      "uneven-release": {
+        "story": "sample",
+        "date": "gap: date",
+        "problem": "sample",
+        "client": "gap: to be confirmed",
+        "finding": "sample",
+        "finding1": "sample",
+        "finding2": "sample",
+        "finding3": "sample",
+        "findingMedia": "gap: photos and holder measurements",
+        "change": "sample",
+        "change1": "sample",
+        "change2": "sample",
+        "change3": "sample",
+        "approvalSheet": "gap: sample approval sheet and former photo",
+        "result": "sample",
+        "before": "sample",
+        "after": "sample",
+        "measured": "gap: method and approved photos",
+        "period": "gap: dates and length of trial",
+        "evidence": "gap: approved photos, checklist and exact dates"
+      }
+    }
   }
 }

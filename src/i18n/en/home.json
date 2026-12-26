@@ -9,7 +9,14 @@
     "titleLine2": "with better formers.",
     "intro": "Gotaj is an <strong>innovative Malaysian</strong> maker of <strong>ceramic formers</strong>, also called moulds, for <strong>glove lines</strong>. The surface, shape and coating decide how your gloves release, wear and look.",
     "usesLabel": "Formers for",
-    "uses": ["Surgical", "Examination", "Industrial/PPE", "Electrical", "Household", "PVC / Vinyl"],
+    "uses": [
+      "Surgical",
+      "Examination",
+      "Industrial/PPE",
+      "Electrical",
+      "Household",
+      "PVC / Vinyl"
+    ],
     "button": "See our formers"
   },
   "features": {
@@ -20,7 +27,7 @@
     "items": {
       "coating": {
         "title": "Coating",
-        "text": "Our dipped coating is about 63 microns thick. A typical one is 14–19 <note id=\"sample\"/>. Thicker coating takes longer to wear down.",
+        "text": "Our dipped coating is about 63 microns thick. A typical one is 14–19 <note id=\"home.coatingFigures\"/>. Thicker coating takes longer to wear down.",
         "link": "See how it compares",
         "alt": "Close-up of the coating on a ceramic glove former"
       },
@@ -66,10 +73,22 @@
     "title": "Every glove needs<br/><accent>its own former.</accent>",
     "intro": "Find the one for the glove you make. We shape and finish it to your specification.",
     "items": {
-      "surgical": { "title": "Surgical", "link": "See surgical formers" },
-      "examination": { "title": "Examination", "link": "See examination formers" },
-      "household": { "title": "House and PVC / vinyl", "link": "See house formers" },
-      "industrial": { "title": "Industrial / PPE", "link": "See industrial formers" }
+      "surgical": {
+        "title": "Surgical",
+        "link": "See surgical formers"
+      },
+      "examination": {
+        "title": "Examination",
+        "link": "See examination formers"
+      },
+      "household": {
+        "title": "House and PVC / vinyl",
+        "link": "See house formers"
+      },
+      "industrial": {
+        "title": "Industrial / PPE",
+        "link": "See industrial formers"
+      }
     },
     "button": "See all ceramic formers"
   },

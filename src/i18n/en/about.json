@@ -17,14 +17,20 @@
         "lead": "What we make:",
         "text": "ceramic formers for surgical, examination, industrial / PPE, house and PVC / vinyl gloves, plus custom shapes."
       },
-      "where": { "lead": "Where we are:", "text": "Selangor, Malaysia." },
-      "started": { "lead": "When we started:", "text": "2000." },
+      "where": {
+        "lead": "Where we are:",
+        "text": "Selangor, Malaysia."
+      },
+      "started": {
+        "lead": "When we started:",
+        "text": "2000."
+      },
       "how": {
         "lead": "How we work:",
         "text": "from a drawing or the former you use now, with a sample approved before mass production."
       }
     },
-    "note": "Company facts are <note id=\"sample\"/> until confirmed.",
+    "note": "Company facts are <note id=\"about.companyFacts\"/> until confirmed.",
     "photo": "Gotaj factory or team, Selangor"
   },
   "network": {
@@ -38,8 +44,11 @@
     },
     "place": "{region}, {country}",
     "close": "Close {place}",
-    "note": "Markets, figures and quotes are <note id=\"sample\"/> until confirmed. No client is named.",
-    "hub": { "name": "Malaysia", "city": "Klang / Kapar, Selangor" },
+    "note": "Markets, figures and quotes are <note id=\"about.network\"/> until confirmed. No client is named.",
+    "hub": {
+      "name": "Malaysia",
+      "city": "Klang / Kapar, Selangor"
+    },
     "countries": {
       "us": "United States",
       "mexico": "Mexico",
@@ -60,7 +69,10 @@
         "region": "Ohio",
         "focus": "Medical glove dipping lines",
         "delivered": "Birkin-pattern porcelain formers, Class 3 tolerance",
-        "metric": { "value": "1.4M", "label": "formers shipped / year" },
+        "metric": {
+          "value": "1.4M",
+          "label": "formers shipped / year"
+        },
         "testimonial": {
           "quote": "“Colour-coded formers cut our visual inspection downtime by a third.”",
           "author": "Line Manager, Ohio dipping plant"
@@ -70,13 +82,19 @@
         "region": "Texas",
         "focus": "Examination glove production",
         "delivered": "Latex and nitrile former sets",
-        "metric": { "value": "26", "label": "dipping lines supplied" }
+        "metric": {
+          "value": "26",
+          "label": "dipping lines supplied"
+        }
       },
       "mexico": {
         "region": "Mexico City",
         "focus": "Industrial dipping plants",
         "delivered": "Green coloured formers for residue checks",
-        "metric": { "value": "18%", "label": "shorter cleaning cycles" },
+        "metric": {
+          "value": "18%",
+          "label": "shorter cleaning cycles"
+        },
         "testimonial": {
           "quote": "“Spotting residue on the green formers is night and day versus white.”",
           "author": "Plant Engineer, Monterrey"
@@ -86,13 +104,19 @@
         "region": "São Paulo",
         "focus": "Surgical glove manufacturing",
         "delivered": "High-gloss surgical glove formers",
-        "metric": { "value": "9 yrs", "label": "continuous supply" }
+        "metric": {
+          "value": "9 yrs",
+          "label": "continuous supply"
+        }
       },
       "ukraine": {
         "region": "Kyiv",
         "focus": "Formers & ceramic moulds",
         "delivered": "Industrial casting moulds and former sets",
-        "metric": { "value": "310", "label": "mould cavities in service" },
+        "metric": {
+          "value": "310",
+          "label": "mould cavities in service"
+        },
         "testimonial": {
           "quote": "“Batch-to-batch tolerance consistency is what kept us with Gotaj.”",
           "author": "Procurement Lead, Kyiv"
@@ -102,25 +126,37 @@
         "region": "Istanbul",
         "focus": "Nitrile line formers",
         "delivered": "Nitrile line former sets",
-        "metric": { "value": "640K", "label": "units delivered FY24" }
+        "metric": {
+          "value": "640K",
+          "label": "units delivered FY24"
+        }
       },
       "poland": {
         "region": "Warsaw",
         "focus": "Coloured former trials",
         "delivered": "Green coloured former trial sets",
-        "metric": { "value": "2 wks", "label": "trial to line approval" }
+        "metric": {
+          "value": "2 wks",
+          "label": "trial to line approval"
+        }
       },
       "algeria": {
         "region": "Algiers",
         "focus": "Latex dipping formers",
         "delivered": "Latex dipping formers",
-        "metric": { "value": "45", "label": "kiln-firing batches / year" }
+        "metric": {
+          "value": "45",
+          "label": "kiln-firing batches / year"
+        }
       },
       "ethiopia": {
         "region": "Addis Ababa",
         "focus": "Ceramic formers & moulds",
         "delivered": "Vitrified ceramic formers and moulds",
-        "metric": { "value": "1,280°C", "label": "vitrification spec" },
+        "metric": {
+          "value": "1,280°C",
+          "label": "vitrification spec"
+        },
         "testimonial": {
           "quote": "“Zero pigment migration after two years in service.”",
           "author": "Technical Director, Addis Ababa"
@@ -130,13 +166,19 @@
         "region": "Baghdad",
         "focus": "Glove line consumables",
         "delivered": "Glove line consumables and spares",
-        "metric": { "value": "12", "label": "line refits completed" }
+        "metric": {
+          "value": "12",
+          "label": "line refits completed"
+        }
       },
       "pakistan": {
         "region": "Karachi",
         "focus": "Surgical glove formers",
         "delivered": "Surgical glove formers",
-        "metric": { "value": "98.7%", "label": "first-pass yield" },
+        "metric": {
+          "value": "98.7%",
+          "label": "first-pass yield"
+        },
         "testimonial": {
           "quote": "“The formers hold tolerance through the whole acid bath cycle.”",
           "author": "Operations Head, Karachi"
@@ -146,19 +188,28 @@
         "region": "Astana",
         "focus": "Industrial casting moulds",
         "delivered": "Industrial casting moulds",
-        "metric": { "value": "24", "label": "presses tooled" }
+        "metric": {
+          "value": "24",
+          "label": "presses tooled"
+        }
       },
       "thailand": {
         "region": "Bangkok",
         "focus": "Regional dipping hub",
         "delivered": "Mixed SKU former replenishment",
-        "metric": { "value": "5 days", "label": "avg. regional dispatch" }
+        "metric": {
+          "value": "5 days",
+          "label": "avg. regional dispatch"
+        }
       },
       "vietnam": {
         "region": "Hanoi",
         "focus": "Glove former supply",
         "delivered": "Glove former supply programme",
-        "metric": { "value": "3", "label": "plants on contract" }
+        "metric": {
+          "value": "3",
+          "label": "plants on contract"
+        }
       }
     }
   },
@@ -204,11 +255,26 @@
     "title": "Our <accent>journey.</accent>",
     "intro": "Over the years, we have grown and remain committed to achieving sustained success in our market alongside our clients. Our goal is to become a market leader by driving innovation and fostering growth.",
     "stops": [
-      { "date": "10 August 2000", "text": "Gotaj Ceramics Sdn. Bhd. was formed." },
-      { "date": "June 2001", "text": "Operations commenced." },
-      { "date": "2010", "text": "Shifted into new factory at Klang, Selangor." },
-      { "date": "2011", "text": "Expanded into international markets." },
-      { "date": "2017", "text": "Developed new patterned former, “Birkin former”, for better grip." },
+      {
+        "date": "10 August 2000",
+        "text": "Gotaj Ceramics Sdn. Bhd. was formed."
+      },
+      {
+        "date": "June 2001",
+        "text": "Operations commenced."
+      },
+      {
+        "date": "2010",
+        "text": "Shifted into new factory at Klang, Selangor."
+      },
+      {
+        "date": "2011",
+        "text": "Expanded into international markets."
+      },
+      {
+        "date": "2017",
+        "text": "Developed new patterned former, “Birkin former”, for better grip."
+      },
       {
         "date": "2019",
         "text": "Officially launched coloured formers / moulds to improve efficiency and vastly reduce cost of rework and replacement of formers."
@@ -224,9 +290,18 @@
     "title": "Talk to <accent>the factory.</accent>",
     "text": "Ask about the factory and the checks, or tell us what you need to make.",
     "points": [
-      { "lead": "Send what you have:", "text": "a drawing, a photo or a sample." },
-      { "lead": "We check the fit:", "text": "shape, finish, quantity and lead time." },
-      { "lead": "You approve the sample", "text": "before mass production." }
+      {
+        "lead": "Send what you have:",
+        "text": "a drawing, a photo or a sample."
+      },
+      {
+        "lead": "We check the fit:",
+        "text": "shape, finish, quantity and lead time."
+      },
+      {
+        "lead": "You approve the sample",
+        "text": "before mass production."
+      }
     ],
     "cardTitle": "Start with the Contact form",
     "cardText": "Missing details are fine. We will tell you what we need next.",
