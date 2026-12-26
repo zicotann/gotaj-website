@@ -53,7 +53,7 @@ const sections = [
             <p class="panel__note">{greenFormers.why.note} <Note id="innovations.trialPhotos" /></p>
           </div>
           <div class="callout">
-            <h3 class="panel__h3">{greenFormers.chemicals.title} <Note id="sample" /></h3>
+            <h3 class="panel__h3">{greenFormers.chemicals.title} <Note id="innovations.chemicals" /></h3>
             <p class="panel__text">
               <Rich text={greenFormers.chemicals.text} />
             </p>
@@ -64,7 +64,7 @@ const sections = [
         </div>
 
         <ul class="panel__links">
-          <li><a href={path('/results/residue-hard-to-see')}>{cases['residue-hard-to-see'].title}</a> <Note id="sample" /> {links.relatedCase}</li>
+          <li><a href={path('/results/residue-hard-to-see')}>{cases['residue-hard-to-see'].title}</a> <Note id="results.cases.residue-hard-to-see.story" /> {links.relatedCase}</li>
           <li><a href={path('/results')}>{links.allCases}</a></li>
         </ul>
       </article>
@@ -78,13 +78,13 @@ const sections = [
         <div class="panel__pair">
           <div class="stat">
             <h3 class="mono-label">{dippedCoating.standard.title}</h3>
-            <p class="stat__value"><span data-count="14">14</span>–<span data-count="19">19</span> <span class="stat__unit">{dippedCoating.unit}</span> <Note id="sample" /></p>
+            <p class="stat__value"><span data-count="14">14</span>–<span data-count="19">19</span> <span class="stat__unit">{dippedCoating.unit}</span> <Note id="innovations.standardMicrons" /></p>
             <div class="stat__bar"><span style="width:28%"></span></div>
             <p class="panel__text">{dippedCoating.standard.text}</p>
           </div>
           <div class="stat stat--hl">
             <h3 class="mono-label">{dippedCoating.gotaj.title}</h3>
-            <p class="stat__value">~<span data-count="63">63</span> <span class="stat__unit">{dippedCoating.unit}</span> <Note id="sample" /></p>
+            <p class="stat__value">~<span data-count="63">63</span> <span class="stat__unit">{dippedCoating.unit}</span> <Note id="innovations.gotajMicrons" /></p>
             <div class="stat__bar"><span style="width:100%"></span></div>
             <p class="panel__text">{dippedCoating.gotaj.text}</p>
           </div>
@@ -99,14 +99,14 @@ const sections = [
             <h3 class="panel__h3">{dippedCoating.checks.title}</h3>
             <ul class="ticks">
               <li><Rich text={dippedCoating.checks.evenness} /></li>
-              <li><Rich text={dippedCoating.checks.thickness} /> <Note id="innovations.coatingReport" /></li>
+              <li><Rich text={dippedCoating.checks.thickness} /> <Note id="innovations.coatingThickness" /></li>
               <li><Rich text={dippedCoating.checks.trial} tags={{ link: { href: '#request' } }} /></li>
             </ul>
           </div>
         </div>
 
         <ul class="panel__links">
-          <li><a href={path('/results/coating-wear')}>{cases['coating-wear'].title}</a> <Note id="sample" /> {links.relatedCase}</li>
+          <li><a href={path('/results/coating-wear')}>{cases['coating-wear'].title}</a> <Note id="results.cases.coating-wear.story" /> {links.relatedCase}</li>
           <li><a href={path('/results')}>{links.allCases}</a></li>
         </ul>
       </article>
@@ -118,16 +118,16 @@ const sections = [
         </p>
 
         <div class="future">
-          <h3 class="panel__h3">{future.example.title} <Note id="sample" /></h3>
+          <h3 class="panel__h3">{future.example.title} <Note id="innovations.example" /></h3>
           <div class="panel__split">
             <ImagePlaceholder note={future.example.photo} ratio="8 / 5" />
             <div>
               <p class="panel__text">
-                {future.example.text} <Note id="innovations.example" />
+                {future.example.text} <Note id="innovations.exampleDetails" />
               </p>
               <ul class="dashes">
                 <li>{future.example.improves}</li>
-                <li>{future.example.measured} <Note id="gap" /></li>
+                <li>{future.example.measured} <Note id="innovations.exampleMeasured" /></li>
                 <li>{future.example.related}</li>
               </ul>
             </div>

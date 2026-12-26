@@ -1,11 +1,13 @@
 ---
 // Renders a string from the i18n JSON files that has tags inside the sentence:
 //   <accent> <green> <strong> <br/>   built in
-//   <note id="sample"/>               a draft note from i18n/notes.json
+//   <note id="about.network"/>        a draft note from i18n/notes.json
 //   <any-other-tag>                   described in `tags`, e.g. { link: { href: '/contact' } }
 // These elements do not get the scoped styles of the component that uses them,
 // so style them there with :global().
-import { findNote } from '../i18n/notes';
+import { useI18n } from '../i18n';
+import { editing } from '../i18n/config';
+import { noteHtml } from '../i18n/notes';
 
 interface Props {
   text: string;
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const { text, tags = {} } = Astro.props;
+const { language } = useI18n(Astro.url);
 
 const known: NonNullable<Props['tags']> = {
   accent: { class: 'accent' },
@@ -22,16 +25,14 @@ const known: NonNullable<Props['tags']> = {
 
 const html = text
   .replace(/&/g, '&amp;')
-  .replace(/<note id="([^"]+)"\s*\/>/g, (_, id) => {
-    const note = findNote(id);
-    return note ? `<span class="tag-sample">${note}</span>` : '';
-  })
+  .replace(/<note id="([^"]+)"\s*\/>/g, (_, id) => noteHtml(id, language))
   .replace(/<(\/?)([\w-]+)>/g, (match, close, name) => {
     const tag = known[name];
     if (!tag) return match;
     const element = tag.href ? 'a' : 'span';
     if (close) return `</${element}>`;
-    return `<${element}${tag.href ? ` href="${tag.href}"` : ''}${tag.class ? ` class="${tag.class}"` : ''}>`;
+    const editable = editing ? ` data-tag="${name}"` : '';
+    return `<${element}${editable}${tag.href ? ` href="${tag.href}"` : ''}${tag.class ? ` class="${tag.class}"` : ''}>`;
   });
 ---
 

@@ -5,20 +5,21 @@ import Note from './Note.astro';
 import Rich from './Rich.astro';
 import Ticks from './Ticks.astro';
 import { useI18n } from '../i18n';
+import { isAnswered } from '../i18n/notes';
 
 const { text } = useI18n(Astro.url);
 const { glance, factory, founder, journey } = text.about;
 
 const facts = [
   glance.facts.make,
-  { ...glance.facts.where, gap: 'about.addresses' },
-  { ...glance.facts.started, gap: 'about.year' },
+  { ...glance.facts.where, notes: ['about.addresses'] },
+  { ...glance.facts.started, notes: ['about.year'] },
   glance.facts.how,
 ];
 
 const steps = [
-  { ...factory.steps.forming, note: 'sample' },
-  { ...factory.steps.coating, note: 'sample' },
+  { ...factory.steps.forming, note: 'about.forming' },
+  { ...factory.steps.coating, note: 'about.coating' },
   { ...factory.steps.checking, note: 'about.checks' },
   { ...factory.steps.packing, note: 'about.packing' },
 ];
@@ -30,7 +31,7 @@ const steps = [
       <p class="eyebrow">{glance.eyebrow}</p>
       <h2 class="h2"><Rich text={glance.title} /></h2>
       <div class="ab__body"><Ticks items={facts} /></div>
-      <p class="ab__note"><Rich text={glance.note} /></p>
+      {!isAnswered('about.companyFacts') && <p class="ab__note"><Rich text={glance.note} /></p>}
     </div>
     <ImagePlaceholder note={glance.photo} />
   </div>

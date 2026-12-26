@@ -11,6 +11,7 @@ import Cart from '../../../components/Cart.astro';
 import { caseSlugs, getCases } from '../../../data/cases';
 import { languagePaths, useI18n } from '../../../i18n';
 import { fill } from '../../../i18n/format';
+import { isAnswered } from '../../../i18n/notes';
 
 export function getStaticPaths() {
   return languagePaths().flatMap(({ params }) => caseSlugs.map((slug) => ({ params: { ...params, slug } })));
@@ -27,7 +28,7 @@ const study = getCases(text, path).find((c) => c.slug === Astro.params.slug)!;
     <PageHero crumb={study.title} parent={{ label: text.results.list.crumb, href: path('/results') }} eyebrow={t.eyebrow} compact story>
       <Fragment slot="title">{study.title}</Fragment>
       <p class="case-lede">
-        {study.intro} <Rich text={t.draft} />
+        {study.intro} {!isAnswered('results.facts') && <Rich text={t.draft} />}
       </p>
       <a href={path('/results')} class="btn btn--outline btn--sm case-back">{t.back}</a>
     </PageHero>

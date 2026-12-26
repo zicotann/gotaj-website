@@ -4,6 +4,7 @@ import Rich from './Rich.astro';
 import { HUB, PARTNERS } from '../data/exportNetwork';
 import { useI18n } from '../i18n';
 import { fill, plural } from '../i18n/format';
+import { isAnswered } from '../i18n/notes';
 
 const { language, text } = useI18n(Astro.url);
 const t = text.about.network;
@@ -125,11 +126,11 @@ const stars = Array.from({ length: STARS }, (_, i) => {
                 </button>
               </div>
               <p class="card-net__text">{n.delivered}</p>
-              <p class="card-net__metric"><strong>{n.metric.value}</strong> {n.metric.label} <Note id="sample" /></p>
+              <p class="card-net__metric"><strong>{n.metric.value}</strong> {n.metric.label} <Note id={`about.markets.${n.id}.figure`} /></p>
               {n.testimonial && (
                 <figure class="card-net__quote">
                   <blockquote>{n.testimonial.quote}</blockquote>
-                  <figcaption>{n.testimonial.author} <Note id="sample" /></figcaption>
+                  <figcaption>{n.testimonial.author} <Note id={`about.markets.${n.id}.quote`} /></figcaption>
                 </figure>
               )}
             </article>
@@ -154,9 +155,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
           ))}
         </ul>
 
-        <p class="net__note">
-          <Rich text={t.note} />
-        </p>
+        {!isAnswered('about.network') && <p class="net__note"><Rich text={t.note} /></p>}
       </div>
     </div>
   </div>

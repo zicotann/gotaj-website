@@ -1,0 +1,85 @@
+/* Staging editor. Uses the site's own colours and fonts. */
+.site-editing edit-text { cursor: text; border-radius: 3px; }
+.site-editing [data-note] { cursor: pointer; }
+.site-editing edit-text:hover:not(:has(edit-text:hover, [data-note]:hover)),
+.site-editing [data-note]:hover { outline: 2px dashed var(--orange); outline-offset: 3px; }
+.site-editing .is-selected { outline: 2px solid var(--orange) !important; outline-offset: 3px; }
+edit-text[hidden], [data-note][hidden] { display: none !important; }
+
+#site-editor { font-family: var(--font-sans); font-size: 15px; line-height: 1.45; color: var(--ink); }
+#site-editor [hidden] { display: none !important; }
+#site-editor p { margin: 0; }
+#site-editor button, #site-editor input, #site-editor textarea { font: inherit; color: inherit; }
+#site-editor button { cursor: pointer; }
+#site-editor :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+.ed-bar, .ed-status, .ed-open { position: fixed; left: 50%; bottom: 18px; z-index: 10000; transform: translateX(-50%); }
+.ed-bar {
+  display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+  background: var(--darker); color: var(--on-dark) !important; box-shadow: 0 10px 34px rgba(34, 21, 15, 0.35); white-space: nowrap;
+}
+/* the panel has its own Save button */
+.has-panel .ed-bar { display: none; }
+.ed-modes { display: flex; padding: 3px; border-radius: 999px; background: rgba(243, 233, 223, 0.12); }
+.ed-modes button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--on-dark) !important; }
+.ed-modes button[aria-pressed='true'] { background: var(--paper); color: var(--ink) !important; font-weight: 600; }
+.ed-count { min-height: 40px; padding: 0 12px; border: 0; background: none; color: var(--on-dark) !important; }
+.ed-count:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ed-status {
+  bottom: 84px; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 10px 16px; border-radius: 10px;
+  background: var(--green-600); color: #fff; box-shadow: 0 8px 24px rgba(34, 21, 15, 0.25);
+}
+.has-panel .ed-status { top: 14px; bottom: auto; z-index: 10002; }
+.ed-status.is-problem { background: #8f2f17; }
+
+.ed-button { min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 600 !important; }
+.ed-button--main { border-color: transparent; background: var(--orange-600); color: #fff !important; }
+.ed-button:disabled { opacity: 0.5; cursor: default !important; }
+.ed-link { padding: 8px 0; border: 0; background: none; color: var(--orange-600) !important; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+
+.ed-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 10001; display: flex; flex-direction: column; width: 390px; max-width: 100vw;
+  background: var(--paper); box-shadow: 0 0 50px rgba(34, 21, 15, 0.28); animation: ed-in 0.22s ease-out;
+}
+.ed-panel.is-left { right: auto; left: 0; --from: -40px; }
+@keyframes ed-in { from { opacity: 0; transform: translateX(var(--from, 40px)); } }
+@media (prefers-reduced-motion: reduce) { .ed-panel { animation: none; } }
+.ed-head { display: flex; justify-content: space-between; gap: 16px; padding: 22px 22px 14px; border-bottom: 1px solid var(--line); }
+.ed-title { font-size: 18px; font-weight: 700; }
+.ed-where { display: block; color: #6d625a; font-size: 13px; }
+.ed-close { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--cream); font-size: 22px !important; line-height: 1; }
+.ed-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 20px 22px; }
+.ed-foot { display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding: 14px 22px; border-top: 1px solid var(--line); }
+.ed-body > .ed-button { align-self: flex-start; }
+.ed-foot .ed-link:first-child { margin-right: auto; }
+.ed-hint { color: #5d5149; font-size: 14px; }
+.ed-problem { color: #9b2c12; font-size: 14px; font-weight: 600; }
+.ed-problem:empty { display: none; }
+.ed-done { color: var(--green-600); font-weight: 600; }
+.ed-label { display: grid; gap: 6px; font-weight: 600; }
+.ed-field, .ed-search { width: 100%; padding: 12px 14px; border: 1px solid #b9aa9b; border-radius: 10px; background: #fff; font-weight: 400 !important; font-size: 16px !important; }
+.ed-field { min-height: 110px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; resize: vertical; }
+.ed-part--accent { color: var(--orange-600); font-weight: 600; }
+.ed-part--green { color: var(--green-600); font-weight: 600; }
+.ed-part--strong, .ed-part--dark { font-weight: 700; }
+.ed-part--link { color: var(--orange-600); text-decoration: underline; }
+.ed-chip { padding: 1px 7px; border-radius: 5px; background: #e9e4de; color: #4d423b; font-size: 14px; }
+.ed-quote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--line); background: var(--cream-2); overflow-wrap: anywhere; }
+.ed-list { list-style: none; margin: 0; padding: 0; }
+.ed-list li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.ed-list li > button:first-child:not(.ed-link) { display: block; width: 100%; padding: 10px 0; border: 0; background: none; text-align: left; overflow-wrap: anywhere; }
+.ed-list li > button:first-child:hover { color: var(--orange-600); }
+.ed-list .ed-link { margin-right: 18px; }
+
+.ed-gate { position: fixed; inset: 0; margin: auto; width: min(430px, calc(100vw - 32px)); height: fit-content; padding: 26px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); }
+.ed-gate::backdrop { background: rgba(34, 21, 15, 0.55); }
+.ed-gate form { display: grid; gap: 14px; }
+.ed-gate .ed-foot { padding: 8px 0 0; border: 0; }
+
+@media (max-width: 700px) {
+  .ed-bar { bottom: 10px; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; width: calc(100vw - 20px); border-radius: 26px; }
+  .ed-bar .ed-button--main { order: -1; }
+  .ed-modes { order: -2; }
+  .ed-panel, .ed-panel.is-left { top: auto; left: 0; right: 0; width: auto; max-height: 62vh; border-radius: 16px 16px 0 0; }
+  .ed-status { bottom: 116px; }
+}

@@ -50,7 +50,7 @@
   "study": {
     "metaTitle": "{title} — Gotaj case study",
     "eyebrow": "Case study",
-    "draft": "Facts below are <note id=\"sample\"/> until the client confirms them.",
+    "draft": "Facts below are <note id=\"results.facts\"/> until the client confirms them.",
     "back": "Back to Results list",
     "problem": "The problem",
     "problemNote": "Client line details",

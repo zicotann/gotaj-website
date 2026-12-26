@@ -58,11 +58,11 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
           <div class="case-row__img"><ImagePlaceholder note={c.photo} ratio="16 / 10" /></div>
           <div class="case-row__meta">
             <span class="case-row__topic">{t.topics[c.topic]}</span>
-            {c.date ? <span class="case-row__date">{c.date}</span> : <Note id="results.date" />}
+            {c.date ? <span class="case-row__date">{c.date}</span> : <Note id={`results.cases.${c.slug}.date`} answerClass="case-row__date" />}
           </div>
           <div class="case-row__body">
             <h2 class="case-row__title">
-              <a href={c.href}>{c.title}</a> <Note id="sample" />
+              <a href={c.href}>{c.title}</a> <Note id={`results.cases.${c.slug}.story`} />
             </h2>
             <p class="case-row__text">{c.card.changed} {c.card.result}</p>
           </div>
@@ -71,7 +71,7 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
     </ul>
 
     <p class="cases__note">
-      {t.note} <Note id="toBeConfirmed" />
+      {t.note} <Note id="results.clients" />
     </p>
   </div>
 </section>
