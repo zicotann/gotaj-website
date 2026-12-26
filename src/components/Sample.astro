@@ -1,24 +1,27 @@
 ---
+import Rich from './Rich.astro';
 import { contact } from '../data/site';
+import { useI18n } from '../i18n';
+
+const { page, path, text: all } = useI18n(Astro.url);
+const t = all.common.request;
 
 interface Props {
   eyebrow?: string;
+  title?: string;
   text?: string;
   /** progress bars and "I would like to" heading above the form */
   stepped?: boolean;
 }
 
-const {
-  eyebrow = 'Start a request',
-  text = 'Tell us what you are making and what you need to improve. We will confirm the shape, finish, quantity and lead time before you commit.',
-  stepped = false,
-} = Astro.props;
+const { eyebrow = t.eyebrow, title = t.title, text = t.text, stepped = false } = Astro.props;
 
 // the cards that add to the basket are on /formers
-const rangeHref = Astro.url.pathname.startsWith('/formers') ? '#product-lines' : '/formers#product-lines';
+const rangeHref = page === '/formers' ? '#product-lines' : path('/formers#product-lines');
 
-const intents = ['Request samples', 'Send a drawing', 'Get a quote'];
-const gloveTypes = ['Examination', 'Surgical', 'Electrical', 'Household', 'PVC / vinyl', 'Industrial / PPE', 'Other'];
+// the form sends the ids, which are the same in every language
+const intents = Object.entries(t.intents);
+const gloveTypes = Object.entries(t.gloveTypes);
 ---
 
 <section class="sample section" id="request">
@@ -27,7 +30,7 @@ const gloveTypes = ['Examination', 'Surgical', 'Electrical', 'Household', 'PVC /
       <div class="sample__intro">
         <p class="eyebrow eyebrow--light">{eyebrow}</p>
         <h2 class="sample__title">
-          <slot name="title">Send a drawing, a<br />photo, <span class="sample__dark">or a<br />sample.</span></slot>
+          <Rich text={title} tags={{ dark: { class: 'sample__dark' } }} />
         </h2>
         <p class="sample__text">{text}</p>
 
@@ -43,54 +46,54 @@ const gloveTypes = ['Examination', 'Surgical', 'Electrical', 'Household', 'PVC /
         </ul>
 
         <div class="sample__progress">
-          <span>{stepped ? 'Lead time' : 'Step 1 of 2'}</span>
-          <span class="sample__progress-chip">{stepped ? 'To be confirmed' : 'What do you need?'}</span>
+          <span>{stepped ? t.leadTime : t.progress}</span>
+          <span class="sample__progress-chip">{stepped ? t.leadTimeStatus : t.progressStatus}</span>
         </div>
 
         <div class="basket">
           <div class="basket__head">
-            <span>Quote basket</span>
-            <span>1 item · Clear</span>
+            <span>{all.common.basket.name}</span>
+            <span>{t.example.count}</span>
           </div>
           <div class="basket__row">
             <div>
-              <p>Examination glove former</p>
-              <p class="basket__sub">Qty to confirm</p>
+              <p>{t.example.item}</p>
+              <p class="basket__sub">{t.example.quantity}</p>
             </div>
             <span class="basket__qty">×1</span>
           </div>
-          <a href={rangeHref} class="basket__add">+ Add more</a>
+          <a href={rangeHref} class="basket__add">{t.example.addMore}</a>
         </div>
       </div>
 
-      <form class="sample__form" aria-label="Start a request">
+      <form class="sample__form" aria-label={t.formLabel}>
         {stepped && (
           <div>
             <div class="steps-bar" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
-            <h3 class="sample__form-title" aria-hidden="true">I would like to</h3>
-            <p class="sample__form-step">Step 1 of 3</p>
+            <h3 class="sample__form-title" aria-hidden="true">{t.intentLabel}</h3>
+            <p class="sample__form-step">{t.formStep}</p>
           </div>
         )}
 
         <fieldset class="intent">
-          <legend class="sr-only">{stepped ? 'I would like to' : 'What do you need?'}</legend>
-          {intents.map((t, i) => (
+          <legend class="sr-only">{stepped ? t.intentLabel : t.needLabel}</legend>
+          {intents.map(([id, label]) => (
             <label class="intent__opt">
-              <input type="radio" name="intent" value={t} checked={i === 2} />
-              <span>{t}</span>
+              <input type="radio" name="intent" value={id} checked={id === 'quote'} />
+              <span>{label}</span>
             </label>
           ))}
         </fieldset>
 
         <div class="field">
-          <label for="glove-type">Glove type</label>
+          <label for="glove-type">{t.gloveTypeLabel}</label>
           <select id="glove-type" name="glove-type">
-            {gloveTypes.map((g) => <option>{g}</option>)}
+            {gloveTypes.map(([id, label]) => <option value={id}>{label}</option>)}
           </select>
         </div>
 
         <div class="sample__submit">
-          <button type="submit" class="btn btn--primary">Continue <span class="arrow">→</span></button>
+          <button type="submit" class="btn btn--primary">{t.continue} <span class="arrow">→</span></button>
         </div>
       </form>
     </div>

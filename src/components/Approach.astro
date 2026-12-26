@@ -1,27 +1,26 @@
 ---
 import ImagePlaceholder from './ImagePlaceholder.astro';
+import Note from './Note.astro';
+import Rich from './Rich.astro';
 import Ticks from './Ticks.astro';
+import { useI18n } from '../i18n';
 
-const points = [
-  { lead: 'Check the former and coating first:', text: 'finish, texture and coating on the line now, and the size it should match.' },
-  { lead: 'Look for the cause on the line:', text: 'cleaning, dipping, holder fit and the approved sample.' },
-  { lead: 'Agree the change and how to check it:', text: 'one change at a time, with a sample approved before mass production.' },
-];
+const { text } = useI18n(Astro.url);
+const t = text.results.approach;
 ---
 
 <section class="approach section">
   <div class="container approach__grid">
     <div class="approach__copy">
-      <p class="eyebrow">How we work</p>
-      <h2 class="h2">Find the cause <span class="accent">first.</span></h2>
-      <div class="approach__points"><Ticks items={points} /></div>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
+      <div class="approach__points"><Ticks items={t.points} /></div>
       <p class="approach__note">
-        Real client names, dates and line data to be confirmed.
-        <span class="tag-sample">gap: publish permission and approved case data</span>
+        {t.note} <Note id="results.permission" />
       </p>
     </div>
     <div class="approach__img">
-      <ImagePlaceholder note="Gotaj team checking a former on the line" ratio="4 / 3" />
+      <ImagePlaceholder note={t.photo} ratio="4 / 3" />
     </div>
   </div>
 </section>

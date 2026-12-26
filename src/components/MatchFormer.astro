@@ -1,33 +1,32 @@
 ---
-const steps = [
-  'Send a drawing as a PDF, DWG or STEP file, or a photo of your current former next to a ruler.',
-  'We model the former to your spec and holder.',
-  'We confirm the tolerance before a sample is made.',
-];
+import Note from './Note.astro';
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { text } = useI18n(Astro.url);
+const t = text.formers.match;
 ---
 
 <section class="match section" id="match">
   <div class="container match__grid">
     <div class="match__copy">
-      <p class="eyebrow">Match to line</p>
-      <h2 class="h2">Match the former <span class="accent">you<br />use now.</span></h2>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
       <p class="match__text">
-        Send a drawing or a sample of what runs on your line today. Either way, we model the former to your
-        spec before a sample is made.
+        {t.text}
       </p>
     </div>
 
     <div>
       <ol class="match__list">
-        {steps.map((s, i) => (
+        {t.steps.map((s, i) => (
           <li><span class="match__n">{String(i + 1).padStart(2, '0')}</span> <p>{s}</p></li>
         ))}
       </ol>
       <div class="match__tolerance">
-        <h3 class="match__tolerance-title">Tolerance</h3>
+        <h3 class="match__tolerance-title">{t.tolerance.title}</h3>
         <p>
-          Tolerance is how far a size can vary, and it has to fit your holder. Tolerance range:
-          <span class="tag-sample">gap: confirm tolerance</span>
+          {t.tolerance.text} <Note id="formers.tolerance" />
         </p>
       </div>
     </div>

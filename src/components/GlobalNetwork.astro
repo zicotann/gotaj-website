@@ -1,7 +1,35 @@
 ---
+import Note from './Note.astro';
+import Rich from './Rich.astro';
 import { HUB, PARTNERS } from '../data/exportNetwork';
+import { useI18n } from '../i18n';
+import { fill, plural } from '../i18n/format';
 
-const countries = new Set(PARTNERS.map((n) => n.name)).size;
+const { language, text } = useI18n(Astro.url);
+const t = text.about.network;
+
+type MarketText = {
+  region: string;
+  focus: string;
+  delivered: string;
+  metric: { value: string; label: string };
+  /** Only some markets have a quote on file. */
+  testimonial?: { quote: string; author: string };
+};
+
+const markets = PARTNERS.map((n) => {
+  const market: MarketText = t.markets[n.id];
+  const country = t.countries[n.country];
+  return { ...market, id: n.id, country, place: fill(t.place, { region: market.region, country }) };
+});
+const countries = new Set(PARTNERS.map((n) => n.country)).size;
+
+// Pin names on the globe. Two US pins share a country, so those also show the region.
+const pins = PARTNERS.map((n, i) => {
+  const { country, region } = markets[i];
+  return [n.id, PARTNERS.filter((p) => p.country === n.country).length > 1 ? `${country}, ${region}` : country];
+});
+const labels = Object.fromEntries([[HUB.id, t.hub.name], ...pins]);
 
 // Star field: placed once at build time from a fixed seed, so it never shifts between
 // builds. As in a real sky, a few stars are bright and most are barely there. Bright ones
@@ -39,7 +67,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
 });
 ---
 
-<section class="net section" id="global-footprint" data-net>
+<section class="net section" id="global-footprint" data-net data-net-labels={JSON.stringify(labels)}>
   <svg class="net__stars" aria-hidden="true">
     <defs>
       <radialGradient id="star-core">
@@ -65,11 +93,10 @@ const stars = Array.from({ length: STARS }, (_, i) => {
 
   <div class="container net__inner">
     <div class="net__head">
-      <p class="eyebrow eyebrow--light">Where we supply</p>
-      <h2 class="h2 net__title">Global <span class="accent">footprint.</span></h2>
+      <p class="eyebrow eyebrow--light">{t.eyebrow}</p>
+      <h2 class="h2 net__title"><Rich text={t.title} /></h2>
       <p class="net__intro">
-        From our plants in Klang and Kapar to glove makers in {countries} countries. Drag the globe to look around,
-        or pick a market to see what we supply there.
+        {fill(t.intro, { count: countries })}
       </p>
     </div>
 
@@ -82,27 +109,27 @@ const stars = Array.from({ length: STARS }, (_, i) => {
             data-net-canvas
             tabindex="0"
             role="img"
-            aria-label="Globe showing supply routes from Malaysia to each market in the list. Use the arrow keys to turn it."
+            aria-label={t.globeLabel}
           ></canvas>
         </div>
 
         <div aria-live="polite">
-          {PARTNERS.map((n) => (
+          {markets.map((n) => (
             <article class="card-net" data-net-card={n.id} hidden>
               <div class="card-net__top">
-                <h3 class="card-net__title">{n.region}, {n.name}</h3>
-                <button type="button" class="card-net__close" aria-label={`Close ${n.region}, ${n.name}`} data-net-close>
+                <h3 class="card-net__title">{n.place}</h3>
+                <button type="button" class="card-net__close" aria-label={fill(t.close, { place: n.place })} data-net-close>
                   <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
                     <path d="M3 3l10 10M13 3L3 13" />
                   </svg>
                 </button>
               </div>
               <p class="card-net__text">{n.delivered}</p>
-              <p class="card-net__metric"><strong>{n.metric.value}</strong> {n.metric.label} <span class="tag-sample">sample</span></p>
+              <p class="card-net__metric"><strong>{n.metric.value}</strong> {n.metric.label} <Note id="sample" /></p>
               {n.testimonial && (
                 <figure class="card-net__quote">
-                  <blockquote>“{n.testimonial.quote}”</blockquote>
-                  <figcaption>{n.testimonial.author} <span class="tag-sample">sample</span></figcaption>
+                  <blockquote>{n.testimonial.quote}</blockquote>
+                  <figcaption>{n.testimonial.author} <Note id="sample" /></figcaption>
                 </figure>
               )}
             </article>
@@ -113,22 +140,22 @@ const stars = Array.from({ length: STARS }, (_, i) => {
       <div class="net__panel">
         <div class="net__hub">
           <span class="net__dot net__dot--hub" aria-hidden="true"></span>
-          <p><strong>{HUB.name}</strong><span>{HUB.city}</span></p>
+          <p><strong>{t.hub.name}</strong><span>{t.hub.city}</span></p>
         </div>
 
-        <ul class="net__list" aria-label={`${PARTNERS.length} markets`} data-net-list>
-          {PARTNERS.map((n) => (
+        <ul class="net__list" aria-label={plural(t.listLabel, markets.length, language)} data-net-list>
+          {markets.map((n) => (
             <li>
               <button type="button" class="net__market" aria-pressed="false" data-net-market={n.id}>
                 <span class="net__dot" aria-hidden="true"></span>
-                <span class="net__name"><strong>{n.name}</strong>, {n.region}<span>{n.focus}</span></span>
+                <span class="net__name"><strong>{n.country}</strong>, {n.region}<span>{n.focus}</span></span>
               </button>
             </li>
           ))}
         </ul>
 
         <p class="net__note">
-          Markets, figures and quotes are <span class="tag-sample">sample</span> until confirmed. No client is named.
+          <Rich text={t.note} />
         </p>
       </div>
     </div>

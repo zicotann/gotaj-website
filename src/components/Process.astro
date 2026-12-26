@@ -1,48 +1,27 @@
 ---
-const steps = [
-  {
-    img: 'process-3.jpg',
-    title: 'Send drawing or sample',
-    text: 'A drawing, a photo or a physical former. We review the shape, tolerances and finish.',
-    cta: 'Send a drawing',
-  },
-  {
-    img: 'process-2.jpg',
-    title: 'Modelling',
-    text: 'We model the former to your spec and fix details before a sample is made.',
-    cta: 'Find a model to start from',
-  },
-  {
-    img: 'former-3.jpg',
-    title: 'Sample and line trial',
-    text: 'A sample former is made ready to run on your line for your trials.',
-    cta: 'Book sample time on the line',
-  },
-  {
-    img: 'process-4.jpg',
-    title: 'Sign-off, then production',
-    text: 'Runs production starts only after you sign the sample for approval.',
-    cta: 'Track approvals before the production run',
-  },
-];
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+import { fill } from '../i18n/format';
 
-const asks = [
-  'Former type: ambidextrous or hand-specific',
-  'Glove type: surgical, examination, industrial, household or PVC / vinyl',
-  'Material: latex, nitrile, neoprene or PVC',
-  'Finish and texture: glazed, matte glazed, unglazed, sand blast, spray-on or pattern',
-  'Length, quantity and target date',
-  'A drawing, a photo or a sample former',
+const { text } = useI18n(Astro.url);
+const t = text.home.process;
+const { requestQuote } = text.common.actions;
+
+const steps = [
+  { ...t.steps.send, img: 'process-3.jpg' },
+  { ...t.steps.model, img: 'process-2.jpg' },
+  { ...t.steps.trial, img: 'former-3.jpg' },
+  { ...t.steps.production, img: 'process-4.jpg' },
 ];
 ---
 
 <section class="process section" id="process">
   <div class="container process__grid">
     <aside class="process__aside">
-      <p class="eyebrow eyebrow--light">Process</p>
-      <h2 class="process__title">See it. Approve<br />it. <span class="accent">Then we make<br />the run.</span></h2>
+      <p class="eyebrow eyebrow--light">{t.eyebrow}</p>
+      <h2 class="process__title"><Rich text={t.title} /></h2>
       <p class="process__lede">
-        We model a former from your drawing or sample before any production batch. The sample is where the decisions are confirmed.
+        {t.intro}
       </p>
 
       <ol class="process__nav">
@@ -54,7 +33,7 @@ const asks = [
         ))}
       </ol>
 
-      <a href="#request" class="btn btn--light">Request a quote <span class="arrow">→</span></a>
+      <a href="#request" class="btn btn--light">{requestQuote} <span class="arrow">→</span></a>
     </aside>
 
     <div class="process__steps">
@@ -62,11 +41,11 @@ const asks = [
         <article class="step" id={`step-${i + 1}`} data-step={i}>
           <div class="step__img">
             <img src={`/images/${s.img}`} alt="" width="1200" height="720" loading="lazy" />
-            <span class="step__tag">Step {i + 1}</span>
+            <span class="step__tag">{fill(t.stepLabel, { number: i + 1 })}</span>
           </div>
           <h3 class="step__title">{s.title}</h3>
           <p class="step__text">{s.text}</p>
-          <a href="#request" class="btn btn--ghost-light btn--sm step__cta">{s.cta} <span class="arrow">→</span></a>
+          <a href="#request" class="btn btn--ghost-light btn--sm step__cta">{s.button} <span class="arrow">→</span></a>
         </article>
       ))}
     </div>
@@ -75,21 +54,20 @@ const asks = [
   <div class="container">
     <div class="process__footer">
       <div>
-        <h3 class="process__foot-title">What to send, or what we will ask</h3>
+        <h3 class="process__foot-title">{t.checklist.title}</h3>
         <ul class="process__asks">
-          {asks.map((a) => <li>{a}</li>)}
+          {t.checklist.items.map((a) => <li>{a}</li>)}
         </ul>
       </div>
       <div>
-        <h3 class="process__foot-title">A photo is enough to start</h3>
+        <h3 class="process__foot-title">{t.photo.title}</h3>
         <p class="process__foot-text">
-          If you do not have a drawing, photograph the former you use now next to a ruler and send it with
-          the glove type. We will take it from there.
+          {t.photo.text}
         </p>
         <p class="process__foot-note">
-          No final drawing, final pattern or confidential files at this stage; we sign an NDA before those.
+          {t.photo.note}
         </p>
-        <a href="#request" class="btn btn--light btn--sm">Request a quote <span class="arrow">→</span></a>
+        <a href="#request" class="btn btn--light btn--sm">{requestQuote} <span class="arrow">→</span></a>
       </div>
     </div>
   </div>

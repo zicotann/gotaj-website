@@ -1,5 +1,6 @@
 ---
 // Tick list: "Bold lead: supporting text"
+import Note from './Note.astro';
 import type { Line } from '../data/cases';
 
 interface Props {
@@ -13,8 +14,8 @@ const { items } = Astro.props;
   {items.map((i) => (
     <li>
       <strong>{i.lead}</strong> {i.text}
-      {i.sample && <span class="tag-sample">sample</span>}
-      {i.gap && <span class="tag-sample">gap: {i.gap}</span>}
+      {i.sample && <Note id="sample" />}
+      {i.gap && <Note id={i.gap} />}
     </li>
   ))}
 </ul>

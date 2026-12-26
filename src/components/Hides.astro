@@ -1,14 +1,20 @@
 ---
+import Note from './Note.astro';
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { path, text } = useI18n(Astro.url);
+const t = text.home.greenFormer;
 ---
 
 <section class="hides section" id="innovations">
   <div class="container hides__grid">
-    <div>
+    <div class="hides__photo">
       <div class="split" data-split style="--pos:50%">
         <img
           class="split__img"
           src="/images/compare-former-white.jpeg"
-          alt="White ceramic hand former on a stone base; residue is hard to see"
+          alt={t.whiteAlt}
           width="895"
           height="1120"
           loading="lazy"
@@ -16,68 +22,43 @@
         <img
           class="split__img split__img--green"
           src="/images/compare-former-green.jpeg"
-          alt="The same former in green ceramic; white residue streaks are clearly visible"
+          alt={t.greenAlt}
           width="895"
           height="1120"
           loading="lazy"
         />
-        <span class="split__tag">White former</span>
-        <span class="split__tag split__tag--green">Green former</span>
+        <span class="split__tag">{t.whiteTag}</span>
+        <span class="split__tag split__tag--green">{t.greenTag}</span>
 
         <div class="split__handle" aria-hidden="true"><span>‹ ›</span></div>
-        <input class="split__range" type="range" min="5" max="95" value="50" aria-label="Compare white and green former" />
-      </div>
-
-      <div class="split__captions">
-        <div>
-          <p class="split__cap-title">White former</p>
-          <p class="split__cap-text">Leftover residue blends into the white surface. Cleaning can look complete when it is not.</p>
-        </div>
-        <div>
-          <p class="split__cap-title">Green former</p>
-          <p class="split__cap-text">Residue stands out, so it is clear what is left. <span class="tag-sample">sample</span></p>
-        </div>
+        <input class="split__range" type="range" min="5" max="95" value="50" aria-label={t.sliderLabel} />
       </div>
     </div>
 
     <div class="hides__copy">
-      <p class="eyebrow eyebrow--muted">Then there’s colour</p>
-      <h2 class="h2">White hides residue.<br /><span class="accent-green">Green shows it.</span></h2>
+      <p class="eyebrow eyebrow--muted">{t.eyebrow}</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
       <p class="hides__text">
-        Leftover production residue is hard to see on a white former and stands out on a green one.
-        That helps a new line catch a line already running.
-      </p>
-      <p class="hides__why">
-        <strong>Why a colour works:</strong> Green heightens contrast, so residue is easy to spot. <span class="tag-sample">sample</span>
+        {t.text}
       </p>
 
       <div class="chart">
         <div class="chart__head">
-          <span><strong>Green chemical change</strong> <span class="tag-sample">sample</span></span>
-          <span>Cleaning interval as change</span>
+          <strong>{t.chart.title}</strong> <Note id="sample" />
         </div>
         <div class="chart__row">
-          <span class="chart__label">White</span>
-          <div class="chart__track"><span class="chart__bar chart__bar--white" style="width:72%">Every 3 days</span></div>
+          <span class="chart__label">{t.chart.white}</span>
+          <div class="chart__track"><span class="chart__bar chart__bar--white" style="width:72%">{t.chart.whiteValue}</span></div>
         </div>
         <div class="chart__row">
-          <span class="chart__label">Green</span>
-          <div class="chart__track"><span class="chart__bar chart__bar--green" style="width:96%">Every 5 days</span></div>
+          <span class="chart__label">{t.chart.green}</span>
+          <div class="chart__track"><span class="chart__bar chart__bar--green" style="width:96%">{t.chart.greenValue}</span></div>
         </div>
-        <p class="chart__note">
-          Illustrative values shown as a guide. Actual gains depend on your compound, cleaning cycle and line speed.
-          Ask for a <span class="tag-sample">sample</span> trial to compare on your own line, or <a href="#request">talk to an engineer</a>.
-        </p>
       </div>
 
-      <p class="hides__text hides__text--small">
-        What it shows you can improve the cleaning bath and make it last longer. Savings depend on your line.
-      </p>
-
-      <div class="hides__actions">
-        <a href="#request" class="btn btn--green">Request a quote <span class="arrow">→</span></a>
-        <a href="/innovations#green-formers" class="btn btn--outline">Read about Green Formers in Innovations</a>
-      </div>
+      <a href={path('/innovations#green-formers')} class="hides__link">
+        <span>{t.link}</span> <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>
@@ -234,43 +215,18 @@
     cursor: ew-resize;
   }
 
-  .split__captions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 18px;
-  }
-
-  .split__cap-title {
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .split__cap-text {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
   /* Copy */
   .hides__text {
     color: var(--muted);
     margin-top: 18px;
-    max-width: 56ch;
+    max-width: 46ch;
+    font-size: 1.1rem;
+    line-height: 1.6;
   }
-
-  .hides__text--small { font-size: 13.5px; margin-top: 22px; }
-
-  .hides__why {
-    margin-top: 18px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .hides__why strong { color: var(--ink); }
 
   .chart {
-    margin-top: 26px;
+    margin-top: 32px;
+    max-width: 560px;
     background: #fff;
     border-radius: var(--radius);
     padding: 18px 20px;
@@ -279,9 +235,10 @@
 
   .chart__head {
     display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 11px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
     color: var(--muted);
     margin-bottom: 14px;
   }
@@ -318,27 +275,41 @@
   .chart__bar--white { background: #ead7c5; color: var(--ink-soft); }
   .chart__bar--green { background: var(--green); color: #fff; }
 
-  .chart__note {
-    font-size: 10.5px;
-    color: var(--muted);
-    margin-top: 14px;
-    line-height: 1.6;
+  .hides__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s ease;
   }
 
-  .chart__note a { color: var(--orange); text-decoration: underline; }
-
-  .hides__actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 24px;
-    flex-wrap: wrap;
+  .hides__link span:first-child {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
   }
+
+  .hides__link .arrow { transition: transform 0.2s ease; }
+  .hides__link:hover { color: var(--green); }
+  .hides__link:hover .arrow { transform: translateX(3px); }
 
   @media (max-width: 900px) {
     .hides__grid {
       grid-template-columns: minmax(0, 460px);
       justify-content: center;
-      gap: 40px;
+      gap: 0;
+    }
+
+    /* read, then see: headline and sentence, photo, then the chart and link */
+    .hides__copy { display: contents; }
+    .hides__photo { order: 1; margin-top: 32px; }
+    .chart { order: 2; max-width: none; }
+    .hides__link { order: 3; }
+    .hides__copy > :is(.eyebrow, .h2, .hides__text, .hides__link) {
+      justify-self: center;
+      text-align: center;
     }
   }
 </style>

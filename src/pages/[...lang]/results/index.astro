@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+// import Approach from '../../../components/Approach.astro';
+import CaseList from '../../../components/CaseList.astro';
+import ProblemCta from '../../../components/ProblemCta.astro';
+import CrossSell from '../../../components/CrossSell.astro';
+import Footer from '../../../components/Footer.astro';
+import Cart from '../../../components/Cart.astro';
+import { languagePaths, useI18n } from '../../../i18n';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const { text } = useI18n(Astro.url);
+const t = text.results;
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description}>
+  <Navbar />
+  <main>
+    <CaseList />
+    {/* Hidden: "How we work" section. To show it again, uncomment this line and its import above.
+    <Approach />
+    */}
+    <ProblemCta />
+    <CrossSell />
+  </main>
+  <Footer />
+  <Cart />
+</BaseLayout>

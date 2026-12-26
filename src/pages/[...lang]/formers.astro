@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import PageHero from '../../components/PageHero.astro';
+import Rich from '../../components/Rich.astro';
+import Range from '../../components/Range.astro';
+import GloveTypes from '../../components/GloveTypes.astro';
+import CustomCta from '../../components/CustomCta.astro';
+import Choices from '../../components/Choices.astro';
+import MatchFormer from '../../components/MatchFormer.astro';
+import Approval from '../../components/Approval.astro';
+import Sample from '../../components/Sample.astro';
+import CrossSell from '../../components/CrossSell.astro';
+import Footer from '../../components/Footer.astro';
+import Cart from '../../components/Cart.astro';
+import { languagePaths, useI18n } from '../../i18n';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const { text } = useI18n(Astro.url);
+const t = text.formers;
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description}>
+  <Navbar />
+  <main>
+    <PageHero crumb={t.hero.crumb} eyebrow={t.hero.eyebrow}>
+      <Fragment slot="title"><Rich text={t.hero.title} /></Fragment>
+      <p class="formers-lede">
+        {t.hero.intro}
+      </p>
+      <div class="formers-actions">
+        <a href="#request" class="btn btn--primary">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
+        <a href="#glove-types" class="btn btn--outline">{t.hero.button}</a>
+      </div>
+    </PageHero>
+
+    <Range tone="warm" bar={false} />
+
+    <GloveTypes />
+    <CustomCta />
+    <Choices />
+    <MatchFormer />
+    <Approval />
+
+    <Sample stepped eyebrow={t.request.eyebrow} title={t.request.title} text={t.request.text} />
+
+    <CrossSell />
+  </main>
+  <Footer />
+  <Cart />
+</BaseLayout>
+
+<style>
+  .formers-lede {
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 48ch;
+  }
+
+  .formers-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+</style>

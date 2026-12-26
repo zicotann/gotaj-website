@@ -1,0 +1,131 @@
+{
+  "brand": {
+    "name": "Gotaj",
+    "tagline": "Ceramic glove formers",
+    "homeLabel": "Gotaj home"
+  },
+  "actions": {
+    "requestQuote": "Request a quote"
+  },
+  "nav": {
+    "primaryLabel": "Primary",
+    "mobileLabel": "Mobile",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "links": {
+      "formers": "Formers",
+      "innovations": "Innovations",
+      "results": "Results",
+      "about": "About",
+      "contact": "Contact"
+    }
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "footer": {
+    "label": "Sitemap",
+    "formers": {
+      "title": "Formers",
+      "range": "Product range",
+      "gloveTypes": "Glove types",
+      "match": "Match your former"
+    },
+    "innovations": {
+      "title": "Innovations",
+      "overview": "Overview",
+      "greenFormers": "Green Formers",
+      "dippedCoating": "Dipped coating",
+      "future": "Future innovations"
+    },
+    "results": {
+      "title": "Results",
+      "all": "All case studies"
+    },
+    "company": {
+      "title": "Company",
+      "home": "Home",
+      "about": "About Gotaj",
+      "process": "How we do it",
+      "journey": "Our journey"
+    },
+    "support": {
+      "title": "Support",
+      "contact": "Contact us",
+      "quote": "Request a quote",
+      "questions": "Questions"
+    },
+    "policies": {
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "cookies": "Cookies"
+    }
+  },
+  "basket": {
+    "name": "Quote basket",
+    "title": "Your formers",
+    "buttonEmpty": "Quote basket, empty",
+    "button": {
+      "one": "Quote basket, {count} item",
+      "other": "Quote basket, {count} items"
+    },
+    "count": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "close": "Close basket",
+    "empty": "Your basket is empty.",
+    "emptyHint": "Add formers from the ceramic range to build your quote.",
+    "browse": "Browse formers",
+    "clear": "Clear basket",
+    "clearConfirm": "Remove all formers from your quote basket?",
+    "decrease": "Decrease {name}",
+    "increase": "Increase {name}",
+    "removeItem": "Remove {name}",
+    "remove": "Remove",
+    "added": "{name} added to your quote",
+    "view": "View basket"
+  },
+  "request": {
+    "intentLabel": "I would like to",
+    "intents": {
+      "samples": "Request samples",
+      "drawing": "Send a drawing",
+      "quote": "Get a quote"
+    },
+    "eyebrow": "Start a request",
+    "title": "Send a drawing, a<br/>photo, <dark>or a<br/>sample.</dark>",
+    "text": "Tell us what you are making and what you need to improve. We will confirm the shape, finish, quantity and lead time before you commit.",
+    "progress": "Step 1 of 2",
+    "progressStatus": "What do you need?",
+    "leadTime": "Lead time",
+    "leadTimeStatus": "To be confirmed",
+    "formLabel": "Start a request",
+    "formStep": "Step 1 of 3",
+    "needLabel": "What do you need?",
+    "gloveTypeLabel": "Glove type",
+    "gloveTypes": {
+      "examination": "Examination",
+      "surgical": "Surgical",
+      "electrical": "Electrical",
+      "household": "Household",
+      "pvc": "PVC / vinyl",
+      "industrial": "Industrial / PPE",
+      "other": "Other"
+    },
+    "continue": "Continue",
+    "example": {
+      "count": "1 item · Clear",
+      "item": "Examination glove former",
+      "quantity": "Qty to confirm",
+      "addMore": "+ Add more"
+    }
+  },
+  "crossSell": {
+    "eyebrow": "Beyond glove formers",
+    "title": "Need something other<br/> than glove formers?",
+    "text": "Gotaj also makes other ceramic shapes.",
+    "button": "Tell us what you need"
+  }
+}

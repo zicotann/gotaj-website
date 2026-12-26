@@ -1,44 +1,41 @@
 ---
+import Rich from './Rich.astro';
 import Ticks from './Ticks.astro';
+import { useI18n } from '../i18n';
 
 interface Props {
-  eyebrow?: string;
-  text?: string;
-  points?: { lead: string; text: string }[];
-  cardTitle?: string;
-  cardText?: string;
-  link?: { label: string; href: string };
+  /** the `trial` part of a page's i18n file */
+  text: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    points: { lead: string; text: string }[];
+    cardTitle: string;
+    cardText: string;
+    link: string;
+  };
+  linkHref: string;
 }
 
-const {
-  eyebrow = 'Start small',
-  text = 'Try Green Formers or Dipped Coating on a single line first. A drawing, a photo or a sample former is enough to start.',
-  points = [
-    { lead: 'Send what you have:', text: 'a drawing, a photo or a sample.' },
-    { lead: 'You approve the sample', text: 'before mass production.' },
-    { lead: 'We confirm', text: 'shape, finish, quantity and lead time before you commit.' },
-  ],
-  cardTitle = 'Start with the Contact form',
-  cardText = 'Tell us the glove type, the former you use now and what you want to improve. Missing details are fine.',
-  link = { label: 'Match the former you use now', href: '/formers#match' },
-} = Astro.props;
+const { text: t, linkHref } = Astro.props;
+const { path, text } = useI18n(Astro.url);
 ---
 
 <section class="trial section" id="request">
   <div class="container trial__grid">
     <div class="trial__copy">
-      <p class="eyebrow">{eyebrow}</p>
-      <h2 class="h2"><slot name="title">Ask about <span class="accent">a trial.</span></slot></h2>
-      <p class="trial__text">{text}</p>
-      <div class="trial__points"><Ticks items={points} /></div>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
+      <p class="trial__text">{t.text}</p>
+      <div class="trial__points"><Ticks items={t.points} /></div>
     </div>
 
     <div class="trial__card">
-      <h3 class="trial__card-title">{cardTitle}</h3>
-      <p class="trial__text">{cardText}</p>
+      <h3 class="trial__card-title">{t.cardTitle}</h3>
+      <p class="trial__text">{t.cardText}</p>
       <div class="trial__actions">
-        <a href="/contact#request" class="btn btn--primary">Request a quote <span class="arrow">→</span></a>
-        <a href={link.href} class="btn btn--outline">{link.label}</a>
+        <a href={path('/contact#request')} class="btn btn--primary">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
+        <a href={linkHref} class="btn btn--outline">{t.link}</a>
       </div>
     </div>
   </div>

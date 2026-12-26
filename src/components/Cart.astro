@@ -1,51 +1,67 @@
 ---
 import { quoteHref } from '../data/site';
+import { useI18n } from '../i18n';
+import { plural } from '../i18n/format';
+
+const i18n = useI18n(Astro.url);
+const { path, text } = i18n;
+const { actions, basket } = text.common;
+
+// text the script below needs, including the name of every former that can be in the basket
+const { count, clearConfirm, decrease, increase, removeItem, remove, added } = basket;
+const items = Object.fromEntries(
+  Object.entries(text.formers.range.items).map(([id, { name, use }]) => [id, { name, use }]),
+);
+const labels = { count, clearConfirm, decrease, increase, removeItem, remove, added, items };
 ---
 
 <!-- Confirmation shown when a former is added to the quote basket ("toast:show" event). -->
 <div class="toast" data-toast role="status" aria-live="polite" hidden>
   <p class="toast__text" data-toast-text></p>
-  <button type="button" class="toast__link" data-toast-view>View basket</button>
+  <button type="button" class="toast__link" data-toast-view>{basket.view}</button>
 </div>
 
 <!-- Quote basket slide-over. Opens from the header basket (dispatches "cart:open"). -->
-<div class="cart" data-cart>
+<div class="cart" data-cart data-labels={JSON.stringify(labels)}>
   <div class="cart__scrim" data-cart-close></div>
 
   <aside class="cart__panel" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" data-cart-panel>
     <header class="cart__head">
       <div>
-        <p class="mono-label">Quote basket</p>
-        <h2 class="cart__title" id="cart-title">Your formers</h2>
+        <p class="mono-label">{basket.name}</p>
+        <h2 class="cart__title" id="cart-title">{basket.title}</h2>
       </div>
-      <button type="button" class="cart__close" aria-label="Close basket" data-cart-close>
+      <button type="button" class="cart__close" aria-label={basket.close} data-cart-close>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </header>
 
-    <p class="cart__count" data-cart-count>0 items</p>
+    <p class="cart__count" data-cart-count>{plural(basket.count, 0, i18n.language)}</p>
 
     <ul class="cart__list" data-cart-list></ul>
 
     <div class="cart__empty" data-cart-empty>
-      <p>Your basket is empty.</p>
-      <p class="cart__empty-sub">Add formers from the ceramic range to build your quote.</p>
-      <a href="/formers#product-lines" class="btn btn--outline btn--sm cart__empty-btn" data-cart-close>Browse formers <span class="arrow">→</span></a>
+      <p>{basket.empty}</p>
+      <p class="cart__empty-sub">{basket.emptyHint}</p>
+      <a href={path('/formers#product-lines')} class="btn btn--outline btn--sm cart__empty-btn" data-cart-close>{basket.browse} <span class="arrow">→</span></a>
     </div>
 
     <footer class="cart__foot">
-      <a href={quoteHref(Astro.url.pathname)} class="btn btn--primary btn--block" data-cart-request>
-        Request a quote <span class="arrow">→</span>
+      <a href={quoteHref(i18n)} class="btn btn--primary btn--block" data-cart-request>
+        {actions.requestQuote} <span class="arrow">→</span>
       </a>
-      <button type="button" class="cart__clear" data-cart-clear>Clear basket</button>
+      <button type="button" class="cart__clear" data-cart-clear>{basket.clear}</button>
     </footer>
   </aside>
 </div>
 
 <script>
+  import { fill, plural } from '../i18n/format';
   import { setQty, removeItem, clearBasket, subscribe, totalQty, type BasketItem } from '../scripts/basket';
 
   const root = document.querySelector<HTMLElement>('[data-cart]')!;
+  const labels = JSON.parse(root.dataset.labels!);
+  const itemText = (id: string): { name: string; use: string } => labels.items[id];
   const panel = root.querySelector<HTMLElement>('[data-cart-panel]')!;
   const list = root.querySelector<HTMLUListElement>('[data-cart-list]')!;
   const empty = root.querySelector<HTMLElement>('[data-cart-empty]')!;
@@ -87,7 +103,7 @@ import { quoteHref } from '../data/site';
   });
 
   clearBtn.addEventListener('click', () => {
-    if (confirm('Remove all formers from your quote basket?')) clearBasket();
+    if (confirm(labels.clearConfirm)) clearBasket();
   });
 
   const makeButton = (label: string, text: string, onClick: () => void) => {
@@ -99,15 +115,17 @@ import { quoteHref } from '../data/site';
     return btn;
   };
 
-  const render = (items: BasketItem[]) => {
+  const render = (saved: BasketItem[]) => {
+    const items = saved.filter((i) => itemText(i.id));
     const total = totalQty(items);
-    count.textContent = `${total} ${total === 1 ? 'item' : 'items'}`;
+    count.textContent = plural(labels.count, total, document.documentElement.lang);
     empty.hidden = items.length > 0;
     clearBtn.hidden = items.length === 0;
     requestLink.hidden = items.length === 0;
 
     list.replaceChildren(
       ...items.map((item) => {
+        const text = itemText(item.id);
         const li = document.createElement('li');
         li.className = 'cart__item';
 
@@ -115,10 +133,10 @@ import { quoteHref } from '../data/site';
         info.className = 'cart__info';
         const name = document.createElement('p');
         name.className = 'cart__name';
-        name.textContent = item.name;
+        name.textContent = text.name;
         const use = document.createElement('p');
         use.className = 'cart__use';
-        use.textContent = item.use;
+        use.textContent = text.use;
         info.append(name, use);
 
         const controls = document.createElement('div');
@@ -130,11 +148,11 @@ import { quoteHref } from '../data/site';
         qty.textContent = String(item.qty);
         qty.setAttribute('aria-live', 'polite');
         stepper.append(
-          makeButton(`Decrease ${item.name}`, '−', () => setQty(item.id, item.qty - 1)),
+          makeButton(fill(labels.decrease, text), '−', () => setQty(item.id, item.qty - 1)),
           qty,
-          makeButton(`Increase ${item.name}`, '+', () => setQty(item.id, item.qty + 1)),
+          makeButton(fill(labels.increase, text), '+', () => setQty(item.id, item.qty + 1)),
         );
-        const remove = makeButton(`Remove ${item.name}`, 'Remove', () => removeItem(item.id));
+        const remove = makeButton(fill(labels.removeItem, text), labels.remove, () => removeItem(item.id));
         remove.className = 'cart__remove';
         controls.append(stepper, remove);
 
@@ -157,8 +175,8 @@ import { quoteHref } from '../data/site';
   };
 
   window.addEventListener('toast:show', (e) => {
-    const name = (e as CustomEvent<string>).detail;
-    toastText.textContent = `${name} added to your quote`;
+    // the event carries the id of the former that was added
+    toastText.textContent = fill(labels.added, itemText((e as CustomEvent<string>).detail));
     toast.hidden = false;
     window.clearTimeout(toastTimer);
     // next frame, so the fade-in transition runs after the element is shown

@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "Innovations: Green Formers and Dipped Coating — Gotaj",
+    "description": "Green Formers make leftover residue easier to see during cleaning. Dipped Coating leaves a thicker, more even layer on the former."
+  },
+  "hero": {
+    "crumb": "Innovations",
+    "eyebrow": "Innovations",
+    "title": "We improve<br/>what matters.",
+    "intro": "By adhering to the highest quality standards, we ensure the production of top-notch, durable glove-dipping ceramic formers and moulds. We are committed to continuously improving our craftsmanship and driving innovation to not only meet but exceed our customers' expectations."
+  },
+  "menu": {
+    "label": "Innovations on this page",
+    "greenFormers": "Green Formers",
+    "dippedCoating": "Dipped Coating",
+    "future": "Future innovations"
+  },
+  "links": {
+    "relatedCase": "Related case study",
+    "allCases": "See all case studies on Results"
+  },
+  "greenFormers": {
+    "title": "<green>Green</green> Formers",
+    "intro": "Green Formers are ceramic formers coloured green so leftover production residue is easier to see during cleaning.",
+    "white": {
+      "title": "White former",
+      "text": "Leftover dip material blends into the white surface. Cleaning can look complete when it is not.",
+      "photo": "White former after cleaning, residue hard to see"
+    },
+    "green": {
+      "title": "Green former",
+      "text": "Residue stands out on green. That makes the former easier to inspect during cleaning.",
+      "photo": "Green former after cleaning, residue visible"
+    },
+    "why": {
+      "title": "Why a colour works",
+      "text": "A coloured former is only useful if the coating is even enough to read. Dipping gives the surface that evenness, so the colour helps you inspect the former.",
+      "note": "Photos and video to be added."
+    },
+    "chemicals": {
+      "title": "Fewer chemical changes",
+      "text": "Because residue shows on a green former, one glove line could monitor cleaning and stretch its cleaning-chemical change from every 5 days to every 7 <note id=\"sample\"/>. Fewer changes, lower chemical spend. Client identity and line data <note id=\"toBeConfirmed\"/>",
+      "summary": "<strong>What it shows:</strong> you can monitor the cleaning bath and make it last longer. Savings depend on your line."
+    }
+  },
+  "dippedCoating": {
+    "title": "<accent>Dipped</accent> Coating",
+    "intro": "Dipped Coating is built by dipping the former in one even layer, leaving a thicker coating with more material to wear through.",
+    "unit": "microns",
+    "standard": {
+      "title": "Standard dip",
+      "text": "A thinner coating leaves less material to wear through."
+    },
+    "gotaj": {
+      "title": "Gotaj dip",
+      "text": "A thicker, more even coating."
+    },
+    "note": "A micron is one thousandth of a millimetre. Illustrative comparison.",
+    "photo": "Former being dipped, showing coating evenness",
+    "checks": {
+      "title": "What to check",
+      "evenness": "<strong>Evenness:</strong> compare the coating across the former, not at one point.",
+      "thickness": "<strong>Thickness:</strong> ask for the measured figures for your former.",
+      "trial": "<strong>Trial:</strong> <link>ask about a trial on one line</link>."
+    }
+  },
+  "future": {
+    "title": "Future innovations",
+    "intro": "Each new innovation gets its own section and its own shared link when it is confirmed.",
+    "example": {
+      "title": "Future innovation example",
+      "text": "Placeholder for the next innovation.",
+      "photo": "Future innovation, to be confirmed",
+      "improves": "What it improves on the line",
+      "measured": "How it was measured",
+      "related": "Related case study, when there is one"
+    }
+  },
+  "trial": {
+    "eyebrow": "Start small",
+    "title": "Ask about <accent>a trial.</accent>",
+    "text": "Try Green Formers or Dipped Coating on a single line first. A drawing, a photo or a sample former is enough to start.",
+    "points": [
+      { "lead": "Send what you have:", "text": "a drawing, a photo or a sample." },
+      { "lead": "You approve the sample", "text": "before mass production." },
+      { "lead": "We confirm", "text": "shape, finish, quantity and lead time before you commit." }
+    ],
+    "cardTitle": "Start with the Contact form",
+    "cardText": "Tell us the glove type, the former you use now and what you want to improve. Missing details are fine.",
+    "link": "Match the former you use now"
+  }
+}

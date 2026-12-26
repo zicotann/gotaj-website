@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Faq from '../../components/Faq.astro';
+import Footer from '../../components/Footer.astro';
+import Cart from '../../components/Cart.astro';
+import { languagePaths, useI18n } from '../../i18n';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const { text } = useI18n(Astro.url);
+const t = text.contact;
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description}>
+  <Navbar />
+  <main>
+    <PageHero crumb={t.hero.crumb} eyebrow={t.hero.eyebrow} compact>
+      <Fragment slot="title">{t.hero.title}</Fragment>
+      <p class="contact-lede">{t.hero.intro}</p>
+    </PageHero>
+
+    <ContactForm />
+    <Faq />
+  </main>
+  <Footer />
+  <Cart />
+</BaseLayout>
+
+<style>
+  .contact-lede {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 48ch;
+  }
+</style>

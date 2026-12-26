@@ -1,42 +1,38 @@
 ---
 import GlobalNetwork from './GlobalNetwork.astro';
 import ImagePlaceholder from './ImagePlaceholder.astro';
+import Note from './Note.astro';
+import Rich from './Rich.astro';
 import Ticks from './Ticks.astro';
+import { useI18n } from '../i18n';
+
+const { text } = useI18n(Astro.url);
+const { glance, factory, founder, journey } = text.about;
 
 const facts = [
-  { lead: 'What we make:', text: 'ceramic formers for surgical, examination, industrial / PPE, house and PVC / vinyl gloves, plus custom shapes.' },
-  { lead: 'Where we are:', text: 'Selangor, Malaysia.', gap: 'confirm Klang and Kapar addresses' },
-  { lead: 'When we started:', text: '2000.', gap: 'confirm year, the current site says 2000 and 2001' },
-  { lead: 'How we work:', text: 'from a drawing or the former you use now, with a sample approved before mass production.' },
+  glance.facts.make,
+  { ...glance.facts.where, gap: 'about.addresses' },
+  { ...glance.facts.started, gap: 'about.year' },
+  glance.facts.how,
 ];
 
 const steps = [
-  { title: 'Forming', text: 'Each former is shaped to the drawing or to the former the buyer uses now.', tag: 'sample', photo: 'Former being formed' },
-  { title: 'Coating', text: 'The former is dipped to build one even coating layer.', tag: 'sample', photo: 'Former being dipped, coating evenness' },
-  { title: 'Checking', text: 'Formers are inspected before packing.', tag: 'gap: describe the checks', photo: 'Former being checked' },
-  { title: 'Packing', text: 'Approved formers are packed for export.', tag: 'gap: packing and shipping details', photo: 'Formers packed for export' },
-];
-
-const journey = [
-  { date: '10 August 2000', text: 'Gotaj Ceramics Sdn. Bhd. was formed.' },
-  { date: 'June 2001', text: 'Operations commenced.' },
-  { date: '2010', text: 'Shifted into new factory at Klang, Selangor.' },
-  { date: '2011', text: 'Expanded into international markets.' },
-  { date: '2017', text: 'Developed new patterned former, “Birkin former”, for better grip.' },
-  { date: '2019', text: 'Officially launched coloured formers / moulds to improve efficiency and vastly reduce cost of rework and replacement of formers.' },
-  { date: 'July 2020', text: 'Gotaj Ceramics (Kapar) Sdn. Bhd. (Plant 2) was established to fulfil our esteemed clients’ demand.' },
+  { ...factory.steps.forming, note: 'sample' },
+  { ...factory.steps.coating, note: 'sample' },
+  { ...factory.steps.checking, note: 'about.checks' },
+  { ...factory.steps.packing, note: 'about.packing' },
 ];
 ---
 
 <section class="ab section">
   <div class="container ab__split">
     <div class="ab__copy">
-      <p class="eyebrow">At a glance</p>
-      <h2 class="h2">Who we <span class="accent">are.</span></h2>
+      <p class="eyebrow">{glance.eyebrow}</p>
+      <h2 class="h2"><Rich text={glance.title} /></h2>
       <div class="ab__body"><Ticks items={facts} /></div>
-      <p class="ab__note">Company facts are <span class="tag-sample">sample</span> until confirmed.</p>
+      <p class="ab__note"><Rich text={glance.note} /></p>
     </div>
-    <ImagePlaceholder note="Gotaj factory or team, Selangor" />
+    <ImagePlaceholder note={glance.photo} />
   </div>
 </section>
 
@@ -46,12 +42,11 @@ const journey = [
   <div class="container">
     <div class="ab__head">
       <div>
-        <p class="eyebrow">In the factory</p>
-        <h2 class="h2">How we <span class="accent">do it.</span></h2>
+        <p class="eyebrow">{factory.eyebrow}</p>
+        <h2 class="h2"><Rich text={factory.title} /></h2>
       </div>
       <p class="ab__intro">
-        Formers are made, coated and checked before packing. The exact checks, photos and site details are still
-        to be confirmed.
+        {factory.intro}
       </p>
     </div>
 
@@ -60,28 +55,27 @@ const journey = [
         <li class="make">
           <ImagePlaceholder note={s.photo} ratio="16 / 8" />
           <h3 class="make__title">{s.title}</h3>
-          <p class="make__text">{s.text} <span class="tag-sample">{s.tag}</span></p>
+          <p class="make__text">{s.text} <Note id={s.note} /></p>
         </li>
       ))}
     </ol>
     <p class="ab__note">
-      Factory photos, site details and the full quality-check list <span class="tag-sample">gap: to be supplied</span>
+      {factory.note} <Note id="about.factory" />
     </p>
   </div>
 </section>
 
 <section class="ab ab--light section">
   <div class="container ab__split">
-    <ImagePlaceholder note="Founder photo" />
+    <ImagePlaceholder note={founder.photo} />
     <div class="ab__copy">
-      <p class="eyebrow">Founder</p>
-      <h2 class="h2">The person <span class="accent">behind Gotaj.</span></h2>
-      <p class="ab__text">In their own words, with the experience that shapes how formers are made and checked.</p>
-      <h3 class="ab__name">Founder name <span class="tag-sample">gap: name</span></h3>
-      <p class="ab__small">Placeholder for the founder's role and experience in ceramic formers and glove production.</p>
+      <p class="eyebrow">{founder.eyebrow}</p>
+      <h2 class="h2"><Rich text={founder.title} /></h2>
+      <p class="ab__text">{founder.text}</p>
+      <h3 class="ab__name">{founder.name} <Note id="about.founderName" /></h3>
+      <p class="ab__small">{founder.role}</p>
       <p class="ab__small">
-        The founder's history and why they started Gotaj will be added here.
-        <span class="tag-sample">gap: photo, experience and approved wording</span>
+        {founder.history} <Note id="about.founder" />
       </p>
     </div>
   </div>
@@ -91,17 +85,16 @@ const journey = [
   <div class="container">
     <div class="ab__head">
       <div>
-        <p class="eyebrow eyebrow--light">Dedicated to sustainable growth</p>
-        <h2 class="h2 journey__title">Our <span class="accent">journey.</span></h2>
+        <p class="eyebrow eyebrow--light">{journey.eyebrow}</p>
+        <h2 class="h2 journey__title"><Rich text={journey.title} /></h2>
       </div>
       <p class="ab__intro journey__intro">
-        Over the years, we have grown and remain committed to achieving sustained success in our market alongside
-        our clients. Our goal is to become a market leader by driving innovation and fostering growth.
+        {journey.intro}
       </p>
     </div>
 
     <ol class="journey__line">
-      {journey.map((j) => (
+      {journey.stops.map((j) => (
         <li class="stop">
           <h3 class="stop__date">{j.date}</h3>
           <p class="stop__text">{j.text}</p>

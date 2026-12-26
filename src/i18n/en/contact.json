@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "title": "Contact Gotaj — request a quote for ceramic formers",
+    "description": "Tell us the glove type, what you need and what you want to improve. Send a drawing, a photo or a sample former."
+  },
+  "hero": {
+    "crumb": "Contact",
+    "eyebrow": "Contact",
+    "title": "Tell us what you need to make.",
+    "intro": "We reply with what fits your line and what is still missing."
+  },
+  "form": {
+    "title": "Request <accent>a quote.</accent>",
+    "intro": "Tell us the glove type, what you need and what you want to improve. Attach a drawing, a photo or both. Missing details are fine.",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company (optional)",
+    "message": "What are you making, and what do you need?",
+    "files": "Attach a drawing or a photo (JPG, PNG, PDF, DWG or STEP)",
+    "submit": "Send request",
+    "notSent": "Your request was not sent, because this form is not connected yet. Please email {email} instead.",
+    "policies": "Read our <privacy>Privacy policy</privacy> and <terms>Terms and conditions</terms>."
+  },
+  "next": {
+    "title": "What happens next",
+    "steps": [
+      {
+        "title": "Send what you have",
+        "text": "A drawing, photo, sample or short message arrives with the glove type and the problem you want to solve."
+      },
+      {
+        "title": "We check the fit",
+        "text": "We check the shape, finish, quantity and lead time against your line, and tell you what is still missing."
+      },
+      {
+        "title": "You confirm before production",
+        "text": "Shape, finish, quantity and lead time are confirmed before you commit. Samples are approved before mass production."
+      }
+    ],
+    "replyTime": "Reply time"
+  },
+  "direct": {
+    "title": "Talk to us directly",
+    "email": "Email",
+    "call": "Call",
+    "chat": "WhatsApp and Viber"
+  },
+  "visit": {
+    "title": "Visit and hours",
+    "address": "Gotaj Ceramics, Malaysia",
+    "hours": "Working hours",
+    "map": "Map, location to confirm"
+  },
+  "faq": {
+    "eyebrow": "Before you ask",
+    "title": "Common <accent>questions.</accent>",
+    "button": "Start with the form",
+    "items": {
+      "leadTime": {
+        "question": "What is the lead time?",
+        "answer": "It depends on the shape, finish and quantity. We confirm the lead time before you commit."
+      },
+      "minimumOrder": {
+        "question": "Is there a minimum order?",
+        "answer": "Tell us the quantity you have in mind and we will confirm what is possible for that former."
+      },
+      "sampleCost": {
+        "question": "What does a sample cost?",
+        "answer": "It depends on the former. We confirm the cost before a sample is made."
+      }
+    }
+  }
+}

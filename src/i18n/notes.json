@@ -1,0 +1,46 @@
+{
+  "sample": "sample",
+  "gap": "gap",
+  "toBeConfirmed": "gap: to be confirmed",
+  "about": {
+    "addresses": "gap: confirm Klang and Kapar addresses",
+    "year": "gap: confirm year, the current site says 2000 and 2001",
+    "checks": "gap: describe the checks",
+    "packing": "gap: packing and shipping details",
+    "factory": "gap: to be supplied",
+    "founderName": "gap: name",
+    "founder": "gap: photo, experience and approved wording"
+  },
+  "contact": {
+    "form": "gap: form not connected, nothing is sent",
+    "replyTime": "gap: confirm reply time",
+    "numbers": "gap: numbers",
+    "address": "gap: city, state and full address",
+    "hours": "gap: working hours and time zone",
+    "leadTime": "gap: typical lead time",
+    "minimumOrder": "gap: minimum order quantity",
+    "sampleCost": "gap: sample cost and terms"
+  },
+  "formers": {
+    "tolerance": "gap: confirm tolerance",
+    "approvalSheet": "gap: confirm the approval sheet"
+  },
+  "innovations": {
+    "trialPhotos": "gap: trial photos and video",
+    "coatingReport": "gap: measured coating report",
+    "upcoming": "gap: new innovations to be added when confirmed",
+    "example": "gap: describe the innovation and its evidence"
+  },
+  "results": {
+    "date": "gap: date",
+    "permission": "gap: publish permission and approved case data",
+    "evidence": "gap: approved photos, checklist and exact dates",
+    "approvalSheet": "gap: sample approval sheet and former photo",
+    "cleaningNotes": "gap: photos and cleaning notes",
+    "coatingMeasurements": "gap: photos and coating measurements",
+    "holderMeasurements": "gap: photos and holder measurements",
+    "measuredFigures": "gap: method and measured figures",
+    "approvedPhotos": "gap: method and approved photos",
+    "trialDates": "gap: dates and length of trial"
+  }
+}

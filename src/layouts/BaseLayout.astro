@@ -1,20 +1,19 @@
 ---
 import '../styles/global.css';
 import Motion from '../components/Motion.astro';
+import { useI18n } from '../i18n';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
 }
 
-const {
-  title = 'Gotaj — Better gloves start with better formers',
-  description = 'Gotaj designs and produces ceramic glove formers engineered for dependable dipping: consistent wall thickness, precise surface finishes and repeatable fit, batch after batch.',
-} = Astro.props;
+const { title, description } = Astro.props;
+const { language } = useI18n(Astro.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={language}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

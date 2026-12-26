@@ -1,28 +1,26 @@
 ---
-const choices = [
-  { title: 'Ambidextrous or hand-specific', text: 'An ambidextrous former serves for a left or right hand. A hand-specific former is made for one hand only, to mould one glove shape.' },
-  { title: 'Finish', text: 'The surface the glove is dipped on: glazed, matte glazed or unglazed. The finish changes how the glove surface looks and releases from the former.' },
-  { title: 'Texture', text: 'A pattern on the former surface, such as sand blast, spray-on or a cut pattern. It sets the texture the glove comes out with.' },
-  { title: 'Shape', text: 'The three-dimensional form of the former, matched to the glove type and the hand your buyer expects.' },
-  { title: 'Length', text: 'How long the former is, matched to the cuff length in your glove specification. Send the length you need, or a drawing that shows it.' },
-];
+import Note from './Note.astro';
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { path, text } = useI18n(Astro.url);
+const t = text.formers.choices;
 ---
 
 <section class="choices section" id="choices">
   <div class="container">
     <div class="choices__head">
       <div>
-        <p class="eyebrow">Options</p>
-        <h2 class="h2">Choices for <span class="accent">every former.</span></h2>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 class="h2"><Rich text={t.title} /></h2>
       </div>
       <p class="choices__intro">
-        Each former needs these choices. Each term is explained below. The full option list is still to be
-        confirmed. <span class="tag-sample">gap</span>
+        {t.intro} <Note id="gap" />
       </p>
     </div>
 
     <ul class="choices__grid">
-      {choices.map((c) => (
+      {t.items.map((c) => (
         <li class="choice">
           <h3 class="choice__title">{c.title}</h3>
           <p class="choice__text">{c.text}</p>
@@ -31,7 +29,7 @@ const choices = [
     </ul>
 
     <p class="choices__note">
-      Ask about our dipped coating. <a href="/innovations#dipped-coating">See how it compares</a>
+      <Rich text={t.coating} tags={{ link: { href: path('/innovations#dipped-coating') } }} />
     </p>
   </div>
 </section>
@@ -87,13 +85,13 @@ const choices = [
     color: var(--ink-soft);
   }
 
-  .choices__note a {
+  .choices__note :global(a) {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
-  .choices__note a:hover { color: var(--orange-600); }
+  .choices__note :global(a:hover) { color: var(--orange-600); }
 
   @media (max-width: 1000px) {
     .choices__grid { grid-template-columns: repeat(3, 1fr); }

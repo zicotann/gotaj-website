@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "title": "Gotaj — Better gloves start with better formers",
+    "description": "Gotaj designs and produces ceramic glove formers engineered for dependable dipping: consistent wall thickness, precise surface finishes and repeatable fit, batch after batch."
+  },
+  "hero": {
+    "eyebrow": "Ceramic formers · Malaysia",
+    "titleLine1": "Better gloves start",
+    "titleLine2": "with better formers.",
+    "intro": "Gotaj is an <strong>innovative Malaysian</strong> maker of <strong>ceramic formers</strong>, also called moulds, for <strong>glove lines</strong>. The surface, shape and coating decide how your gloves release, wear and look.",
+    "usesLabel": "Formers for",
+    "uses": ["Surgical", "Examination", "Industrial/PPE", "Electrical", "Household", "PVC / Vinyl"],
+    "button": "See our formers"
+  },
+  "features": {
+    "title": "Four things decide how a <accent>former</accent> performs.",
+    "previous": "Previous",
+    "next": "Next",
+    "overviewAlt": "White ceramic glove former with a grey-blue band at the cuff",
+    "items": {
+      "coating": {
+        "title": "Coating",
+        "text": "Our dipped coating is about 63 microns thick. A typical one is 14–19 <note id=\"sample\"/>. Thicker coating takes longer to wear down.",
+        "link": "See how it compares",
+        "alt": "Close-up of the coating on a ceramic glove former"
+      },
+      "finish": {
+        "title": "Surface finish",
+        "text": "Glazed, semi-glazed or bisque. The finish sets how the compound wets the former and how cleanly the glove strips.",
+        "link": "See the finishes",
+        "alt": "Close-up of the surface finish on the fingertips of a former"
+      },
+      "shape": {
+        "title": "Shape and length",
+        "text": "Hand profile, finger spacing and cuff length are modelled to your drawing, so the glove fits the way you specify.",
+        "link": "See shapes and lengths",
+        "alt": "A former turned to show its hand profile and cuff length"
+      },
+      "material": {
+        "title": "Raw material",
+        "text": "A dense, high-fired ceramic body resists thermal shock in the dipping line and keeps its shape run after run.",
+        "link": "See how formers are made",
+        "alt": "Close-up of the ceramic body at the cuff of a former"
+      }
+    }
+  },
+  "greenFormer": {
+    "eyebrow": "A Gotaj innovation",
+    "title": "<green>One colour</green><br/>makes it inspect.",
+    "text": "Residue that hides on a white former shows up on our Green Former, while your line is running.",
+    "whiteAlt": "White ceramic hand former on a stone base; residue is hard to see",
+    "greenAlt": "The same former in green ceramic; white residue streaks are clearly visible",
+    "whiteTag": "White former",
+    "greenTag": "Green former",
+    "sliderLabel": "Compare white and green former",
+    "chart": {
+      "title": "Time between cleaning chemical changes",
+      "white": "White",
+      "whiteValue": "Every 3 days",
+      "green": "Green",
+      "greenValue": "Every 5 days"
+    },
+    "link": "See how it works"
+  },
+  "range": {
+    "title": "Every glove needs<br/><accent>its own former.</accent>",
+    "intro": "Find the one for the glove you make. We shape and finish it to your specification.",
+    "items": {
+      "surgical": { "title": "Surgical", "link": "See surgical formers" },
+      "examination": { "title": "Examination", "link": "See examination formers" },
+      "household": { "title": "House and PVC / vinyl", "link": "See house formers" },
+      "industrial": { "title": "Industrial / PPE", "link": "See industrial formers" }
+    },
+    "button": "See all ceramic formers"
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "See it. Approve<br/>it. <accent>Then we make<br/>the run.</accent>",
+    "intro": "We model a former from your drawing or sample before any production batch. The sample is where the decisions are confirmed.",
+    "stepLabel": "Step {number}",
+    "steps": {
+      "send": {
+        "title": "Send drawing or sample",
+        "text": "A drawing, a photo or a physical former. We review the shape, tolerances and finish.",
+        "button": "Send a drawing"
+      },
+      "model": {
+        "title": "Modelling",
+        "text": "We model the former to your spec and fix details before a sample is made.",
+        "button": "Find a model to start from"
+      },
+      "trial": {
+        "title": "Sample and line trial",
+        "text": "A sample former is made ready to run on your line for your trials.",
+        "button": "Book sample time on the line"
+      },
+      "production": {
+        "title": "Sign-off, then production",
+        "text": "Runs production starts only after you sign the sample for approval.",
+        "button": "Track approvals before the production run"
+      }
+    },
+    "checklist": {
+      "title": "What to send, or what we will ask",
+      "items": [
+        "Former type: ambidextrous or hand-specific",
+        "Glove type: surgical, examination, industrial, household or PVC / vinyl",
+        "Material: latex, nitrile, neoprene or PVC",
+        "Finish and texture: glazed, matte glazed, unglazed, sand blast, spray-on or pattern",
+        "Length, quantity and target date",
+        "A drawing, a photo or a sample former"
+      ]
+    },
+    "photo": {
+      "title": "A photo is enough to start",
+      "text": "If you do not have a drawing, photograph the former you use now next to a ruler and send it with the glove type. We will take it from there.",
+      "note": "No final drawing, final pattern or confidential files at this stage; we sign an NDA before those."
+    }
+  }
+}

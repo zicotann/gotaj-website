@@ -2,48 +2,20 @@
 import FormerImage from './FormerImage.astro';
 import GloveFormer from './GloveFormer.astro';
 import BootFormer from './BootFormer.astro';
+import Rich from './Rich.astro';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { useI18n } from '../i18n';
+
+const { text } = useI18n(Astro.url);
+const t = text.formers.gloveTypes;
 
 const types = [
-  {
-    id: 'type-surgical',
-    title: 'Surgical glove former',
-    img: 'former-surgical.jpg',
-    text: 'Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.',
-    points: ['Glazed or matte glazed finish', 'Ambidextrous or hand-specific', 'Length and shape to your glove spec'],
-  },
-  {
-    id: 'type-examination',
-    title: 'Examination glove former',
-    img: 'former-examination.jpg',
-    text: 'Formers for examination and general hand gloves, in the finish your line needs.',
-    points: ['Glazed, matte glazed or unglazed', 'Ambidextrous', 'Length and shape to your glove spec'],
-  },
-  {
-    id: 'type-industrial',
-    title: 'Industrial / PPE former',
-    img: 'former-industrial.jpg',
-    tone: 'beige' as const,
-    text: 'Ambidextrous or hand-specific formers for chemical-resistant PPE and electrical gloves.',
-    points: ['Sand blast, spray-on or pattern texture', 'Ambidextrous or hand-specific', 'Length cut for the task'],
-  },
-  {
-    id: 'type-household',
-    title: 'House and PVC / vinyl former',
-    img: 'former-household.jpg',
-    textured: true,
-    text: 'Formers for household gloves and for food and beverage industry gloves, in the finish your line needs.',
-    points: ['Glazed, matte glazed or unglazed', 'White, green or custom colour', 'Length and shape to your glove spec'],
-  },
-  {
-    id: 'type-custom',
-    title: 'Custom shapes',
-    img: 'former-custom.jpg',
-    boot: true,
-    text: 'Rubber footwear, cattle hoof protectors, miniatures, or a shape not listed here. Send a drawing or a sample and we will review it.',
-    points: ['Shape taken from your drawing or sample', 'Finish and texture to suit the job', 'Quantity and target date'],
-  },
+  { id: 'type-surgical', img: 'former-surgical.jpg', ...t.items.surgical },
+  { id: 'type-examination', img: 'former-examination.jpg', ...t.items.examination },
+  { id: 'type-industrial', img: 'former-industrial.jpg', tone: 'beige' as const, ...t.items.industrial },
+  { id: 'type-household', img: 'former-household.jpg', textured: true, ...t.items.household },
+  { id: 'type-custom', img: 'former-custom.jpg', boot: true, ...t.items.custom },
 ];
 
 const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'images', file));
@@ -52,30 +24,30 @@ const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'ima
 <section class="types section" id="glove-types">
   <div class="container">
     <div class="types__head">
-      <p class="eyebrow">Glove types</p>
-      <h2 class="h2">A former for <span class="accent">each glove.</span></h2>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
     </div>
 
     <ul class="types__list">
-      {types.map((t, i) => (
-        <li class="type" id={t.id}>
+      {types.map((g, i) => (
+        <li class="type" id={g.id}>
           <div class="type__img">
-            {hasPhoto(t.img) ? (
-              <FormerImage file={t.img} alt={t.title} />
+            {hasPhoto(g.img) ? (
+              <FormerImage file={g.img} alt={g.title} />
             ) : (
-              <div class={t.boot ? 'type__boot' : 'type__glove'}>
-                {t.boot ? <BootFormer /> : <GloveFormer tone={t.tone ?? 'white'} textured={t.textured} />}
+              <div class={g.boot ? 'type__boot' : 'type__glove'}>
+                {g.boot ? <BootFormer /> : <GloveFormer tone={g.tone ?? 'white'} textured={g.textured} />}
               </div>
             )}
           </div>
           <div class="type__body">
             <span class="type__n">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="type__title">{t.title}</h3>
-            <p class="type__text">{t.text}</p>
+            <h3 class="type__title">{g.title}</h3>
+            <p class="type__text">{g.text}</p>
             <ul class="type__points">
-              {t.points.map((p) => <li>{p}</li>)}
+              {g.points.map((p) => <li>{p}</li>)}
             </ul>
-            <a href="#request" class="btn btn--primary btn--sm">Request a quote <span class="arrow">→</span></a>
+            <a href="#request" class="btn btn--primary btn--sm">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
           </div>
         </li>
       ))}

@@ -1,0 +1,12 @@
+---
+// Draft note for the team, from i18n/notes.json. Shows nothing once the note is deleted there.
+import { findNote } from '../i18n/notes';
+
+interface Props {
+  id: string;
+}
+
+const note = findNote(Astro.props.id);
+---
+
+{note && <span class="tag-sample">{note}</span>}

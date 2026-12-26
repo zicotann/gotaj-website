@@ -124,7 +124,7 @@ button {
   font-size: clamp(2rem, 3.6vw, 2.9rem);
 }
 
-/* Small mono eyebrow with a leading rule: "—— THE FORMER, UP CLOSE" */
+/* Small mono label above a heading */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -136,14 +136,6 @@ button {
   text-transform: uppercase;
   color: var(--orange);
   margin-bottom: 18px;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
 }
 
 .eyebrow--muted { color: var(--muted); }
