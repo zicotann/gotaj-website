@@ -21,7 +21,7 @@ const t = text.about;
 <BaseLayout title={t.meta.title} description={t.meta.description}>
   <Navbar />
   <main>
-    <PageHero crumb={t.hero.crumb} eyebrow={t.hero.eyebrow} compact>
+    <PageHero>
       <Fragment slot="title">{t.hero.title}</Fragment>
       <p class="about-lede">
         {t.hero.intro}

@@ -1,6 +1,5 @@
 ---
 // Top of the Results page: every case study, with topic tabs, sorting and a list / grid switch.
-import Breadcrumbs from './Breadcrumbs.astro';
 import ImagePlaceholder from './ImagePlaceholder.astro';
 import Note from './Note.astro';
 import Rich from './Rich.astro';
@@ -16,8 +15,6 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
 
 <section class="cases" id="case-studies" data-cases>
   <div class="container">
-    <Breadcrumbs crumb={t.crumb} />
-
     <div class="cases__head">
       <h1 class="cases__title"><Rich text={t.title} /></h1>
       <p class="cases__intro">
@@ -125,11 +122,19 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
       var(--cream-2);
   }
 
-  .cases__title { font-size: clamp(2.4rem, 5vw, 3.9rem); }
+  /* title left, intro right, like PageHero */
+  .cases__head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .cases__title { font-size: clamp(2.6rem, 6vw, 4.6rem); }
 
   .cases__intro {
-    margin-top: 22px;
-    max-width: 68ch;
+    max-width: 52ch;
+    font-size: 14px;
     color: var(--ink-soft);
   }
 
@@ -292,6 +297,7 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
 
   @media (max-width: 900px) {
     .cases { padding: 112px 0 16px; }
+    .cases__head { grid-template-columns: 1fr; gap: 28px; }
     .is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 

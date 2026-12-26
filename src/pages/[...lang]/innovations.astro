@@ -21,7 +21,7 @@ const t = text.innovations;
 <BaseLayout title={t.meta.title} description={t.meta.description}>
   <Navbar />
   <main>
-    <PageHero crumb={t.hero.crumb} eyebrow={t.hero.eyebrow}>
+    <PageHero>
       <Fragment slot="title"><Rich text={t.hero.title} /></Fragment>
       <p class="inno-lede">
         {t.hero.intro}
