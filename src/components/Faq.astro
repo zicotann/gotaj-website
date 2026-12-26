@@ -1,36 +1,31 @@
 ---
+import Note from './Note.astro';
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { text } = useI18n(Astro.url);
+const t = text.contact.faq;
+
 const questions = [
-  {
-    q: 'What is the lead time?',
-    a: 'It depends on the shape, finish and quantity. We confirm the lead time before you commit.',
-    gap: 'typical lead time',
-  },
-  {
-    q: 'Is there a minimum order?',
-    a: 'Tell us the quantity you have in mind and we will confirm what is possible for that former.',
-    gap: 'minimum order quantity',
-  },
-  {
-    q: 'What does a sample cost?',
-    a: 'It depends on the former. We confirm the cost before a sample is made.',
-    gap: 'sample cost and terms',
-  },
+  { ...t.items.leadTime, note: 'contact.leadTime' },
+  { ...t.items.minimumOrder, note: 'contact.minimumOrder' },
+  { ...t.items.sampleCost, note: 'contact.sampleCost' },
 ];
 ---
 
 <section class="faq section" id="questions">
   <div class="container faq__grid">
     <div class="faq__head">
-      <p class="eyebrow">Before you ask</p>
-      <h2 class="h2">Common <span class="accent">questions.</span></h2>
-      <a href="#request" class="btn btn--outline faq__cta">Start with the form <span class="arrow">→</span></a>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
+      <a href="#request" class="btn btn--outline faq__cta">{t.button} <span class="arrow">→</span></a>
     </div>
 
     <div class="faq__list">
       {questions.map((f) => (
         <details class="faq__item">
-          <summary>{f.q} <span class="faq__icon" aria-hidden="true"></span></summary>
-          <p>{f.a} <span class="tag-sample">gap: {f.gap}</span></p>
+          <summary>{f.question} <span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>{f.answer} <Note id={f.note} /></p>
         </details>
       ))}
     </div>

@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "Client results on glove production lines — Gotaj",
+    "description": "Case studies by problem: residue that is hard to see, coating wear and uneven glove release, and what changed on the line."
+  },
+  "list": {
+    "crumb": "Results",
+    "title": "Case studies <accent>by problem.</accent>",
+    "intro": "See how Gotaj diagnoses and resolves real manufacturing bottlenecks for glove makers.",
+    "filterLabel": "Filter case studies by topic",
+    "topics": {
+      "all": "All",
+      "cleaning": "Cleaning",
+      "coating": "Coating",
+      "release": "Release"
+    },
+    "sort": {
+      "label": "Sort",
+      "default": "Default",
+      "az": "A to Z",
+      "za": "Z to A"
+    },
+    "layout": {
+      "label": "Layout",
+      "grid": "Grid view",
+      "list": "List view"
+    },
+    "note": "Client identity and exact line data"
+  },
+  "approach": {
+    "eyebrow": "How we work",
+    "title": "Find the cause <accent>first.</accent>",
+    "points": [
+      {
+        "lead": "Check the former and coating first:",
+        "text": "finish, texture and coating on the line now, and the size it should match."
+      },
+      {
+        "lead": "Look for the cause on the line:",
+        "text": "cleaning, dipping, holder fit and the approved sample."
+      },
+      {
+        "lead": "Agree the change and how to check it:",
+        "text": "one change at a time, with a sample approved before mass production."
+      }
+    ],
+    "note": "Real client names, dates and line data to be confirmed.",
+    "photo": "Gotaj team checking a former on the line"
+  },
+  "study": {
+    "metaTitle": "{title} — Gotaj case study",
+    "eyebrow": "Case study",
+    "draft": "Facts below are <note id=\"sample\"/> until the client confirms them.",
+    "back": "Back to Results list",
+    "problem": "The problem",
+    "problemNote": "Client line details",
+    "finding": "What we found",
+    "change": "What changed",
+    "result": "The result",
+    "measured": "How it was measured",
+    "period": "Over what period",
+    "limits": "Limits",
+    "resultNote": "Figures and dates to be confirmed.",
+    "related": "Related"
+  },
+  "trial": {
+    "eyebrow": "Your line",
+    "title": "Tell us about <accent>your problem.</accent>",
+    "text": "Send a drawing, a photo or a sample former. Missing details are fine.",
+    "points": [
+      {
+        "lead": "Send what you have:",
+        "text": "drawing, photo or sample, with the glove type and the problem."
+      },
+      {
+        "lead": "We check the former and the cause:",
+        "text": "shape, finish, holder fit and coating."
+      },
+      {
+        "lead": "You approve the sample",
+        "text": "before mass production starts."
+      }
+    ],
+    "cardTitle": "A photo is enough to start",
+    "cardText": "Missing details are fine. We will tell you what we need next.",
+    "link": "Go to the Contact form"
+  },
+  "cases": {
+    "residue-hard-to-see": {
+      "title": "Residue hard to see during cleaning",
+      "photo": "White former after cleaning, residue hard to see",
+      "card": {
+        "problem": "After cleaning, residue could not be seen on white formers. Cleaning looked complete when it was not.",
+        "changed": "Line switched to Green Formers to make residue easy to see.",
+        "result": "Residue stood out on green during cleaning checks, so the crew could inspect the former."
+      },
+      "intro": "The crew cleaned each former and checked it by eye. On a white former, pale residue blended in, so the check passed even when residue was still there, and the next dip showed the marks.",
+      "problem": {
+        "text": "The line could not verify that a former was clean, so defects showed up later in the dip.",
+        "photo": "White former after cleaning, pale residue barely visible"
+      },
+      "finding": {
+        "title": "White on white gave no contrast",
+        "text": "The check relied on eyes on a pale surface. Coating was even enough to read, but colour gave no contrast.",
+        "points": [
+          {
+            "lead": "Checked the former first:",
+            "text": "shape and holder fit matched, so this was not a fit problem."
+          },
+          {
+            "lead": "Checked the coating:",
+            "text": "even enough to read, but white on white hides residue."
+          },
+          {
+            "lead": "Checked the cleaning check:",
+            "text": "visual inspection with no contrast to work with."
+          }
+        ],
+        "note": "Photos and cleaning notes to be added.",
+        "photo": "Crew inspecting a white former after cleaning"
+      },
+      "change": {
+        "title": "Green Formers in the same shape and fit",
+        "text": "We supplied Green Formers with dipped coating for an even surface. The line itself did not change.",
+        "points": [
+          {
+            "lead": "Sample made first:",
+            "text": "one Green Former made to the current former the line uses now."
+          },
+          {
+            "lead": "Sample approved on the line:",
+            "text": "shape and holder fit checked before mass production."
+          },
+          {
+            "lead": "Run followed approval:",
+            "text": "batch checked against the approved sample."
+          }
+        ],
+        "photo": "Green former, same shape as the white former"
+      },
+      "result": {
+        "title": "Residue stood out on green",
+        "text": "The crew could see missed spots and inspect the former. Green Formers make residue visible.",
+        "before": {
+          "title": "Before, white former",
+          "text": "Residue blended in. The check was hard to trust.",
+          "photo": "White former after cleaning, residue hard to see"
+        },
+        "after": {
+          "title": "After, Green Former",
+          "text": "Residue stood out on green. The crew could spot missed spots during cleaning.",
+          "photo": "Green former after cleaning, residue visible"
+        },
+        "measured": "After cleaning, the crew checked each former against a photo checklist and ticked whether residue was visible. Same check on white and green.",
+        "period": "Four weeks of checks on one line, over the normal cleaning routine.",
+        "limits": "One line, one former type and one cleaning routine. It shows residue is easier to see during cleaning. It is not a guarantee for every line, and it does not promise fewer rejects or chemical savings."
+      },
+      "related": {
+        "title": "Green Formers and dipped coating",
+        "text": "Start with Green Formers for cleaning checks, then the coating and the former match.",
+        "links": {
+          "greenFormers": {
+            "label": "Green Formers",
+            "text": "residue visible during cleaning. See why white hides residue and green shows it."
+          },
+          "dippedCoating": {
+            "label": "Dipped coating",
+            "text": "one even layer, so colour can be read across the former."
+          },
+          "match": {
+            "label": "Match the former you use now",
+            "text": "same shape and holder fit, checked before a sample is made."
+          },
+          "gloveTypes": {
+            "label": "Industrial / PPE formers",
+            "text": "one former type this line used."
+          }
+        }
+      }
+    },
+    "coating-wear": {
+      "title": "Coating wear on a running line",
+      "photo": "Former with worn coating, close-up",
+      "card": {
+        "problem": "Coating wore unevenly, so gloves released unevenly late in the run.",
+        "changed": "Moved to dipped coating built in one even layer.",
+        "result": "Coating stayed more even across the former in checks on one line."
+      },
+      "intro": "Gloves released well early in the run and unevenly later on. The coating was wearing at different rates across the former, so one former no longer behaved the same all over.",
+      "problem": {
+        "text": "The line could not keep release even through a full run, because the coating did not wear evenly.",
+        "photo": "Former with worn coating, close-up"
+      },
+      "finding": {
+        "title": "The coating wore in patches",
+        "text": "The change showed up late in the run, which pointed to wear on the coating and not to the former shape.",
+        "points": [
+          {
+            "lead": "Checked the former first:",
+            "text": "shape and holder fit matched, so this was not a fit problem."
+          },
+          {
+            "lead": "Checked the coating:",
+            "text": "compared across the former, not at one point. Wear was uneven."
+          },
+          {
+            "lead": "Checked the timing:",
+            "text": "uneven release appeared late in the run, not at the start."
+          }
+        ],
+        "note": "Photos and coating measurements to be added.",
+        "photo": "Coating compared at several points on one former"
+      },
+      "change": {
+        "title": "Dipped coating in one even layer",
+        "text": "We supplied the same former shape with a dipped coating, which leaves more material to wear through.",
+        "points": [
+          {
+            "lead": "Sample made first:",
+            "text": "one former with dipped coating, made to the former the line uses now."
+          },
+          {
+            "lead": "Sample approved on the line:",
+            "text": "shape, holder fit and coating checked before mass production."
+          },
+          {
+            "lead": "Run followed approval:",
+            "text": "batch checked against the approved sample."
+          }
+        ],
+        "photo": "Former being dipped, showing coating evenness"
+      },
+      "result": {
+        "title": "Coating stayed more even",
+        "text": "In checks on one line, the coating stayed more even across the former.",
+        "before": {
+          "title": "Before, worn coating",
+          "text": "Coating wore unevenly. Release changed late in the run.",
+          "photo": "Former with uneven coating wear"
+        },
+        "after": {
+          "title": "After, dipped coating",
+          "text": "Coating stayed more even across the former.",
+          "photo": "Former with dipped coating after a run"
+        },
+        "measured": "Coating compared across the former.",
+        "period": "Checks on one line.",
+        "limits": "One line and one former type. It is not a guarantee for every line, and wear depends on your compound, cleaning and line speed."
+      },
+      "related": {
+        "title": "Dipped coating and former match",
+        "text": "Start with the coating, then check the former against the one you use now.",
+        "links": {
+          "dippedCoating": {
+            "label": "Dipped coating",
+            "text": "one even layer with more material to wear through."
+          },
+          "greenFormers": {
+            "label": "Green Formers",
+            "text": "colour makes leftover residue easier to see during cleaning."
+          },
+          "match": {
+            "label": "Match the former you use now",
+            "text": "same shape and holder fit, checked before a sample is made."
+          }
+        }
+      }
+    },
+    "uneven-release": {
+      "title": "Gloves releasing unevenly",
+      "photo": "Glove releasing unevenly from former",
+      "card": {
+        "problem": "Gloves did not release evenly, so the finish varied along the dip.",
+        "changed": "Former matched to the holder and approved as a sample before mass production.",
+        "result": "Finish looked more even in the sample trial on one line."
+      },
+      "intro": "Gloves came off the former unevenly and the finish varied along the dip. The former and its holder were checked together before any change was suggested.",
+      "problem": {
+        "text": "The line could not get the same finish along the full length of the glove.",
+        "photo": "Glove releasing unevenly from former"
+      },
+      "finding": {
+        "title": "The former did not match the holder",
+        "text": "The finish varied along the dip, so we looked at how the former sat in its holder as well as its surface.",
+        "points": [
+          {
+            "lead": "Checked the former first:",
+            "text": "finish and shape compared with what the line should be running."
+          },
+          {
+            "lead": "Checked the holder fit:",
+            "text": "the former was not matched to the holder."
+          },
+          {
+            "lead": "Checked the dip:",
+            "text": "finish compared along the length of the glove."
+          }
+        ],
+        "note": "Photos and holder measurements to be added.",
+        "photo": "Former seated in its holder on the line"
+      },
+      "change": {
+        "title": "A former matched to the holder",
+        "text": "We modelled the former to the holder and had it approved as a sample before mass production.",
+        "points": [
+          {
+            "lead": "Sample made first:",
+            "text": "one former modelled to the holder on the line."
+          },
+          {
+            "lead": "Sample approved on the line:",
+            "text": "holder fit and finish checked before mass production."
+          },
+          {
+            "lead": "Run followed approval:",
+            "text": "batch checked against the approved sample."
+          }
+        ],
+        "photo": "New former fitted to the holder"
+      },
+      "result": {
+        "title": "Finish looked more even",
+        "text": "In the sample trial on one line, the finish looked more even along the glove.",
+        "before": {
+          "title": "Before, unmatched former",
+          "text": "Gloves released unevenly. Finish varied along the dip.",
+          "photo": "Glove with uneven finish"
+        },
+        "after": {
+          "title": "After, matched former",
+          "text": "Finish looked more even in the sample trial.",
+          "photo": "Glove with even finish from the matched former"
+        },
+        "measured": "Finish compared by eye in the sample trial.",
+        "period": "One sample trial on one line.",
+        "limits": "One line, one former type and a sample trial, not a full production run. It is not a guarantee for every line."
+      },
+      "related": {
+        "title": "Former match and finish",
+        "text": "Start with the former you use now, then the coating.",
+        "links": {
+          "match": {
+            "label": "Match the former you use now",
+            "text": "same shape and holder fit, checked before a sample is made."
+          },
+          "gloveTypes": {
+            "label": "Glove types",
+            "text": "see the finishes made for each glove."
+          },
+          "dippedCoating": {
+            "label": "Dipped coating",
+            "text": "one even layer across the former."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import PageHero from '../../components/PageHero.astro';
+import Rich from '../../components/Rich.astro';
+import Innovations from '../../components/Innovations.astro';
+import Trial from '../../components/Trial.astro';
+import CrossSell from '../../components/CrossSell.astro';
+import Footer from '../../components/Footer.astro';
+import Cart from '../../components/Cart.astro';
+import { languagePaths, useI18n } from '../../i18n';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const { path, text } = useI18n(Astro.url);
+const t = text.innovations;
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description}>
+  <Navbar />
+  <main>
+    <PageHero crumb={t.hero.crumb} eyebrow={t.hero.eyebrow}>
+      <Fragment slot="title"><Rich text={t.hero.title} /></Fragment>
+      <p class="inno-lede">
+        {t.hero.intro}
+      </p>
+    </PageHero>
+
+    <Innovations />
+    <Trial text={t.trial} linkHref={path('/formers#match')} />
+    <CrossSell />
+  </main>
+  <Footer />
+  <Cart />
+</BaseLayout>
+
+<style>
+  .inno-lede {
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 52ch;
+  }
+</style>

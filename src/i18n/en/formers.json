@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "title": "Ceramic glove formers — Gotaj",
+    "description": "Ceramic formers for surgical, examination, industrial, household and PVC / vinyl gloves, plus custom shapes made from a drawing or sample."
+  },
+  "hero": {
+    "crumb": "Formers",
+    "eyebrow": "Ceramic formers",
+    "title": "Made to your<br/>specification.",
+    "intro": "We make formers for surgical, examination, industrial, household and PVC / vinyl gloves, and review custom shapes from a drawing or sample.",
+    "button": "See the glove types"
+  },
+  "range": {
+    "eyebrow": "Our ceramic range",
+    "title": "Superior Clay. <accent>Innovative<br/>Craftsmanship.</accent>",
+    "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors.",
+    "footnote": "Every former is made to your drawing or sample and confirmed at the sampling stage.",
+    "searchLabel": "Search formers",
+    "searchPlaceholder": "Search formers, e.g. nitrile, surgical",
+    "tabsLabel": "Former categories",
+    "tabs": {
+      "general": { "title": "General", "subtitle": "Glove formers · {count}" },
+      "niche": { "title": "Niche", "subtitle": "Uncommon, specialty & custom · {count}" }
+    },
+    "use": "Use",
+    "sizes": "Sizes",
+    "add": "Add to quote",
+    "added": "Added ✓",
+    "specifications": "Specifications",
+    "items": {
+      "examination": {
+        "name": "Examination glove former",
+        "text": "For examination, industrial and general food gloves.",
+        "use": "Examination gloves",
+        "sizes": "To your spec"
+      },
+      "surgical": {
+        "name": "Surgical glove former",
+        "text": "For gloves for surgical use.",
+        "use": "Surgical gloves",
+        "sizes": "To your spec"
+      },
+      "electrical": {
+        "name": "Electrical glove former",
+        "text": "For gloves for electrical insulation.",
+        "use": "Electrical gloves",
+        "sizes": "To your spec"
+      },
+      "household": {
+        "name": "House glove former",
+        "text": "For gloves for household use.",
+        "use": "Household gloves",
+        "sizes": "To your spec"
+      },
+      "pvc": {
+        "name": "PVC / vinyl glove former",
+        "text": "For gloves for food and beverage industry.",
+        "use": "Food and beverage",
+        "sizes": "To your spec"
+      },
+      "industrial": {
+        "name": "Industrial former, ambidextrous or hand-specific",
+        "text": "For gloves for chemical, thermal resistance, a form of personal protective equipment (PPE).",
+        "use": "Industrial PPE",
+        "sizes": "To your spec"
+      },
+      "longCuff": {
+        "name": "Long-cuff chemical former",
+        "text": "Extended cuff for chemical-resistant gauntlets.",
+        "use": "Chemical gloves",
+        "sizes": "To your spec"
+      },
+      "fingerCot": {
+        "name": "Finger cot former",
+        "text": "Single-finger formers for cots and covers.",
+        "use": "Finger cots",
+        "sizes": "To your spec"
+      },
+      "texturedGrip": {
+        "name": "Textured grip former",
+        "text": "Patterned surface for fish-scale or diamond grip.",
+        "use": "Grip gloves",
+        "sizes": "To your spec"
+      },
+      "customShape": {
+        "name": "Custom shape former",
+        "text": "Made to your drawing or sample.",
+        "use": "Any",
+        "sizes": "To your drawing"
+      }
+    },
+    "bar": {
+      "text": "General glove formers are bisque, semi-glazed or unglazed, with matt finish, spray-on or pattern texture. Niche shapes are made to a drawing or sample.",
+      "basket": "View quote basket"
+    }
+  },
+  "gloveTypes": {
+    "eyebrow": "Glove types",
+    "title": "A former for <accent>each glove.</accent>",
+    "items": {
+      "surgical": {
+        "title": "Surgical glove former",
+        "text": "Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.",
+        "points": ["Glazed or matte glazed finish", "Ambidextrous or hand-specific", "Length and shape to your glove spec"]
+      },
+      "examination": {
+        "title": "Examination glove former",
+        "text": "Formers for examination and general hand gloves, in the finish your line needs.",
+        "points": ["Glazed, matte glazed or unglazed", "Ambidextrous", "Length and shape to your glove spec"]
+      },
+      "industrial": {
+        "title": "Industrial / PPE former",
+        "text": "Ambidextrous or hand-specific formers for chemical-resistant PPE and electrical gloves.",
+        "points": ["Sand blast, spray-on or pattern texture", "Ambidextrous or hand-specific", "Length cut for the task"]
+      },
+      "household": {
+        "title": "House and PVC / vinyl former",
+        "text": "Formers for household gloves and for food and beverage industry gloves, in the finish your line needs.",
+        "points": ["Glazed, matte glazed or unglazed", "White, green or custom colour", "Length and shape to your glove spec"]
+      },
+      "custom": {
+        "title": "Custom shapes",
+        "text": "Rubber footwear, cattle hoof protectors, miniatures, or a shape not listed here. Send a drawing or a sample and we will review it.",
+        "points": ["Shape taken from your drawing or sample", "Finish and texture to suit the job", "Quantity and target date"]
+      }
+    }
+  },
+  "custom": {
+    "title": "Need a custom <dark>product?</dark>",
+    "text": "Share your vision with us. Our specialists are on hand to discuss your requirements and engineer a ceramic former or mould tailored to your lines.",
+    "button": "Chat with us"
+  },
+  "choices": {
+    "eyebrow": "Options",
+    "title": "Choices for <accent>every former.</accent>",
+    "intro": "Each former needs these choices. Each term is explained below. The full option list is still to be confirmed.",
+    "items": [
+      {
+        "title": "Ambidextrous or hand-specific",
+        "text": "An ambidextrous former serves for a left or right hand. A hand-specific former is made for one hand only, to mould one glove shape."
+      },
+      {
+        "title": "Finish",
+        "text": "The surface the glove is dipped on: glazed, matte glazed or unglazed. The finish changes how the glove surface looks and releases from the former."
+      },
+      {
+        "title": "Texture",
+        "text": "A pattern on the former surface, such as sand blast, spray-on or a cut pattern. It sets the texture the glove comes out with."
+      },
+      {
+        "title": "Shape",
+        "text": "The three-dimensional form of the former, matched to the glove type and the hand your buyer expects."
+      },
+      {
+        "title": "Length",
+        "text": "How long the former is, matched to the cuff length in your glove specification. Send the length you need, or a drawing that shows it."
+      }
+    ],
+    "coating": "Ask about our dipped coating. <link>See how it compares</link>"
+  },
+  "match": {
+    "eyebrow": "Match to line",
+    "title": "Match the former <accent>you<br/>use now.</accent>",
+    "text": "Send a drawing or a sample of what runs on your line today. Either way, we model the former to your spec before a sample is made.",
+    "steps": [
+      "Send a drawing as a PDF, DWG or STEP file, or a photo of your current former next to a ruler.",
+      "We model the former to your spec and holder.",
+      "We confirm the tolerance before a sample is made."
+    ],
+    "tolerance": {
+      "title": "Tolerance",
+      "text": "Tolerance is how far a size can vary, and it has to fit your holder. Tolerance range:"
+    }
+  },
+  "approval": {
+    "title": "Approve the sample<br/><accent>before mass production.</accent>",
+    "intro": "No production starts until you sign off the sample.",
+    "steps": [
+      { "title": "Brief agreed", "text": "Shape, size, finish and texture matched to your line." },
+      { "title": "Sample made", "text": "One former made for your team to inspect." },
+      { "title": "You trial and approve", "text": "Check it on your line and sign the approval sheet." },
+      { "title": "Run follows approval", "text": "The batch is checked against the approved sample." }
+    ]
+  },
+  "request": {
+    "eyebrow": "Product enquiry",
+    "title": "Request a <dark>quote.</dark>",
+    "text": "Send the glove type, the options you need and any drawing or photo. Missing details are fine."
+  }
+}

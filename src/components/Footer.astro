@@ -1,63 +1,67 @@
 ---
-import { cases } from '../data/cases';
+import { getCases } from '../data/cases';
+import { useI18n } from '../i18n';
+
+const { path, text } = useI18n(Astro.url);
+const t = text.common.footer;
 
 const groups = [
   {
-    title: 'Formers',
+    title: t.formers.title,
     links: [
-      ['Product range', '/formers#product-lines'],
-      ['Glove types', '/formers#glove-types'],
-      ['Match your former', '/formers#match'],
+      [t.formers.range, '/formers#product-lines'],
+      [t.formers.gloveTypes, '/formers#glove-types'],
+      [t.formers.match, '/formers#match'],
     ],
   },
   {
-    title: 'Innovations',
+    title: t.innovations.title,
     links: [
-      ['Overview', '/innovations'],
-      ['Green Formers', '/innovations#green-formers'],
-      ['Dipped coating', '/innovations#dipped-coating'],
-      ['Future innovations', '/innovations#future-innovations'],
+      [t.innovations.overview, '/innovations'],
+      [t.innovations.greenFormers, '/innovations#green-formers'],
+      [t.innovations.dippedCoating, '/innovations#dipped-coating'],
+      [t.innovations.future, '/innovations#future-innovations'],
     ],
   },
   {
-    title: 'Results',
-    links: [['All case studies', '/results'], ...cases.map((c) => [c.title, `/results/${c.slug}`])],
+    title: t.results.title,
+    links: [[t.results.all, '/results'], ...getCases(text, path).map((c) => [c.title, `/results/${c.slug}`])],
   },
   {
-    title: 'Company',
+    title: t.company.title,
     links: [
-      ['Home', '/'],
-      ['About Gotaj', '/about'],
-      ['How we do it', '/about#how-we-do-it'],
-      ['Our journey', '/about#journey'],
+      [t.company.home, '/'],
+      [t.company.about, '/about'],
+      [t.company.process, '/about#how-we-do-it'],
+      [t.company.journey, '/about#journey'],
     ],
   },
   {
-    title: 'Support',
+    title: t.support.title,
     links: [
-      ['Contact us', '/contact'],
-      ['Request a quote', '/contact#request'],
-      ['Questions', '/contact#questions'],
+      [t.support.contact, '/contact'],
+      [t.support.quote, '/contact#request'],
+      [t.support.questions, '/contact#questions'],
     ],
   },
 ];
 
 // placeholders until the policy pages exist
 const policies = [
-  ['Privacy', '#'],
-  ['Terms', '#'],
-  ['Cookies', '#'],
+  [t.policies.privacy, '#'],
+  [t.policies.terms, '#'],
+  [t.policies.cookies, '#'],
 ];
 ---
 
 <footer class="footer" id="contact">
   <div class="container">
-    <nav class="footer__main" aria-label="Sitemap">
+    <nav class="footer__main" aria-label={t.label}>
       {groups.map((group) => (
         <div>
           <h2 class="footer__title">{group.title}</h2>
           <ul class="footer__links">
-            {group.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+            {group.links.map(([label, href]) => <li><a href={path(href)}>{label}</a></li>)}
           </ul>
         </div>
       ))}

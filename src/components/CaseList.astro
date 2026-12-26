@@ -2,43 +2,50 @@
 // Top of the Results page: every case study, with topic tabs, sorting and a list / grid switch.
 import Breadcrumbs from './Breadcrumbs.astro';
 import ImagePlaceholder from './ImagePlaceholder.astro';
-import { cases } from '../data/cases';
+import Note from './Note.astro';
+import Rich from './Rich.astro';
+import { getCases } from '../data/cases';
+import { useI18n } from '../i18n';
 
-const topics = ['All', ...new Set(cases.map((c) => c.topic))];
+const { path, text } = useI18n(Astro.url);
+const t = text.results.list;
+
+const cases = getCases(text, path);
+const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
 ---
 
 <section class="cases" id="case-studies" data-cases>
   <div class="container">
-    <Breadcrumbs crumb="Results" />
+    <Breadcrumbs crumb={t.crumb} />
 
     <div class="cases__head">
-      <h1 class="cases__title">Case studies <span class="accent">by problem.</span></h1>
+      <h1 class="cases__title"><Rich text={t.title} /></h1>
       <p class="cases__intro">
-        See how Gotaj diagnoses and resolves real manufacturing bottlenecks for glove makers.
+        {t.intro}
       </p>
     </div>
 
     <div class="cases__bar">
-      <div class="cases__tabs" role="group" aria-label="Filter case studies by topic">
-        {topics.map((t, i) => (
-          <button type="button" class="cases__tab" aria-pressed={i === 0 ? 'true' : 'false'} data-topic={t}>{t}</button>
+      <div class="cases__tabs" role="group" aria-label={t.filterLabel}>
+        {topics.map((topic, i) => (
+          <button type="button" class="cases__tab" aria-pressed={i === 0 ? 'true' : 'false'} data-topic={topic}>{t.topics[topic]}</button>
         ))}
       </div>
 
       <div class="cases__tools">
         <label class="cases__sort">
-          <span>Sort</span>
+          <span>{t.sort.label}</span>
           <select data-sort>
-            <option value="default">Default</option>
-            <option value="az">A to Z</option>
-            <option value="za">Z to A</option>
+            <option value="default">{t.sort.default}</option>
+            <option value="az">{t.sort.az}</option>
+            <option value="za">{t.sort.za}</option>
           </select>
         </label>
-        <div class="cases__views" role="group" aria-label="Layout">
-          <button type="button" aria-label="Grid view" aria-pressed="false" data-view="grid">
+        <div class="cases__views" role="group" aria-label={t.layout.label}>
+          <button type="button" aria-label={t.layout.grid} aria-pressed="false" data-view="grid">
             <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5" /><rect x="11" y="2" width="7" height="7" rx="1.5" /><rect x="2" y="11" width="7" height="7" rx="1.5" /><rect x="11" y="11" width="7" height="7" rx="1.5" /></svg>
           </button>
-          <button type="button" aria-label="List view" aria-pressed="true" data-view="list">
+          <button type="button" aria-label={t.layout.list} aria-pressed="true" data-view="list">
             <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5h11M7 10h11M7 15.5h11M2.5 4.5h.01M2.5 10h.01M2.5 15.5h.01" /></svg>
           </button>
         </div>
@@ -50,12 +57,12 @@ const topics = ['All', ...new Set(cases.map((c) => c.topic))];
         <li class="case-row" data-topic={c.topic} data-title={c.title}>
           <div class="case-row__img"><ImagePlaceholder note={c.photo} ratio="16 / 10" /></div>
           <div class="case-row__meta">
-            <span class="case-row__topic">{c.topic}</span>
-            {c.date ? <span class="case-row__date">{c.date}</span> : <span class="tag-sample">gap: date</span>}
+            <span class="case-row__topic">{t.topics[c.topic]}</span>
+            {c.date ? <span class="case-row__date">{c.date}</span> : <Note id="results.date" />}
           </div>
           <div class="case-row__body">
             <h2 class="case-row__title">
-              <a href={`/results/${c.slug}`}>{c.title}</a> <span class="tag-sample">sample</span>
+              <a href={c.href}>{c.title}</a> <Note id="sample" />
             </h2>
             <p class="case-row__text">{c.card.changed} {c.card.result}</p>
           </div>
@@ -64,7 +71,7 @@ const topics = ['All', ...new Set(cases.map((c) => c.topic))];
     </ul>
 
     <p class="cases__note">
-      Client identity and exact line data <span class="tag-sample">gap: to be confirmed</span>
+      {t.note} <Note id="toBeConfirmed" />
     </p>
   </div>
 </section>
@@ -84,7 +91,7 @@ const topics = ['All', ...new Set(cases.map((c) => c.topic))];
     tab.addEventListener('click', () => {
       press(tabs, tab);
       const topic = tab.dataset.topic;
-      rows.forEach((r) => (r.hidden = topic !== 'All' && r.dataset.topic !== topic));
+      rows.forEach((r) => (r.hidden = topic !== 'all' && r.dataset.topic !== topic));
     }),
   );
 
@@ -99,7 +106,7 @@ const topics = ['All', ...new Set(cases.map((c) => c.topic))];
     const sorted = [...rows];
     if (sort.value !== 'default') {
       const dir = sort.value === 'az' ? 1 : -1;
-      sorted.sort((a, b) => dir * a.dataset.title!.localeCompare(b.dataset.title!));
+      sorted.sort((a, b) => dir * a.dataset.title!.localeCompare(b.dataset.title!, document.documentElement.lang));
     }
     list.append(...sorted);
   };

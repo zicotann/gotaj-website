@@ -1,24 +1,25 @@
 ---
-const steps = [
-  { title: 'Brief agreed', text: 'Shape, size, finish and texture matched to your line.' },
-  { title: 'Sample made', text: 'One former made for your team to inspect.' },
-  { title: 'You trial and approve', text: 'Check it on your line and sign the approval sheet.' },
-  { title: 'Run follows approval', text: 'The batch is checked against the approved sample.' },
-];
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+import { findNote } from '../i18n/notes';
+
+const { text } = useI18n(Astro.url);
+const t = text.formers.approval;
+const gap = findNote('formers.approvalSheet');
 ---
 
 <section class="approval section">
   <div class="container">
     <div class="approval__head">
-      <h2 class="h2 approval__title">Approve the sample<br /><span class="accent">before mass production.</span></h2>
+      <h2 class="h2 approval__title"><Rich text={t.title} /></h2>
       <p class="approval__intro">
-        No production starts until you sign off the sample.
-        <span class="approval__gap">gap: confirm the approval sheet</span>
+        {t.intro}
+        {gap && <span class="approval__gap">{gap}</span>}
       </p>
     </div>
 
     <ol class="approval__grid">
-      {steps.map((s, i) => (
+      {t.steps.map((s, i) => (
         <li class="approval__step">
           <span class="approval__n">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="approval__step-title">{s.title}</h3>

@@ -24,8 +24,6 @@ const COLOR = {
 
 const hubVector = toVector(HUB.lon, HUB.lat);
 
-const nameCount = (name: string) => PARTNERS.filter((n) => n.name === name).length;
-
 // Each arc is sampled once; only the projection changes per frame.
 const routes = PARTNERS.map((node) => {
   const end = toVector(node.lon, node.lat);
@@ -38,9 +36,7 @@ const routes = PARTNERS.map((node) => {
     const h = 1 + lift * Math.sin(Math.PI * t);
     points.push({ x: v.x * h, y: v.y * h, z: v.z * h });
   }
-  // two US pins share a name, so those also show the region
-  const label = nameCount(node.name) > 1 ? `${node.name}, ${node.region}` : node.name;
-  return { node, end, points, label };
+  return { node, end, points };
 });
 
 type Box = { x1: number; y1: number; x2: number; y2: number };
@@ -53,6 +49,8 @@ export function initNetworkGlobe(root: HTMLElement) {
   const list = root.querySelector<HTMLElement>('[data-net-list]')!;
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-net-market]')];
   const cards = [...root.querySelectorAll<HTMLElement>('[data-net-card]')];
+  // pin names in the page's language, by id
+  const labels: Record<string, string> = JSON.parse(root.dataset.netLabels!);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
@@ -179,11 +177,11 @@ export function initNetworkGlobe(root: HTMLElement) {
       return undefined;
     };
 
-    if (h.z > 0.15) label(HUB.name, hx, hy, COLOR.hub);
+    if (h.z > 0.15) label(labels[HUB.id], hx, hy, COLOR.hub);
     for (const route of [...routes].sort((a, b) => Number(isActive(b.node.id)) - Number(isActive(a.node.id)))) {
       const hit = hits.find((i) => i.node === route.node);
       if (!hit || project(route.end, rotation).z < 0.25) continue;
-      hit.box = label(route.label, hit.x, hit.y, isActive(route.node.id) ? '#ffffff' : COLOR.label);
+      hit.box = label(labels[route.node.id], hit.x, hit.y, isActive(route.node.id) ? '#ffffff' : COLOR.label);
     }
   };
 

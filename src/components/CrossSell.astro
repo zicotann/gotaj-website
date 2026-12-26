@@ -1,5 +1,10 @@
 ---
+import Rich from './Rich.astro';
 import { quoteHref } from '../data/site';
+import { useI18n } from '../i18n';
+
+const i18n = useI18n(Astro.url);
+const t = i18n.text.common.crossSell;
 ---
 
 <section class="cross">
@@ -12,11 +17,11 @@ import { quoteHref } from '../data/site';
 
   <div class="container cross__head">
     <div>
-      <p class="eyebrow eyebrow--light">Beyond glove formers</p>
-      <h2 class="cross__title">Need something other<br /> than glove formers?</h2>
-      <p class="cross__sub">Gotaj also makes other ceramic shapes.</p>
+      <p class="eyebrow eyebrow--light">{t.eyebrow}</p>
+      <h2 class="cross__title"><Rich text={t.title} /></h2>
+      <p class="cross__sub">{t.text}</p>
     </div>
-    <a href={quoteHref(Astro.url.pathname)} class="btn btn--light">Tell us what you need <span class="arrow">→</span></a>
+    <a href={quoteHref(i18n)} class="btn btn--light">{t.button} <span class="arrow">→</span></a>
   </div>
 </section>
 

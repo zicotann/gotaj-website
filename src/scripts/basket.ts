@@ -1,14 +1,15 @@
 // Shared quote basket. Every component imports this same module, so they all
 // read and write one list. The list is kept in localStorage so it survives reloads.
 
+// Only the id and quantity are stored. Names come from the page, in its language.
+
 export type BasketItem = {
+  /** key of formers.range.items in the i18n files */
   id: string;
-  name: string;
-  use: string;
   qty: number;
 };
 
-const STORAGE_KEY = 'gotaj-quote-basket';
+const STORAGE_KEY = 'gotaj-quote-basket-v2';
 
 type Listener = (items: BasketItem[]) => void;
 

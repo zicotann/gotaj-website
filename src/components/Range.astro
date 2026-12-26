@@ -1,87 +1,89 @@
 ---
 import FormerImage from './FormerImage.astro';
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+import { fill } from '../i18n/format';
 
-type Former = { name: string; desc: string; use: string; sizes: string; img: string; tone?: 'white' | 'beige' | 'green' };
+const { text } = useI18n(Astro.url);
+const t = text.formers.range;
 
 interface Props {
-  eyebrow?: string;
-  intro?: string;
-  footnote?: string;
   /** summary bar under the grid */
   bar?: boolean;
   tone?: 'light' | 'warm';
 }
 
-const {
-  eyebrow = 'Our ceramic range',
-  intro = 'Made from top-grade clay to your specification, with consistent performance across every production run.',
-  footnote = 'Every former is made to your drawing, sample or the formers on the drawing page.',
-  bar = true,
-  tone = 'light',
-} = Astro.props;
+const { bar = true, tone = 'light' } = Astro.props;
+
+type Former = { id: keyof typeof t.items; img: string; tone?: 'white' | 'beige' | 'green' };
 
 const general: Former[] = [
-  { name: 'Examination glove former', img: 'former-examination.jpg', desc: 'For examination, industrial and general food gloves.', use: 'Examination gloves', sizes: 'To your spec' },
-  { name: 'Surgical glove former', img: 'former-surgical.jpg', desc: 'For gloves for surgical use.', use: 'Surgical gloves', sizes: 'To your spec' },
-  { name: 'Electrical glove former', img: 'former-electrical.jpg', desc: 'For gloves for electrical insulation.', use: 'Electrical gloves', sizes: 'To your spec' },
-  { name: 'House glove former', img: 'former-household.jpg', desc: 'For gloves for household use.', use: 'Household gloves', sizes: 'To your spec' },
-  { name: 'PVC / vinyl glove former', img: 'former-pvc.jpg', desc: 'For gloves for food and beverage industry.', use: 'Food and beverage', sizes: 'To your spec' },
-  { name: 'Industrial former, ambidextrous or hand-specific', img: 'former-industrial.jpg', desc: 'For gloves for chemical, thermal resistance, a form of personal protective equipment (PPE).', use: 'Industrial PPE', sizes: 'To your spec', tone: 'beige' },
+  { id: 'examination', img: 'former-examination.jpg' },
+  { id: 'surgical', img: 'former-surgical.jpg' },
+  { id: 'electrical', img: 'former-electrical.jpg' },
+  { id: 'household', img: 'former-household.jpg' },
+  { id: 'pvc', img: 'former-pvc.jpg' },
+  { id: 'industrial', img: 'former-industrial.jpg', tone: 'beige' },
 ];
 
 const niche: Former[] = [
-  { name: 'Long-cuff chemical former', img: 'former-long-cuff.jpg', desc: 'Extended cuff for chemical-resistant gauntlets.', use: 'Chemical gloves', sizes: 'To your spec' },
-  { name: 'Finger cot former', img: 'former-finger-cot.jpg', desc: 'Single-finger formers for cots and covers.', use: 'Finger cots', sizes: 'To your spec', tone: 'beige' },
-  { name: 'Textured grip former', img: 'former-textured.jpg', desc: 'Patterned surface for fish-scale or diamond grip.', use: 'Grip gloves', sizes: 'To your spec' },
-  { name: 'Custom shape former', img: 'former-custom.jpg', desc: 'Made to your drawing or sample.', use: 'Any', sizes: 'To your drawing', tone: 'beige' },
+  { id: 'longCuff', img: 'former-long-cuff.jpg' },
+  { id: 'fingerCot', img: 'former-finger-cot.jpg', tone: 'beige' },
+  { id: 'texturedGrip', img: 'former-textured.jpg' },
+  { id: 'customShape', img: 'former-custom.jpg', tone: 'beige' },
 ];
+
+const groups = [
+  { key: 'general', items: general },
+  { key: 'niche', items: niche },
+].map((g) => ({ ...g, items: g.items.map((f) => ({ ...f, ...t.items[f.id] })) }));
 ---
 
 <section class:list={['range section', { 'range--warm': tone === 'warm' }]} id="product-lines">
   <div class="container">
-    <p class="eyebrow">{eyebrow}</p>
+    <p class="eyebrow">{t.eyebrow}</p>
     <div class="range__head">
       <div>
         <h2 class="h2">
-          <slot name="title">A wide range of <span class="accent">ceramic<br />formers</span> <span class="tag-sample">sample</span></slot>
+          <Rich text={t.title} />
         </h2>
-        <p class="range__intro">{intro}</p>
+        <p class="range__intro">{t.intro}</p>
       </div>
       <label class="range__search">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <span class="sr-only">Search formers</span>
-        <input type="search" placeholder="Search formers, e.g. nitrile, surgical" data-range-search />
+        <span class="sr-only">{t.searchLabel}</span>
+        <input type="search" placeholder={t.searchPlaceholder} data-range-search />
       </label>
     </div>
 
-    <div class="range__tabs" role="tablist" aria-label="Former categories">
+    <div class="range__tabs" role="tablist" aria-label={t.tabsLabel}>
       <button class="range__tab is-active" role="tab" aria-selected="true" data-tab="general">
-        <span class="range__tab-title">General</span>
-        <span class="range__tab-sub">Glove formers · {general.length}</span>
+        <span class="range__tab-title">{t.tabs.general.title}</span>
+        <span class="range__tab-sub">{fill(t.tabs.general.subtitle, { count: general.length })}</span>
       </button>
       <button class="range__tab" role="tab" aria-selected="false" data-tab="niche">
-        <span class="range__tab-title">Niche</span>
-        <span class="range__tab-sub">Uncommon, specialty & custom · {niche.length}</span>
+        <span class="range__tab-title">{t.tabs.niche.title}</span>
+        <span class="range__tab-sub">{fill(t.tabs.niche.subtitle, { count: niche.length })}</span>
       </button>
     </div>
 
-    {[{ key: 'general', items: general }, { key: 'niche', items: niche }].map((group) => (
+    {groups.map((group) => (
       <div class="range__grid" data-panel={group.key} hidden={group.key !== 'general'}>
         {group.items.map((f) => (
-          <article class="card" data-name={`${f.name} ${f.desc} ${f.use}`.toLowerCase()}>
+          <article class="card" data-name={`${f.name} ${f.text} ${f.use}`.toLowerCase()}>
             <div class="card__img">
               <FormerImage file={f.img} alt={f.name} tone={f.tone ?? 'white'} fallbackClass="card__glove" />
             </div>
             <div class="card__body">
               <h3 class="card__name">{f.name}</h3>
-              <p class="card__desc">{f.desc}</p>
+              <p class="card__desc">{f.text}</p>
               <dl class="card__meta">
-                <div><dt class="mono-label">Use</dt><dd>{f.use}</dd></div>
-                <div><dt class="mono-label">Sizes</dt><dd>{f.sizes}</dd></div>
+                <div><dt class="mono-label">{t.use}</dt><dd>{f.use}</dd></div>
+                <div><dt class="mono-label">{t.sizes}</dt><dd>{f.sizes}</dd></div>
               </dl>
               <div class="card__actions">
-                <button type="button" class="btn btn--primary btn--sm" data-add-to-basket data-id={f.name} data-use={f.use} data-name={f.name}>Add to quote</button>
-                <a href="#request" class="btn btn--outline btn--sm">Specifications</a>
+                <button type="button" class="btn btn--primary btn--sm" data-add-to-basket data-id={f.id} data-added={t.added}>{t.add}</button>
+                <a href="#request" class="btn btn--outline btn--sm">{t.specifications}</a>
               </div>
             </div>
           </article>
@@ -89,16 +91,15 @@ const niche: Former[] = [
       </div>
     ))}
 
-    <p class="range__footnote">{footnote}</p>
+    <p class="range__footnote">{t.footnote}</p>
 
     {bar && <div class="range__bar">
       <p>
-        General glove formers are bisque, semi-glazed or unglazed, with matt finish, spray-on or pattern texture.
-        Niche shapes are made to a drawing or sample.
+        {t.bar.text}
       </p>
       <div class="range__bar-actions">
-        <a href="#request" class="btn btn--primary btn--sm">Request a quote <span class="arrow">→</span></a>
-        <a href="#request" class="btn btn--outline btn--sm">View quote basket</a>
+        <a href="#request" class="btn btn--primary btn--sm">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
+        <a href="#request" class="btn btn--outline btn--sm">{t.bar.basket}</a>
       </div>
     </div>}
   </div>
@@ -121,13 +122,14 @@ const niche: Former[] = [
 
   document.querySelectorAll<HTMLButtonElement>('[data-add-to-basket]').forEach((btn) => {
     let timer: number | undefined;
+    const label = btn.textContent;
     btn.addEventListener('click', () => {
-      addItem({ id: btn.dataset.id!, name: btn.dataset.name!, use: btn.dataset.use! });
-      window.dispatchEvent(new CustomEvent('toast:show', { detail: btn.dataset.name }));
+      addItem({ id: btn.dataset.id! });
+      window.dispatchEvent(new CustomEvent('toast:show', { detail: btn.dataset.id }));
       // confirm briefly, then go back so the same former can be added again
-      btn.textContent = 'Added ✓';
+      btn.textContent = btn.dataset.added!;
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => (btn.textContent = 'Add to quote'), 1400);
+      timer = window.setTimeout(() => (btn.textContent = label), 1400);
     });
   });
 
@@ -154,7 +156,7 @@ const niche: Former[] = [
     gap: 32px;
   }
 
-  .range__head .tag-sample { font-size: 8.5px; transform: translateY(-4px); }
+  .range__head :global(.tag-sample) { font-size: 8.5px; transform: translateY(-4px); }
 
   .range__intro {
     color: var(--muted);

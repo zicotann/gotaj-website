@@ -1,74 +1,74 @@
 ---
 import ImagePlaceholder from './ImagePlaceholder.astro';
+import Note from './Note.astro';
+import Rich from './Rich.astro';
 import { contact } from '../data/site';
+import { useI18n } from '../i18n';
+import { fill } from '../i18n/format';
 
-const intents = ['Request samples', 'Send a drawing', 'Get a quote'];
-
-const next = [
-  { title: 'Send what you have', text: 'A drawing, photo, sample or short message arrives with the glove type and the problem you want to solve.' },
-  { title: 'We check the fit', text: 'We check the shape, finish, quantity and lead time against your line, and tell you what is still missing.' },
-  { title: 'You confirm before production', text: 'Shape, finish, quantity and lead time are confirmed before you commit. Samples are approved before mass production.' },
-];
+const { text } = useI18n(Astro.url);
+const { form, next, direct, visit } = text.contact;
+const { intentLabel, intents } = text.common.request;
 ---
 
 <section class="contact section" id="request">
   <div class="container contact__grid">
     <div class="contact__main">
-      <h2 class="h2 contact__title">Request <span class="accent">a quote.</span></h2>
+      <h2 class="h2 contact__title"><Rich text={form.title} /></h2>
       <p class="contact__intro">
-        Tell us the glove type, what you need and what you want to improve. Attach a drawing, a photo or both.
-        Missing details are fine.
+        {form.intro}
       </p>
 
-      <form class="form" data-contact-form>
+      <form class="form" data-contact-form data-not-sent={fill(form.notSent, { email: contact.email })}>
         <fieldset class="form__intents">
-          <legend class="form__label">I would like to</legend>
+          <legend class="form__label">{intentLabel}</legend>
           <div class="form__options">
-            {intents.map((t, i) => (
+            {/* the form sends the ids, which are the same in every language */}
+            {Object.entries(intents).map(([id, label], i) => (
               <label class="form__intent">
-                <input type="radio" name="intent" value={t} checked={i === 0} />
-                <span>{t}</span>
+                <input type="radio" name="intent" value={id} checked={i === 0} />
+                <span>{label}</span>
               </label>
             ))}
           </div>
         </fieldset>
 
         <div class="form__field">
-          <label class="form__label" for="c-name">Name</label>
+          <label class="form__label" for="c-name">{form.name}</label>
           <input id="c-name" name="name" type="text" autocomplete="name" required />
         </div>
         <div class="form__field">
-          <label class="form__label" for="c-email">Email</label>
+          <label class="form__label" for="c-email">{form.email}</label>
           <input id="c-email" name="email" type="email" autocomplete="email" required />
         </div>
         <div class="form__field">
-          <label class="form__label" for="c-company">Company (optional)</label>
+          <label class="form__label" for="c-company">{form.company}</label>
           <input id="c-company" name="company" type="text" autocomplete="organization" />
         </div>
         <div class="form__field">
-          <label class="form__label" for="c-message">What are you making, and what do you need?</label>
+          <label class="form__label" for="c-message">{form.message}</label>
           <textarea id="c-message" name="message" rows="5" required></textarea>
         </div>
         <div class="form__field">
-          <label class="form__label" for="c-files">Attach a drawing or a photo (JPG, PNG, PDF, DWG or STEP)</label>
+          <label class="form__label" for="c-files">{form.files}</label>
           <input id="c-files" name="files" type="file" multiple accept=".jpg,.jpeg,.png,.pdf,.dwg,.step,.stp" />
         </div>
 
-        <button type="submit" class="btn btn--primary btn--block">Send request <span class="arrow">→</span></button>
+        <button type="submit" class="btn btn--primary btn--block">{form.submit} <span class="arrow">→</span></button>
 
         <p class="form__status" role="status" data-contact-status></p>
         <p class="form__note">
-          <span class="tag-sample">gap: form not connected, nothing is sent</span>
-          Read our <a href="#">Privacy policy</a> and <a href="#">Terms and conditions</a>.
+          <Note id="contact.form" />
+          <Rich text={form.policies} tags={{ privacy: { href: '#' }, terms: { href: '#' } }} />
         </p>
       </form>
     </div>
 
     <aside class="info">
       <div class="info__block">
-        <h2 class="info__title">What happens next</h2>
+        <h2 class="info__title">{next.title}</h2>
         <ol class="info__steps">
-          {next.map((n, i) => (
+          {next.steps.map((n, i) => (
             <li>
               <span class="info__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div>
@@ -78,25 +78,25 @@ const next = [
             </li>
           ))}
         </ol>
-        <p class="info__line">Reply time <span class="tag-sample">gap: confirm reply time</span></p>
+        <p class="info__line">{next.replyTime} <Note id="contact.replyTime" /></p>
       </div>
 
       <div class="info__block">
-        <h2 class="info__title">Talk to us directly</h2>
+        <h2 class="info__title">{direct.title}</h2>
         <ul class="info__list">
-          <li><span>Email</span> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-          <li><span>Call</span> <a href={contact.phoneHref}>{contact.phone}</a></li>
-          <li><span>WhatsApp and Viber</span> <span class="tag-sample">gap: numbers</span></li>
+          <li><span>{direct.email}</span> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><span>{direct.call}</span> <a href={contact.phoneHref}>{contact.phone}</a></li>
+          <li><span>{direct.chat}</span> <Note id="contact.numbers" /></li>
         </ul>
       </div>
 
       <div class="info__block">
-        <h2 class="info__title">Visit and hours</h2>
+        <h2 class="info__title">{visit.title}</h2>
         <ul class="info__list">
-          <li><span>Gotaj Ceramics, Malaysia</span> <span class="tag-sample">gap: city, state and full address</span></li>
-          <li><span>Working hours</span> <span class="tag-sample">gap: working hours and time zone</span></li>
+          <li><span>{visit.address}</span> <Note id="contact.address" /></li>
+          <li><span>{visit.hours}</span> <Note id="contact.hours" /></li>
         </ul>
-        <div class="info__map"><ImagePlaceholder note="Map, location to confirm" ratio="16 / 7" /></div>
+        <div class="info__map"><ImagePlaceholder note={visit.map} ratio="16 / 7" /></div>
       </div>
     </aside>
   </div>
@@ -105,14 +105,12 @@ const next = [
 <script>
   // The form has nowhere to send to yet, so say so instead of pretending it was sent.
   // Replace this handler when the form is connected.
-  import { contact } from '../data/site';
-
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]')!;
   const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    status.textContent = `Your request was not sent, because this form is not connected yet. Please email ${contact.email} instead.`;
+    status.textContent = form.dataset.notSent!;
   });
 </script>
 
@@ -269,12 +267,12 @@ const next = [
     color: var(--muted);
   }
 
-  .form__note a {
+  .form__note :global(a) {
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
-  .form__note a:hover { color: var(--orange); }
+  .form__note :global(a:hover) { color: var(--orange); }
 
   /* Side panel */
   .info { padding: 8px 30px; }

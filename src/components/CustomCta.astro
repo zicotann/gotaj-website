@@ -1,14 +1,21 @@
+---
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { text } = useI18n(Astro.url);
+const t = text.formers.custom;
+---
+
 <section class="custom">
   <div class="container">
     <div class="custom__card">
       <div>
-        <h2 class="h2 custom__title">Need a custom <span class="custom__dark">product?</span></h2>
+        <h2 class="h2 custom__title"><Rich text={t.title} tags={{ dark: { class: 'custom__dark' } }} /></h2>
         <p class="custom__text">
-          Share your vision with us. Our specialists are on hand to discuss your requirements and engineer a
-          ceramic former or mould tailored to your lines.
+          {t.text}
         </p>
       </div>
-      <a href="#request" class="btn btn--light">Chat with us <span class="arrow">→</span></a>
+      <a href="#request" class="btn btn--light">{t.button} <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -30,7 +37,7 @@
   }
 
   .custom__title { color: #fff; }
-  .custom__dark { color: var(--ink); }
+  .custom__title :global(.custom__dark) { color: var(--ink); }
 
   .custom__text {
     margin-top: 14px;

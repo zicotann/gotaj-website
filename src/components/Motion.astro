@@ -31,7 +31,6 @@
     ['.stat', 'up', 120],
 
     ['.split', 'scale', 0],
-    ['.split__captions > div', 'up', 100],
     ['.hides__copy > *', 'up', 70],
 
     ['.preview__head > *', 'up', 90],
@@ -145,10 +144,17 @@
     requestAnimationFrame(tick);
   };
 
+  // The green former section waits until the headline before it has moved up into the
+  // top fifth of the screen, so its own headline does not compete for attention.
+  const before = document.querySelector('#formers-title');
+  const next = document.querySelector('.hides');
+  const held = (el) =>
+    !!before && !!next && next.contains(el) && before.getBoundingClientRect().top > window.innerHeight * 0.2;
+
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && pending.has(entry.target)) reveal(entry.target);
+        if (entry.isIntersecting && pending.has(entry.target) && !held(entry.target)) reveal(entry.target);
       });
     },
     { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
@@ -176,7 +182,7 @@
     sweepQueued = false;
     const limit = window.innerHeight * 0.92;
     pending.forEach((el) => {
-      if (el.closest('[hidden]')) return;
+      if (el.closest('[hidden]') || held(el)) return;
       if (el.getBoundingClientRect().top < limit) reveal(el);
     });
   };

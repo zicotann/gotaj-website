@@ -9,5 +9,6 @@ export const contact = {
 // goes to the form on the Contact page.
 const pagesWithForm = ['/', '/formers', '/contact'];
 
-export const quoteHref = (pathname: string) =>
-  pagesWithForm.includes(pathname.replace(/\/$/, '') || '/') ? '#request' : '/contact#request';
+/** Takes `page` and `path` from useI18n, so the link stays in the current language. */
+export const quoteHref = ({ page, path }: { page: string; path: (href: string) => string }) =>
+  pagesWithForm.includes(page) ? '#request' : path('/contact#request');

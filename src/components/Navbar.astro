@@ -1,22 +1,31 @@
 ---
 import { quoteHref } from '../data/site';
+import { useI18n } from '../i18n';
+
+const i18n = useI18n(Astro.url);
+const { page, path, text } = i18n;
+const { actions, basket, brand, nav } = text.common;
 
 const links = [
-  { label: 'Formers', href: '/formers' },
-  { label: 'Innovations', href: '/innovations' },
-  { label: 'Results', href: '/results' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
+  { label: nav.links.formers, page: '/formers' },
+  { label: nav.links.innovations, page: '/innovations' },
+  { label: nav.links.results, page: '/results' },
+  { label: nav.links.about, page: '/about' },
+  { label: nav.links.contact, page: '/contact' },
+].map((l) => ({
+  label: l.label,
+  href: path(l.page),
+  // 'true' marks the parent section, e.g. Results while reading a case study
+  current: l.page === page ? ('page' as const) : page.startsWith(`${l.page}/`) ? ('true' as const) : undefined,
+}));
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-// 'true' marks the parent section, e.g. Results while reading a case study
-const current = (href: string) => (href === path ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
+// text the script below switches between
+const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.buttonEmpty, basket: basket.button };
 ---
 
-<header class="nav">
+<header class="nav" data-labels={JSON.stringify(labels)}>
   <div class="container nav__inner">
-    <a href="/" class="nav__logo" aria-label="Gotaj home">
+    <a href={path('/')} class="nav__logo" aria-label={brand.homeLabel}>
       <span class="nav__logo-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="30" height="30">
           <circle cx="16" cy="16" r="16" fill="var(--orange)" />
@@ -24,25 +33,25 @@ const current = (href: string) => (href === path ? 'page' : path.startsWith(`${h
         </svg>
       </span>
       <span class="nav__logo-text">
-        <span class="nav__logo-name">Gotaj</span>
-        <span class="nav__logo-sub">Ceramic glove formers</span>
+        <span class="nav__logo-name">{brand.name}</span>
+        <span class="nav__logo-sub">{brand.tagline}</span>
       </span>
     </a>
 
-    <nav class="nav__links" aria-label="Primary">
-      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    <nav class="nav__links" aria-label={nav.primaryLabel}>
+      {links.map((l) => <a href={l.href} aria-current={l.current}>{l.label}</a>)}
     </nav>
 
     <div class="nav__cta">
-      <button type="button" class="nav__basket" aria-label="Quote basket, empty" aria-controls="cart" aria-haspopup="dialog" data-basket-button>
+      <button type="button" class="nav__basket" aria-label={basket.buttonEmpty} aria-controls="cart" aria-haspopup="dialog" data-basket-button>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z" />
           <path d="M9 10V6.5a3 3 0 0 1 6 0V10" />
         </svg>
         <span class="nav__badge" data-basket-count hidden>0</span>
       </button>
-      <a href={quoteHref(Astro.url.pathname)} class="btn btn--primary btn--sm nav__quote">Request a quote</a>
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <a href={quoteHref(i18n)} class="btn btn--primary btn--sm nav__quote">{actions.requestQuote}</a>
+      <button class="nav__toggle" type="button" aria-label={nav.openMenu} aria-expanded="false" aria-controls="mobile-menu">
         <span class="nav__bars" aria-hidden="true"></span>
       </button>
     </div>
@@ -50,26 +59,28 @@ const current = (href: string) => (href === path ? 'page' : path.startsWith(`${h
 
   <div class="menu" id="mobile-menu">
     <div class="container menu__inner">
-      <nav aria-label="Mobile">
+      <nav aria-label={nav.mobileLabel}>
         <ul class="menu__links">
           {links.map((l, i) => (
             <li style={`--i:${i}`}>
-              <a href={l.href} aria-current={current(l.href)}>{l.label} <span aria-hidden="true">→</span></a>
+              <a href={l.href} aria-current={l.current}>{l.label} <span aria-hidden="true">→</span></a>
             </li>
           ))}
         </ul>
       </nav>
       <div class="menu__foot" style={`--i:${links.length}`}>
-        <a href={quoteHref(Astro.url.pathname)} class="btn btn--primary">Request a quote <span class="arrow">→</span></a>
+        <a href={quoteHref(i18n)} class="btn btn--primary">{actions.requestQuote} <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
 </header>
 
 <script>
+  import { plural } from '../i18n/format';
   import { subscribe, totalQty } from '../scripts/basket';
 
   const nav = document.querySelector<HTMLElement>('.nav')!;
+  const labels = JSON.parse(nav.dataset.labels!);
   const toggle = nav.querySelector<HTMLButtonElement>('.nav__toggle')!;
   const menu = nav.querySelector<HTMLElement>('.menu')!;
   const behind = document.querySelectorAll<HTMLElement>('main, footer');
@@ -77,7 +88,7 @@ const current = (href: string) => (href === path ? 'page' : path.startsWith(`${h
   const setOpen = (open: boolean) => {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', open ? labels.close : labels.open);
     // lock the page behind the menu for scrolling, keyboard and screen readers
     document.documentElement.style.overflow = open ? 'hidden' : '';
     behind.forEach((el) => (el.inert = open));
@@ -117,7 +128,7 @@ const current = (href: string) => (href === path ? 'page' : path.startsWith(`${h
     basketCount.hidden = total === 0;
     basketButton.setAttribute(
       'aria-label',
-      total === 0 ? 'Quote basket, empty' : `Quote basket, ${total} ${total === 1 ? 'item' : 'items'}`,
+      total === 0 ? labels.basketEmpty : plural(labels.basket, total, document.documentElement.lang),
     );
   });
 </script>

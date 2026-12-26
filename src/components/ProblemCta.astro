@@ -1,19 +1,9 @@
 ---
 // "Tell us about your problem", shared by the Results list and every case study
 import Trial from './Trial.astro';
+import { useI18n } from '../i18n';
+
+const { path, text } = useI18n(Astro.url);
 ---
 
-<Trial
-  eyebrow="Your line"
-  text="Send a drawing, a photo or a sample former. Missing details are fine."
-  points={[
-    { lead: 'Send what you have:', text: 'drawing, photo or sample, with the glove type and the problem.' },
-    { lead: 'We check the former and the cause:', text: 'shape, finish, holder fit and coating.' },
-    { lead: 'You approve the sample', text: 'before mass production starts.' },
-  ]}
-  cardTitle="A photo is enough to start"
-  cardText="Missing details are fine. We will tell you what we need next."
-  link={{ label: 'Go to the Contact form', href: '/contact' }}
->
-  <Fragment slot="title">Tell us about <span class="accent">your problem.</span></Fragment>
-</Trial>
+<Trial text={text.results.trial} linkHref={path('/contact')} />

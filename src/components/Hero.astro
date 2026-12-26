@@ -1,5 +1,9 @@
 ---
-const uses = ['Surgical', 'Examination', 'Industrial/PPE', 'Electrical', 'Household', 'PVC / Vinyl'];
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { path, text } = useI18n(Astro.url);
+const t = text.home.hero;
 
 // Wide photo for landscape screens, tall one for phones and upright tablets.
 const wall = '/images/factory-wall';
@@ -36,25 +40,21 @@ const tall = `${wall}-mobile-grain-1290x2796.webp`;
 
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow">Ceramic formers · Malaysia</p>
+      <p class="eyebrow">{t.eyebrow}</p>
       <h1 class="hero__title">
-        <span class="hero__line"><span>Better gloves start</span></span>
-        <span class="hero__line accent"><span>with better formers.</span></span>
+        <span class="hero__line"><span>{t.titleLine1}</span></span>
+        <span class="hero__line accent"><span>{t.titleLine2}</span></span>
       </h1>
-      <p class="hero__lede">
-        Gotaj is an <strong>innovative Malaysian</strong> maker of <strong>ceramic formers</strong>,
-        also called moulds, for <strong>glove lines</strong>. The surface, shape and coating
-        decide how your gloves release, wear and look.
-      </p>
+      <p class="hero__lede"><Rich text={t.intro} /></p>
 
       <!-- <ul class="hero__uses">
-        <li class="mono-label">Formers for</li>
-        {uses.map((u) => <li>{u}</li>)}
+        <li class="mono-label">{t.usesLabel}</li>
+        {t.uses.map((u) => <li>{u}</li>)}
       </ul> -->
 
       <div class="hero__actions">
-        <a href="/formers" class="btn btn--primary">See our formers <span class="arrow">→</span></a>
-        <a href="#request" class="btn hero__quote">Request a quote</a>
+        <a href={path('/formers')} class="btn btn--primary">{t.button} <span class="arrow">→</span></a>
+        <a href="#request" class="btn hero__quote">{text.common.actions.requestQuote}</a>
       </div>
     </div>
   </div>
@@ -122,7 +122,6 @@ const tall = `${wall}-mobile-grain-1290x2796.webp`;
 
   /* the text sits straight on the wall, so it uses darker tones than elsewhere */
   .hero .eyebrow { color: var(--ink); }
-  .hero .eyebrow::before { content: none; }
   .hero__title .accent { color: #7d2c15; }
 
   .hero__title {
@@ -152,7 +151,7 @@ const tall = `${wall}-mobile-grain-1290x2796.webp`;
     line-height: 1.7;
   }
 
-  .hero__lede strong {
+  .hero__lede :global(strong) {
     font-weight: 600;
   }
 

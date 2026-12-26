@@ -2,22 +2,24 @@
 // The full story of one case, always in the same order: problem, what we found,
 // what changed, result. Steps run down a line on the left, photos are staggered on the right.
 import ImagePlaceholder from './ImagePlaceholder.astro';
+import Note from './Note.astro';
 import Ticks from './Ticks.astro';
 import type { Case } from '../data/cases';
+import { useI18n } from '../i18n';
 
 interface Props {
   study: Case;
 }
 
 const { study } = Astro.props;
+const { text } = useI18n(Astro.url);
+const t = text.results.study;
 const { problem, finding, change, result, related } = study;
 
-const withColon = (points: Case['finding']['points']) => points.map((p) => ({ ...p, lead: `${p.lead}:` }));
-
 const facts = [
-  { title: 'How it was measured', ...result.measured },
-  { title: 'Over what period', ...result.period },
-  { title: 'Limits', ...result.limits },
+  { title: t.measured, ...result.measured },
+  { title: t.period, ...result.period },
+  { title: t.limits, ...result.limits },
 ];
 ---
 
@@ -25,38 +27,38 @@ const facts = [
   <div class="container story__grid">
     <div class="story__steps">
       <section class="story-step">
-        <h2 class="story-step__label">The problem</h2>
-        <p class="story-step__text">{problem.text} <span class="tag-sample">sample</span></p>
-        <p class="story-step__note">Client line details <span class="tag-sample">gap: to be confirmed</span></p>
+        <h2 class="story-step__label">{t.problem}</h2>
+        <p class="story-step__text">{problem.text} <Note id="sample" /></p>
+        <p class="story-step__note">{t.problemNote} <Note id="toBeConfirmed" /></p>
       </section>
 
       <section class="story-step">
-        <h2 class="story-step__label">What we found</h2>
+        <h2 class="story-step__label">{t.finding}</h2>
         <p class="story-step__lead">{finding.title}</p>
-        <p class="story-step__text">{finding.text} <span class="tag-sample">sample</span></p>
-        <div class="story-step__points"><Ticks items={withColon(finding.points)} /></div>
-        <p class="story-step__note">{finding.note} <span class="tag-sample">gap: {finding.gap}</span></p>
+        <p class="story-step__text">{finding.text} <Note id="sample" /></p>
+        <div class="story-step__points"><Ticks items={finding.points} /></div>
+        <p class="story-step__note">{finding.note} <Note id={finding.gap} /></p>
       </section>
 
       <section class="story-step">
-        <h2 class="story-step__label">What changed</h2>
+        <h2 class="story-step__label">{t.change}</h2>
         <p class="story-step__lead">{change.title}</p>
-        <p class="story-step__text">{change.text} <span class="tag-sample">sample</span></p>
-        <div class="story-step__points"><Ticks items={withColon(change.points)} /></div>
-        <p class="story-step__note"><span class="tag-sample">gap: {change.gap}</span></p>
+        <p class="story-step__text">{change.text} <Note id="sample" /></p>
+        <div class="story-step__points"><Ticks items={change.points} /></div>
+        <p class="story-step__note"><Note id={change.gap} /></p>
       </section>
 
       <section class="story-step">
-        <h2 class="story-step__label">The result</h2>
+        <h2 class="story-step__label">{t.result}</h2>
         <p class="story-step__lead">{result.title}</p>
-        <p class="story-step__text">{result.text} <span class="tag-sample">sample</span></p>
+        <p class="story-step__text">{result.text} <Note id="sample" /></p>
 
         <div class="story__cards">
           {[result.before, result.after].map((s) => (
             <div class="story-card story-card--photo">
               <ImagePlaceholder note={s.photo} ratio="16 / 10" />
               <h3 class="story-card__title">{s.title}</h3>
-              <p class="story-card__text">{s.text} <span class="tag-sample">sample</span></p>
+              <p class="story-card__text">{s.text} <Note id="sample" /></p>
             </div>
           ))}
           {facts.map((f) => (
@@ -64,14 +66,14 @@ const facts = [
               <h3 class="story-card__title">{f.title}</h3>
               <p class="story-card__text">
                 {f.text}
-                {f.sample && <span class="tag-sample">sample</span>}
-                {f.gap && <span class="tag-sample">gap: {f.gap}</span>}
+                {f.sample && <Note id="sample" />}
+                {f.gap && <Note id={f.gap} />}
               </p>
             </div>
           ))}
         </div>
         <p class="story-step__note">
-          Figures and dates to be confirmed. <span class="tag-sample">gap: approved photos, checklist and exact dates</span>
+          {t.resultNote} <Note id="results.evidence" />
         </p>
       </section>
     </div>
@@ -87,7 +89,7 @@ const facts = [
 <section class="cs section">
   <div class="container cs__related">
     <div class="cs__copy">
-      <p class="eyebrow">Related</p>
+      <p class="eyebrow">{t.related}</p>
       <h2 class="h2">{related.title}</h2>
       <p class="cs__text">{related.text}</p>
     </div>
@@ -96,7 +98,7 @@ const facts = [
         <li>
           <a href={l.href}>
             <span class="cs__link-label">{l.label}</span>
-            <span class="cs__small">{l.text} {l.sample && <span class="tag-sample">sample</span>}</span>
+            <span class="cs__small">{l.text} {l.sample && <Note id="sample" />}</span>
             <span class="cs__link-arrow" aria-hidden="true">→</span>
           </a>
         </li>

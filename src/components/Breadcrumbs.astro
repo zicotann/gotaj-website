@@ -1,4 +1,6 @@
 ---
+import { useI18n } from '../i18n';
+
 interface Props {
   crumb: string;
   /** page between Home and this one */
@@ -6,10 +8,12 @@ interface Props {
 }
 
 const { crumb, parent } = Astro.props;
+const { path, text } = useI18n(Astro.url);
+const t = text.common.breadcrumbs;
 ---
 
-<nav class="crumbs" aria-label="Breadcrumb">
-  <a href="/">Home</a> <span aria-hidden="true">/</span>
+<nav class="crumbs" aria-label={t.label}>
+  <a href={path('/')}>{t.home}</a> <span aria-hidden="true">/</span>
   {parent && <><a href={parent.href}>{parent.label}</a> <span aria-hidden="true">/</span></>}
   <span aria-current="page">{crumb}</span>
 </nav>

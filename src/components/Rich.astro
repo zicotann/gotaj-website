@@ -1,0 +1,38 @@
+---
+// Renders a string from the i18n JSON files that has tags inside the sentence:
+//   <accent> <green> <strong> <br/>   built in
+//   <note id="sample"/>               a draft note from i18n/notes.json
+//   <any-other-tag>                   described in `tags`, e.g. { link: { href: '/contact' } }
+// These elements do not get the scoped styles of the component that uses them,
+// so style them there with :global().
+import { findNote } from '../i18n/notes';
+
+interface Props {
+  text: string;
+  tags?: Record<string, { href?: string; class?: string }>;
+}
+
+const { text, tags = {} } = Astro.props;
+
+const known: NonNullable<Props['tags']> = {
+  accent: { class: 'accent' },
+  green: { class: 'accent-green' },
+  ...tags,
+};
+
+const html = text
+  .replace(/&/g, '&amp;')
+  .replace(/<note id="([^"]+)"\s*\/>/g, (_, id) => {
+    const note = findNote(id);
+    return note ? `<span class="tag-sample">${note}</span>` : '';
+  })
+  .replace(/<(\/?)([\w-]+)>/g, (match, close, name) => {
+    const tag = known[name];
+    if (!tag) return match;
+    const element = tag.href ? 'a' : 'span';
+    if (close) return `</${element}>`;
+    return `<${element}${tag.href ? ` href="${tag.href}"` : ''}${tag.class ? ` class="${tag.class}"` : ''}>`;
+  });
+---
+
+<Fragment set:html={html} />

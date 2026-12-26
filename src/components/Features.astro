@@ -1,32 +1,17 @@
 ---
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { path, text } = useI18n(Astro.url);
+const t = text.home.features;
 
 const features = [
-  {
-    view: 'coating',
-    title: 'Coating',
-    body: 'Our dipped coating is about 63 microns thick. A typical one is 14–19 <span class="tag-sample">sample</span>. Thicker coating takes longer to wear down.',
-    link: { label: 'See how it compares', href: '/innovations#dipped-coating' },
-  },
-  {
-    view: 'finish',
-    title: 'Surface finish',
-    body: 'Glazed, semi-glazed or bisque. The finish sets how the compound wets the former and how cleanly the glove strips.',
-    link: { label: 'See the finishes', href: '/formers#choices' },
-  },
-  {
-    view: 'shape',
-    title: 'Shape and length',
-    body: 'Hand profile, finger spacing and cuff length are modelled to your drawing, so the glove fits the way you specify.',
-    link: { label: 'See shapes and lengths', href: '/formers#choices' },
-  },
-  {
-    view: 'material',
-    title: 'Raw material',
-    body: 'A dense, high-fired ceramic body resists thermal shock in the dipping line and keeps its shape run after run.',
-    link: { label: 'See how formers are made', href: '/about#how-we-do-it' },
-  },
+  { view: 'coating', href: '/innovations#dipped-coating', ...t.items.coating },
+  { view: 'finish', href: '/formers#choices', ...t.items.finish },
+  { view: 'shape', href: '/formers#choices', ...t.items.shape },
+  { view: 'material', href: '/about#how-we-do-it', ...t.items.material },
 ];
 
 /**
@@ -35,11 +20,8 @@ const features = [
  * camera moved to the matching part. See IMAGE-PROMPTS.md for what each picture should show.
  */
 const alts: Record<string, string> = {
-  overview: 'White ceramic glove former with a grey-blue band at the cuff',
-  coating: 'Close-up of the coating on a ceramic glove former',
-  finish: 'Close-up of the surface finish on the fingertips of a former',
-  shape: 'A former turned to show its hand profile and cuff length',
-  material: 'Close-up of the ceramic body at the cuff of a former',
+  overview: t.overviewAlt,
+  ...Object.fromEntries(features.map((f) => [f.view, f.alt])),
 };
 const views = Object.entries(alts).map(([view, alt]) => {
   const file = ['webp', 'png'].map((ext) => `former-view-${view}.${ext}`)
@@ -56,14 +38,14 @@ const needsStandin = photos.length < views.length;
     <div class="look" data-look data-view="overview">
       <div class="look__side">
         <div class="features__head">
-          <h2 class="h2" id="formers-title">Four things decide how a <span class="accent">former</span> performs.</h2>
+          <h2 class="h2" id="formers-title"><Rich text={t.title} /></h2>
         </div>
 
         <div class="look__nav">
-          <button type="button" class="look__arrow" data-step="-1" aria-label="Previous">
+          <button type="button" class="look__arrow" data-step="-1" aria-label={t.previous}>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10 8 5.5 12.5 10" /></svg>
           </button>
-          <button type="button" class="look__arrow" data-step="1" aria-label="Next">
+          <button type="button" class="look__arrow" data-step="1" aria-label={t.next}>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
           </button>
         </div>
@@ -77,8 +59,8 @@ const needsStandin = photos.length < views.length;
                   {f.title}
                 </button>
                 <p class="look__card" tabindex="-1">
-                  <strong>{f.title}.</strong> <Fragment set:html={f.body} />
-                  <a href={f.link.href} class="look__link">{f.link.label}</a>
+                  <strong>{f.title}.</strong> <Rich text={f.text} />
+                  <a href={path(f.href)} class="look__link">{f.link}</a>
                 </p>
               </div>
             </li>
@@ -111,7 +93,30 @@ const needsStandin = photos.length < views.length;
     const photos = [...look.querySelectorAll<HTMLElement>('.look__photo')];
     const standin = look.querySelector<HTMLElement>('.look__standin');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const stacked = window.matchMedia('(max-width: 1100px)');
+    const list = look.querySelector<HTMLElement>('.look__list')!;
     let open = -1;
+
+    // On small screens the pills are a row that scrolls sideways: bring one to the middle.
+    // The target is measured on every frame, because the pill is still growing into its card.
+    let frame = 0;
+    const centre = (item: HTMLElement, ms = 0) => {
+      cancelAnimationFrame(frame);
+      if (!stacked.matches) return;
+      const from = list.scrollLeft;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = ms ? Math.min(Math.max((now - start) / ms, 0), 1) : 1;
+        const a = item.getBoundingClientRect();
+        const b = list.getBoundingClientRect();
+        const to = list.scrollLeft + a.left + a.width / 2 - (b.left + b.width / 2);
+        list.scrollLeft = from + (to - from) * (1 - (1 - t) ** 3);
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      step(start);
+    };
+    // a swipe takes over from the glide
+    list.addEventListener('touchstart', () => cancelAnimationFrame(frame), { passive: true });
 
     const show = (next: number, focus = true) => {
       if (next === open) return;
@@ -141,6 +146,8 @@ const needsStandin = photos.length < views.length;
         });
       }
 
+      centre(items[open >= 0 ? open : last], still.matches ? 0 : 520);
+
       // the control that was pressed is hidden now, so keep the keyboard position nearby
       if (focus) {
         const target = open >= 0 ? items[open].querySelector<HTMLElement>('.look__card') : items[last]?.querySelector<HTMLElement>('.look__pill');
@@ -163,7 +170,6 @@ const needsStandin = photos.length < views.length;
 
     // show the title and pills once they are well up the screen, hide them on the way back up
     const side = look.querySelector<HTMLElement>('.look__side')!;
-    const stacked = window.matchMedia('(max-width: 1100px)');
     const update = () => {
       const near = side.getBoundingClientRect().top < window.innerHeight * (stacked.matches ? 0.85 : 0.5);
       if (near === look.classList.contains('is-near')) return;
@@ -174,6 +180,17 @@ const needsStandin = photos.length < views.length;
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+
+    // start part-way along the row, so pills run off both sides and it is clear it scrolls
+    let width = 0;
+    const settle = () => {
+      if (window.innerWidth === width) return; // phones also fire this when the address bar hides
+      width = window.innerWidth;
+      centre(items[open >= 0 ? open : 1]);
+    };
+    settle();
+    window.addEventListener('resize', settle);
+    document.fonts?.ready.then(() => { width = 0; settle(); });
 
     photos.find((el) => el.dataset.photo === 'overview')?.classList.add('is-shown');
     standin?.classList.toggle('is-hidden', photos.some((el) => el.dataset.photo === 'overview'));
@@ -192,15 +209,15 @@ const needsStandin = photos.length < views.length;
     padding-bottom: 48px; /* runs on into the green formers section */
   }
 
-  .features .h2 .accent { color: #7d2c15; }
+  .features .h2 :global(.accent) { color: #7d2c15; }
 
   .features__head { margin-bottom: 26px; }
 
-  /* a label for the pills, so it stays well below the hero headline in size */
-  .features__head .h2 {
-    font-size: clamp(1.625rem, 2.2vw, 2rem);
-    line-height: 1.12;
-    text-wrap: balance;
+  /* same size as the other section headlines; wider than the pills beside the former */
+  .features__head .h2 { text-wrap: balance; }
+
+  @media (min-width: 1101px) {
+    .features__head { width: 440px; }
   }
 
   /* Closer look: one large former in the middle, pills over the left side.
@@ -457,19 +474,39 @@ const needsStandin = photos.length < views.length;
   :global(.motion) .is-near .look__item:nth-child(3) { transition-delay: 0.18s; }
   :global(.motion) .is-near .look__item:nth-child(4) { transition-delay: 0.24s; }
 
-  /* picture on top, pills underneath */
+  /* picture on top, then the title, then the pills in a row that scrolls sideways */
   @media (max-width: 1100px) {
     .look { --stage: clamp(420px, 112vw, 640px); gap: 12px; }
     .look__stage,
     .look__side { grid-area: auto; }
     .look__stage { order: -1; }
-    .look__side { justify-self: center; width: min(100%, 480px); margin-top: 0; }
-    .is-open .look__box { max-width: none; }
-    .look__card { width: 100cqw; }
+    .look__side { justify-self: stretch; width: auto; min-width: 0; margin-top: 0; }
+    /* narrow enough that the headline stays stacked on wider screens too */
+    .features__head { max-width: 480px; margin-inline: auto; text-align: center; }
+
+    .look__list {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      /* edge to edge; the side padding leaves the next pill showing beside an open card */
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: 44px;
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .look__list::-webkit-scrollbar { display: none; }
+    .look__item { flex: none; }
+    /* centred when the whole row fits, scrolls from the start when it does not */
+    .look__item:first-child { margin-left: auto; }
+    .look__item:last-child { margin-right: auto; }
+
+    .is-open .look__box,
+    .look__card { width: min(360px, 100cqw); max-width: none; }
   }
 
   @media (max-width: 900px) {
-    .look__list { gap: 10px; }
     .look__pill { height: 52px; font-size: 16px; }
     .look__card { font-size: 16px; padding: 22px 24px 24px; }
   }

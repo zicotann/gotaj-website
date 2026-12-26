@@ -1,37 +1,43 @@
 ---
 // Homepage route into the range: pick a glove, land on its entry on /formers.
 // The full catalogue is Range.astro. href targets are the ids set in GloveTypes.astro.
+import Rich from './Rich.astro';
+import { useI18n } from '../i18n';
+
+const { path, text } = useI18n(Astro.url);
+const t = text.home.range;
+
 const gloves = [
-  { title: 'Surgical', img: 'preview-surgical.png', href: '/formers#type-surgical', cta: 'See surgical formers' },
-  { title: 'Examination', img: 'preview-examination.png', href: '/formers#type-examination', cta: 'See examination formers' },
-  { title: 'House and PVC / vinyl', img: 'preview-household.png', href: '/formers#type-household', cta: 'See house formers' },
-  { title: 'Industrial / PPE', img: 'preview-industrial.png', href: '/formers#type-industrial', cta: 'See industrial formers' },
+  { ...t.items.surgical, img: 'preview-surgical.png', href: '/formers#type-surgical' },
+  { ...t.items.examination, img: 'preview-examination.png', href: '/formers#type-examination' },
+  { ...t.items.household, img: 'preview-household.png', href: '/formers#type-household' },
+  { ...t.items.industrial, img: 'preview-industrial.png', href: '/formers#type-industrial' },
 ];
 ---
 
 <section class="preview section" id="product-lines">
   <div class="container">
     <div class="preview__head">
-      <h2 class="h2">Every glove needs<br /><span class="accent">its own former.</span></h2>
-      <p class="preview__intro">Find the one for the glove you make. We shape and finish it to your specification.</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
+      <p class="preview__intro">{t.intro}</p>
     </div>
 
     <ul class="preview__grid">
       {gloves.map((g) => (
         <li class="peek">
-          <a href={g.href}>
+          <a href={path(g.href)}>
             <span class="peek__img">
               <img src={`/images/${g.img}`} alt="" width="800" height="652" loading="lazy" decoding="async" />
             </span>
             <h3 class="peek__title">{g.title}</h3>
-            <span class="peek__cta"><span class="peek__label">{g.cta}</span> <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="peek__cta"><span class="peek__label">{g.link}</span> <span class="arrow" aria-hidden="true">→</span></span>
           </a>
         </li>
       ))}
     </ul>
 
     <div class="preview__all">
-      <a href="/formers" class="btn btn--primary">See all ceramic formers <span class="arrow">→</span></a>
+      <a href={path('/formers')} class="btn btn--primary">{t.button} <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
