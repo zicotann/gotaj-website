@@ -271,7 +271,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
   }
 
   .card-net__title {
-    font-size: 16px;
+    font-size: 1.1rem;
     line-height: 1.25;
     font-variation-settings: 'wdth' 110;
     letter-spacing: -0.01em;
@@ -296,14 +296,14 @@ const stars = Array.from({ length: STARS }, (_, i) => {
 
   .card-net__text {
     margin-top: 6px;
-    font-size: 13px;
+    font-size: var(--text-body);
     line-height: 1.5;
     color: var(--on-dark-soft);
   }
 
   .card-net__metric {
     margin-top: 12px;
-    font-size: 13px;
+    font-size: var(--text-body);
     line-height: 1.4;
     color: var(--on-dark-soft);
   }
@@ -320,7 +320,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     margin: 12px 0 0;
     padding-top: 12px;
     border-top: 1px solid var(--dark-line);
-    font-size: 13px;
+    font-size: var(--text-body);
     line-height: 1.5;
   }
 
@@ -328,7 +328,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
 
   .card-net__quote figcaption {
     margin-top: 6px;
-    font-size: 12px;
+    font-size: var(--text-small);
     color: var(--on-dark-soft);
   }
 
@@ -347,14 +347,14 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     padding: 12px 14px;
     border-radius: var(--radius-sm);
     background: rgba(148, 199, 132, 0.14);
-    font-size: 15px;
+    font-size: var(--text-base);
     line-height: 1.4;
   }
 
   .net__hub span:not(.net__dot),
   .net__name span {
     display: block;
-    font-size: 13px;
+    font-size: var(--text-small);
     color: var(--on-dark-soft);
   }
 
@@ -388,7 +388,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     border-radius: var(--radius-sm);
     background: none;
     color: var(--on-dark);
-    font-size: 14px;
+    font-size: var(--text-body);
     line-height: 1.4;
     text-align: left;
     transition: background-color 0.15s ease;
@@ -403,7 +403,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     margin-top: 14px;
     padding-top: 14px;
     border-top: 1px solid var(--dark-line);
-    font-size: 12px;
+    font-size: var(--text-small);
     color: var(--on-dark-soft);
   }
 

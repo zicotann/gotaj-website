@@ -205,6 +205,7 @@ const needsStandin = photos.length < views.length;
     --container: 1200px;
     --line: rgba(35, 26, 21, 0.2);
     --muted: var(--ink);
+    --edge: #e3d8cc; /* the site's normal --line, for the pills, card and arrows */
     padding-top: 0;
     padding-bottom: 48px; /* runs on into the green formers section */
   }
@@ -254,38 +255,51 @@ const needsStandin = photos.length < views.length;
     width: max-content;
     max-width: 100%;
     overflow: hidden;
-    border-radius: 28px;
-    background: rgba(246, 244, 240, 0.78);
-    transition: background-color 0.2s ease;
+    border: 1px solid var(--edge);
+    border-radius: 24px; /* half the pill height; a number, so it can animate into the card */
+    background: rgba(250, 246, 242, 0.86);
+    transition: background-color 0.2s ease, border-color 0.2s ease, border-radius 0.4s ease;
   }
 
-  .look__item:not(.is-open) .look__box:hover { background: rgba(246, 244, 240, 0.96); }
+  .look__item:not(.is-open) .look__box:hover {
+    border-color: var(--orange);
+    background: var(--cream-2);
+  }
 
-  .is-open .look__box { width: 100%; max-width: 340px; }
+  .is-open .look__box {
+    width: 100%;
+    max-width: 340px;
+    border-radius: var(--radius-lg);
+    background: rgba(250, 246, 242, 0.96);
+  }
 
   .look__pill {
     display: flex;
     align-items: center;
-    gap: 14px;
-    height: 56px;
-    padding: 0 30px 0 15px;
+    gap: 12px;
+    height: 46px; /* 48px with the border */
+    padding: 0 22px 0 12px;
     border: 0;
     border-radius: inherit;
     background: none;
     color: var(--ink);
-    font: 600 17px/1 var(--font-sans);
+    font: 600 15px/1 var(--font-sans);
     white-space: nowrap;
     cursor: pointer;
   }
 
   .look__pill:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
 
+  /* same icon as the questions on the Contact page (Faq.astro) */
   .look__plus {
     position: relative;
-    width: 24px;
-    height: 24px;
-    border: 1.5px solid currentColor;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--edge);
     border-radius: 50%;
+    background: var(--paper);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
   .look__plus::before,
@@ -294,29 +308,38 @@ const needsStandin = photos.length < views.length;
     position: absolute;
     inset: 0;
     margin: auto;
-    width: 10px;
-    height: 1.75px;
-    background: currentColor;
+    width: 8px;
+    height: 1.5px;
+    background: var(--ink-soft);
+    transition: background-color 0.2s ease;
   }
 
   .look__plus::after { transform: rotate(90deg); }
 
+  .look__box:hover .look__plus {
+    border-color: var(--orange);
+    background: var(--orange);
+  }
+
+  .look__box:hover .look__plus::before,
+  .look__box:hover .look__plus::after { background: #fff; }
+
   .look__card {
     display: none;
     /* fixed to the open width, so lines do not re-wrap while the box grows */
-    width: min(340px, 100cqw);
+    width: calc(min(340px, 100cqw) - 2px); /* less the border */
     margin: 0;
-    padding: 26px 28px 28px;
+    padding: 22px 24px 24px;
     color: var(--ink);
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: var(--text-body);
+    line-height: 1.6;
     outline: none;
   }
 
   .look__link {
     display: table; /* own line, but only as wide as the text */
-    margin-top: 14px;
-    font-size: 15px;
+    margin-top: 12px;
+    font-size: var(--text-body);
     font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -324,7 +347,7 @@ const needsStandin = photos.length < views.length;
     transition: color 0.18s ease;
   }
 
-  .look__link:hover { color: #7d2c15; }
+  .look__link:hover { color: var(--orange-600); }
   .look__link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
   .look__list { container-type: inline-size; }
@@ -357,15 +380,18 @@ const needsStandin = photos.length < views.length;
     place-items: center;
     width: 38px;
     height: 38px;
-    border: 0;
+    border: 1px solid var(--edge);
     border-radius: 50%;
-    background: rgba(246, 244, 240, 0.78);
+    background: rgba(250, 246, 242, 0.86);
     color: var(--ink);
     cursor: pointer;
-    transition: background-color 0.2s ease, opacity 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
   }
 
-  .look__arrow:hover:enabled { background: rgba(246, 244, 240, 0.96); }
+  .look__arrow:hover:enabled {
+    border-color: var(--orange);
+    background: var(--cream-2);
+  }
   .look__arrow:disabled { opacity: 0.4; cursor: default; }
 
   .look__arrow svg {
@@ -502,12 +528,7 @@ const needsStandin = photos.length < views.length;
     .look__item:first-child { margin-left: auto; }
     .look__item:last-child { margin-right: auto; }
 
-    .is-open .look__box,
-    .look__card { width: min(360px, 100cqw); max-width: none; }
-  }
-
-  @media (max-width: 900px) {
-    .look__pill { height: 52px; font-size: 16px; }
-    .look__card { font-size: 16px; padding: 22px 24px 24px; }
+    .is-open .look__box { width: min(360px, 100cqw); max-width: none; }
+    .look__card { width: calc(min(360px, 100cqw) - 2px); }
   }
 </style>

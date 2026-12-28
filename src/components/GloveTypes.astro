@@ -11,10 +11,10 @@ const { text } = useI18n(Astro.url);
 const t = text.formers.gloveTypes;
 
 const types = [
-  { id: 'type-surgical', img: 'former-surgical.jpg', ...t.items.surgical },
-  { id: 'type-examination', img: 'former-examination.jpg', ...t.items.examination },
-  { id: 'type-industrial', img: 'former-industrial.jpg', tone: 'beige' as const, ...t.items.industrial },
-  { id: 'type-household', img: 'former-household.jpg', textured: true, ...t.items.household },
+  { id: 'type-surgical', img: 'former-surgical.webp', ...t.items.surgical },
+  { id: 'type-examination', img: 'former-examination.webp', ...t.items.examination },
+  { id: 'type-industrial', img: 'former-industrial.webp', tone: 'beige' as const, ...t.items.industrial },
+  { id: 'type-household', img: 'former-household.webp', textured: true, ...t.items.household },
   { id: 'type-custom', img: 'former-custom.jpg', boot: true, ...t.items.custom },
 ];
 
@@ -110,8 +110,8 @@ const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'ima
 
   .type__n {
     font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--orange);
+    font-size: var(--text-label);
+    color: var(--orange-600);
   }
 
   .type__title {
@@ -123,7 +123,7 @@ const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'ima
   .type__text {
     margin-top: 10px;
     max-width: 52ch;
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -131,7 +131,7 @@ const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'ima
     display: grid;
     gap: 6px;
     margin: 16px 0 20px;
-    font-size: 12.5px;
+    font-size: var(--text-body);
     color: var(--ink-soft);
   }
 
@@ -144,7 +144,7 @@ const hasPhoto = (file: string) => existsSync(join(process.cwd(), 'public', 'ima
     content: '';
     position: absolute;
     left: 0;
-    top: 10px;
+    top: 11px;
     width: 8px;
     height: 1.5px;
     background: var(--orange);

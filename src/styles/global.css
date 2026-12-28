@@ -11,10 +11,12 @@
 
   --ink: #231a15;
   --ink-soft: #4d423b;
-  --muted: #847870;
+  --muted: #6b6058;
 
-  --orange: #c4593a;
-  --orange-600: #a84629;
+  --orange: #c4593a; /* large headings, icons and lines */
+  --orange-fill: #bd5435; /* behind white text */
+  --orange-600: #a84629; /* small text on light backgrounds */
+  --orange-on-dark: #e08a68; /* small text on dark backgrounds */
   --orange-050: #f8e3d8;
 
   --green: #4f7a45;
@@ -43,6 +45,13 @@
   --font-display: 'Archivo', 'Inter', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Text sizes, from page intros down to the smallest labels */
+  --text-lead: 17px;
+  --text-base: 16px;
+  --text-body: 15px;
+  --text-small: 14px;
+  --text-label: 13px;
+
   --shadow-sm: 0 1px 2px rgba(35, 26, 21, 0.05), 0 1px 3px rgba(35, 26, 21, 0.04);
   --shadow: 0 10px 30px rgba(35, 26, 21, 0.08);
   --shadow-lg: 0 30px 70px rgba(35, 26, 21, 0.16);
@@ -66,7 +75,7 @@ body {
   font-family: var(--font-sans);
   color: var(--ink);
   background: var(--cream);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -130,23 +139,23 @@ button {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-600);
   margin-bottom: 18px;
 }
 
 .eyebrow--muted { color: var(--muted); }
-.eyebrow--green { color: var(--green); }
+.eyebrow--green { color: var(--green-600); }
 .eyebrow--light { color: var(--on-dark-soft); }
 
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -156,7 +165,7 @@ button {
   display: inline-block;
   vertical-align: middle;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -175,7 +184,7 @@ button {
   justify-content: center;
   gap: 10px;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: var(--text-body);
   font-weight: 600;
   line-height: 1;
   padding: 14px 20px;
@@ -194,7 +203,7 @@ button {
 
 .btn:hover .arrow { transform: translateX(3px); }
 
-.btn--primary { background: var(--orange); color: #fff; }
+.btn--primary { background: var(--orange-fill); color: #fff; }
 .btn--primary:hover { background: var(--orange-600); }
 
 .btn--green { background: var(--green); color: #fff; }
@@ -219,7 +228,7 @@ button {
 
 .btn--sm {
   padding: 10px 14px;
-  font-size: 12.5px;
+  font-size: var(--text-small);
 }
 
 .btn--block { width: 100%; }

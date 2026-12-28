@@ -14,7 +14,7 @@
     "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors.",
     "footnote": "Every former is made to your drawing or sample and confirmed at the sampling stage.",
     "searchLabel": "Search formers",
-    "searchPlaceholder": "Search formers, e.g. nitrile, surgical",
+    "searchPlaceholder": "Search formers, e.g. surgical, household",
     "tabsLabel": "Former categories",
     "tabs": {
       "general": {
@@ -23,7 +23,7 @@
       },
       "niche": {
         "title": "Niche",
-        "subtitle": "Uncommon, specialty & custom · {count}"
+        "subtitle": "Uncommon & specialty · {count}"
       }
     },
     "use": "Use",
@@ -31,70 +31,97 @@
     "add": "Add to quote",
     "added": "Added ✓",
     "specifications": "Specifications",
+    "askSpecifications": "Ask for specs",
+    "downloadSpecs": "Download spec sheet: {name} (PDF)",
+    "height": "Height",
+    "coating": "Surface coating",
+    "texture": "Texture",
+    "coatings": "Glazed, matte glazed or unglazed",
+    "textures": "Sand blast, spray-on or pattern",
     "items": {
       "examination": {
         "name": "Examination glove former",
-        "text": "For examination, industrial and general food gloves.",
-        "use": "Examination gloves",
-        "sizes": "To your spec"
+        "text": "To produce examination, industrial and general hand gloves.",
+        "use": "Examination, industrial and general hand gloves",
+        "sizes": "XS to XL2",
+        "height": "400 mm"
       },
       "surgical": {
         "name": "Surgical glove former",
-        "text": "For gloves for surgical use.",
+        "text": "To produce gloves for surgical use.",
         "use": "Surgical gloves",
-        "sizes": "To your spec"
+        "sizes": "5.5 to 9.5",
+        "height": "400 or 412 mm"
       },
       "electrical": {
         "name": "Electrical glove former",
-        "text": "For gloves for electrical insulation.",
-        "use": "Electrical gloves",
-        "sizes": "To your spec"
+        "text": "To produce gloves for electrical resistance.",
+        "use": "Electrical gloves"
       },
       "household": {
         "name": "House glove former",
-        "text": "For gloves for household use.",
-        "use": "Household gloves",
-        "sizes": "To your spec"
+        "text": "To produce gloves for household use.",
+        "use": "Household gloves"
       },
       "pvc": {
         "name": "PVC / vinyl glove former",
-        "text": "For gloves for food and beverage industry.",
-        "use": "Food and beverage",
-        "sizes": "To your spec"
+        "text": "To produce gloves for the food and beverage industry.",
+        "use": "Food and beverage gloves"
       },
       "industrial": {
         "name": "Industrial former, ambidextrous or hand-specific",
-        "text": "For gloves for chemical resistance, a form of personal protective equipment (PPE).",
-        "use": "Industrial PPE",
-        "sizes": "To your spec"
+        "text": "To produce gloves for industrial chemical resistance, a form of personal protective equipment (PPE).",
+        "use": "Industrial PPE"
       },
-      "longCuff": {
-        "name": "Long-cuff chemical former",
-        "text": "Extended cuff for chemical-resistant gauntlets.",
-        "use": "Chemical gloves",
-        "sizes": "To your spec"
+      "rubberShoes": {
+        "name": "Rubber shoe former",
+        "text": "To produce rubber footwear for hiking, trekking, water sports or any adventure activity on rough terrain.",
+        "use": "Rubber footwear"
       },
-      "fingerCot": {
-        "name": "Finger cot former",
-        "text": "Single-finger formers for cots and covers.",
-        "use": "Finger cots",
-        "sizes": "To your spec"
+      "cattleHoof": {
+        "name": "Cattle hoof protector or shoe former",
+        "text": "To make a protective layer for a cow's hoof. The protector or shoe also contributes to the treatment of lameness (laminitis, an inflammation of the lamella tissue of the claw).",
+        "use": "Cattle hoof protectors and shoes"
       },
-      "texturedGrip": {
-        "name": "Textured grip former",
-        "text": "Patterned surface for fish-scale or diamond grip.",
-        "use": "Grip gloves",
-        "sizes": "To your spec"
-      },
-      "customShape": {
-        "name": "Custom shape former",
-        "text": "Made to your drawing or sample.",
-        "use": "Any",
-        "sizes": "To your drawing"
+      "miniHand": {
+        "name": "Mini ceramic hand former",
+        "text": "Miniature formers that serve as souvenirs or decorations.",
+        "use": "Souvenirs and decorations"
+      }
+    },
+    "specs": {
+      "eyebrow": "Specifications",
+      "close": "Close specifications",
+      "download": "Download PDF",
+      "drawingAlt": "Drawing of the former with each measured zone marked",
+      "height": "Height {height} mm",
+      "modelHeight": "Model {model} · height {height} mm",
+      "measurement": "Measurement (mm)",
+      "zone": "Zone",
+      "tolerance": "Tolerance",
+      "model": "Model",
+      "fingerLength": "Finger length",
+      "fingerCircumference": "Finger circumference",
+      "fingerCircumferenceMiddle": "Finger circumference (middle of finger length)",
+      "zones": {
+        "H": "Height",
+        "P": "Palm circumference",
+        "W": "Wrist circumference",
+        "B": "Beading circumference ({distance} mm from tip)",
+        "L1": "Thumb",
+        "L2": "Index finger",
+        "L3": "Middle finger",
+        "L4": "Ring finger",
+        "L5": "Little finger",
+        "C1": "Thumb",
+        "C2": "Index finger",
+        "C3": "Middle finger",
+        "C4": "Ring finger",
+        "C5": "Little finger"
       }
     },
     "bar": {
-      "text": "General glove formers are bisque, semi-glazed or unglazed, with matt finish, spray-on or pattern texture. Niche shapes are made to a drawing or sample.",
+      "text": "General glove formers are glazed, matte glazed or unglazed, with sand blast, spray-on or pattern texture. Niche shapes are made to a drawing or sample.",
       "basket": "View quote basket"
     }
   },
@@ -104,26 +131,29 @@
     "items": {
       "surgical": {
         "title": "Surgical glove former",
-        "text": "Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.",
+        "text": "Glazed, matte glazed or unglazed formers for surgical gloves, made to the glove shape and your holder.",
         "points": [
-          "Glazed or matte glazed finish",
+          "Glazed, matte glazed or unglazed finish",
+          "Sand blast, spray-on or pattern texture",
           "Hand-specific, either smooth or palm textured",
           "Length and shape to your glove spec"
         ]
       },
       "examination": {
         "title": "Examination glove former",
-        "text": "Formers for examination and general hand gloves, in the finish your line needs.",
+        "text": "Formers for examination, industrial and general hand gloves, in the finish your line needs.",
         "points": [
           "Glazed, matte glazed or unglazed",
+          "Sand blast, spray-on or pattern texture",
           "Ambidextrous",
           "Length and shape to your glove spec"
         ]
       },
       "industrial": {
         "title": "Industrial / Electrician former",
-        "text": "Ambidextrous or hand-specific formers for chemical-resistant PPE or electrical gloves.",
+        "text": "Ambidextrous or hand-specific formers for industrial chemical-resistant gloves, a form of personal protective equipment (PPE), or gloves for electrical resistance.",
         "points": [
+          "Glazed, matte glazed or unglazed",
           "Sand blast, spray-on or pattern texture",
           "Ambidextrous or hand-specific",
           "Length cut for the task"
@@ -134,14 +164,20 @@
         "text": "Formers for household gloves and for food and beverage industry gloves, in the finish your line needs.",
         "points": [
           "Glazed, matte glazed or unglazed",
+          "Sand blast, spray-on or pattern texture",
           "White, green or custom colour",
           "Length and shape to your glove spec"
         ]
       },
       "custom": {
         "title": "Custom shapes",
-        "text": "Rubber footwear, cattle hoof protectors, miniatures, or a shape not listed here. Send a drawing or a sample and we will review it.",
+        "text": "Rubber footwear, cattle hoof protectors, miniatures, or a shape or texture not listed here. Send a drawing or a sample and we will review it.",
         "points": [
+          "Rubber footwear for hiking, trekking, water sports or any adventure activity on rough terrain",
+          "Cattle hoof protectors or shoes, which protect the hoof and contribute to the treatment of lameness (laminitis)",
+          "Mini ceramic hands, as souvenirs or decorations",
+          "Customized examination formers, such as the one we donated so gloves could be made for a doctor with a deformed hand",
+          "Unique textures that improve the grip of the glove, beyond spray-on and sand blast",
           "Shape taken from your drawing or sample",
           "Finish and texture to suit the job",
           "Quantity and target date"

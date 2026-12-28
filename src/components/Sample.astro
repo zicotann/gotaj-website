@@ -116,12 +116,12 @@ const gloveTypes = Object.entries(t.gloveTypes);
   }
 
   .sample__intro {
-    background: var(--orange);
+    background: var(--orange-fill);
     color: #fff;
     padding: 52px 44px 44px;
   }
 
-  .sample__intro .eyebrow { color: rgba(255, 255, 255, 0.75); }
+  .sample__intro .eyebrow { color: #fff; }
 
   .sample__title {
     color: #fff;
@@ -133,8 +133,8 @@ const gloveTypes = Object.entries(t.gloveTypes);
 
   .sample__text {
     margin-top: 18px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--text-body);
+    color: #fff;
     max-width: 44ch;
   }
 
@@ -144,8 +144,8 @@ const gloveTypes = Object.entries(t.gloveTypes);
     margin: 26px 0 0;
     display: grid;
     gap: 8px;
-    font-size: 11.5px;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--text-body);
+    color: #fff;
   }
 
   .sample__contact li {
@@ -162,10 +162,10 @@ const gloveTypes = Object.entries(t.gloveTypes);
     padding-bottom: 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: var(--text-label);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
+    color: #fff;
   }
 
   .sample__progress-chip {
@@ -180,17 +180,17 @@ const gloveTypes = Object.entries(t.gloveTypes);
     background: rgba(0, 0, 0, 0.12);
     border-radius: var(--radius-sm);
     padding: 16px 16px 14px;
-    font-size: 11.5px;
+    font-size: var(--text-body);
   }
 
   .basket__head {
     display: flex;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: var(--text-label);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.75);
+    color: #fff;
     margin-bottom: 14px;
   }
 
@@ -201,14 +201,14 @@ const gloveTypes = Object.entries(t.gloveTypes);
   }
 
   .basket__sub {
-    font-size: 10.5px;
-    color: rgba(255, 255, 255, 0.6);
+    font-size: var(--text-small);
+    color: #fff;
     margin-top: 2px;
   }
 
   .basket__qty {
     font-weight: 700;
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(0, 0, 0, 0.18);
     padding: 2px 7px;
     border-radius: 3px;
   }
@@ -216,7 +216,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
   .basket__add {
     display: inline-block;
     margin-top: 14px;
-    font-size: 10.5px;
+    font-size: var(--text-label);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -248,7 +248,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
 
   .sample__form-step {
     margin-top: 4px;
-    font-size: 11.5px;
+    font-size: var(--text-small);
     color: var(--muted);
   }
 
@@ -272,7 +272,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
     border: 1px solid var(--line);
     border-radius: var(--radius-pill);
     text-align: center;
-    font-size: 11.5px;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--ink-soft);
     cursor: pointer;
@@ -299,14 +299,14 @@ const gloveTypes = Object.entries(t.gloveTypes);
   }
 
   .field label {
-    font-size: 11px;
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--ink-soft);
   }
 
   .field select {
     font: inherit;
-    font-size: 13px;
+    font-size: var(--text-base);
     padding: 13px 14px;
     border: 1px solid var(--line);
     border-radius: var(--radius-xs);
