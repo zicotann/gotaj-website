@@ -107,7 +107,7 @@
         "text": "Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.",
         "points": [
           "Glazed or matte glazed finish",
-          "Ambidextrous or hand-specific",
+          "Hand-specific, either smooth or palm textured",
           "Length and shape to your glove spec"
         ]
       },
@@ -121,7 +121,7 @@
         ]
       },
       "industrial": {
-        "title": "Industrial / PPE former",
+        "title": "Industrial / Electrician former",
         "text": "Ambidextrous or hand-specific formers for chemical-resistant PPE and electrical gloves.",
         "points": [
           "Sand blast, spray-on or pattern texture",
