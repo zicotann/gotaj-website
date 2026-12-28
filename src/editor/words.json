@@ -1,10 +1,9 @@
 {
   "open": "Edit this page",
   "passcode": {
-    "title": "Edit your website text",
-    "text": "Enter the passcode you were given. Nothing changes on the live site until your developer publishes it.",
+    "title": "Edit text",
     "label": "Passcode",
-    "button": "Start editing",
+    "button": "Proceed",
     "checking": "Checking…",
     "cancel": "Cancel"
   },
@@ -12,12 +11,15 @@
     "label": "Editor",
     "edit": "Edit text",
     "use": "Navigate",
-    "other": "Other text",
+    "other": "Edit hidden text",
+    "otherHint": "Page titles, image descriptions and other text you cannot click",
+    "minimize": "Minimize the editor bar",
+    "show": "Show the editor bar",
+    "minimized": "Editor",
     "changes": {
-      "one": "{count} unsaved change",
-      "other": "{count} unsaved changes"
+      "one": "{count} unsaved",
+      "other": "{count} unsaved"
     },
-    "none": "No unsaved changes",
     "save": "Save",
     "saving": "Saving…"
   },
@@ -47,7 +49,7 @@
     "confirmed": "Confirmed. The sample tag will be removed."
   },
   "other": {
-    "title": "Other text on this page",
+    "title": "Hidden text on this page",
     "text": "Text you cannot click: page titles, image descriptions, messages, and parts that are hidden right now.",
     "search": "Search this list",
     "empty": "Nothing found."
