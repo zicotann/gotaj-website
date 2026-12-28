@@ -80,15 +80,8 @@
     "approvalSheet": "gap: confirm the approval sheet"
   },
   "innovations": {
-    "trialPhotos": "gap: trial photos and video",
-    "standardMicrons": "sample",
-    "gotajMicrons": "sample",
     "coatingReport": "gap: measured coating report",
-    "coatingThickness": "gap: measured coating report",
-    "upcoming": "gap: new innovations to be added when confirmed",
-    "example": "sample",
-    "exampleDetails": "gap: describe the innovation and its evidence",
-    "exampleMeasured": "gap"
+    "firResults": "gap: FIR trial results"
   },
   "results": {
     "cases": {
