@@ -5,3 +5,10 @@
 # Click-to-edit for the client. See docs/editor.md.
 [context.staging]
   command = "SITE_EDITOR=1 npm run build"
+
+# File names in here change with their contents, so browsers can keep them for good
+# instead of checking each one again on every page.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -19,6 +19,7 @@ const build = document.querySelector<HTMLMetaElement>('meta[name="site-build"]')
 const API = '/api/editor';
 const PASSCODE = 'editor-passcode';
 const MODE = 'editor-mode';
+const MINIMIZED = 'editor-minimized';
 const SAVED = 'editor-saved';
 const DRAFTS = `editor-drafts-${language}`;
 
@@ -42,6 +43,19 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, 
   return element;
 }
 const button = (text: string, onclick: () => void, className = 'ed-button') => h('button', { type: 'button', className, onclick }, text);
+
+const icon = (paths: string) =>
+  h('span', {
+    className: 'ed-icon',
+    'aria-hidden': 'true',
+    innerHTML: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`,
+  });
+const PENCIL = '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>';
+const POINTER = '<path d="M5 3l14 8-6.2 1.8L9.5 19z"/>';
+const DISK = '<path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>';
+const SPINNER = '<path d="M21 12a9 9 0 1 1-9-9"/>';
+const SHRINK = '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>';
+const ENLARGE = '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>';
 
 const store = {
   get: (area: Storage, key: string) => {
@@ -227,16 +241,25 @@ function waitForBuild(commit: string) {
 const root = h('div', { id: 'site-editor' });
 const status = h('p', { className: 'ed-status', role: 'status', hidden: true });
 const modes = h('div', { className: 'ed-modes', role: 'group' });
-const countButton = button('', () => showChanges(), 'ed-count');
-const saveButton = button(words.bar.save, save, 'ed-button ed-button--main');
+const countButton = button('', () => showChanges(), 'ed-count ed-count--unsaved');
+const saveButton = button('', save, 'ed-button ed-button--main ed-save');
 const bar = h(
   'div',
   { className: 'ed-bar', role: 'region', 'aria-label': words.bar.label, hidden: true },
-  modes,
-  button(words.bar.other, () => showOther(), 'ed-count'),
+  h('div', { className: 'ed-row' }, modes, saveButton),
+  h('button', { type: 'button', className: 'ed-count ed-count--hidden', title: words.bar.otherHint, onclick: () => showOther() }, words.bar.other),
   countButton,
-  saveButton,
+  h('button', { type: 'button', className: 'ed-minimize', title: words.bar.minimize, 'aria-label': words.bar.minimize, onclick: () => minimize(true) }, icon(SHRINK)),
 );
+// what is left of the bar while it is minimized
+const showButton = h('button', { type: 'button', className: 'ed-show', title: words.bar.show, hidden: true, onclick: () => minimize(false) });
+
+function minimize(on: boolean, focus = true) {
+  store.set(sessionStorage, MINIMIZED, on ? '1' : null);
+  bar.hidden = on;
+  showButton.hidden = !on;
+  if (focus) (on ? showButton : bar.querySelector<HTMLElement>('.ed-minimize')!).focus({ preventScroll: true });
+}
 
 let statusTimer = 0;
 function showStatus(text: string, problem = false) {
@@ -249,11 +272,23 @@ function showStatus(text: string, problem = false) {
 
 function updateBar() {
   const count = Object.keys(drafts).length;
-  countButton.textContent = count ? plural(words.bar.changes, count, 'en') : words.bar.none;
-  for (const element of [saveButton, panelSave]) {
-    element.textContent = saving ? words.bar.saving : words.bar.save;
-    element.disabled = saving || !count;
-  }
+  const unsaved = count ? plural(words.bar.changes, count, 'en') : '';
+  countButton.textContent = unsaved;
+  countButton.hidden = !count;
+  showButton.setAttribute('aria-label', [words.bar.show, unsaved].filter(Boolean).join(', '));
+  showButton.replaceChildren(
+    icon(editing ? PENCIL : POINTER),
+    words.bar.minimized,
+    ...(count ? [h('span', { className: 'ed-badge' }, String(count))] : []),
+    icon(ENLARGE),
+  );
+  const saveText = saving ? words.bar.saving : words.bar.save;
+  panelSave.textContent = saveText;
+  saveButton.replaceChildren(icon(saving ? SPINNER : DISK));
+  saveButton.classList.toggle('is-saving', saving);
+  saveButton.title = saveText;
+  saveButton.setAttribute('aria-label', saveText);
+  for (const element of [saveButton, panelSave]) element.disabled = saving || !count;
 }
 
 function setMode(edit: boolean) {
@@ -261,10 +296,11 @@ function setMode(edit: boolean) {
   store.set(sessionStorage, MODE, edit ? 'edit' : 'use');
   document.documentElement.classList.toggle('site-editing', edit);
   modes.replaceChildren(
-    ...([[true, words.bar.edit], [false, words.bar.use]] as const).map(([value, text]) =>
-      h('button', { type: 'button', 'aria-pressed': String(value === edit), onclick: () => setMode(value) }, text),
+    ...([[true, words.bar.edit, PENCIL], [false, words.bar.use, POINTER]] as const).map(([value, text, paths]) =>
+      h('button', { type: 'button', 'aria-pressed': String(value === edit), onclick: () => setMode(value) }, icon(paths), text),
     ),
   );
+  updateBar();
 }
 
 /* ---------- Slide-over ---------- */
@@ -511,9 +547,8 @@ const gate = h('dialog', { className: 'ed-gate' });
 function start() {
   gate.close();
   opener.hidden = true;
-  bar.hidden = false;
+  minimize(store.get(sessionStorage, MINIMIZED) === '1', false);
   setMode(store.get(sessionStorage, MODE) !== 'use');
-  updateBar();
   const saved = store.get(sessionStorage, SAVED);
   if (saved) waitForBuild(saved);
   if (Object.values(drafts).some((d) => d.conflict)) showChanges();
@@ -523,7 +558,8 @@ function showPasscode(message = '') {
   const problem = problemLine();
   problem.textContent = message;
   const input = h('input', { type: 'password', className: 'ed-search', autocomplete: 'current-password', required: true });
-  const submit = h('button', { type: 'submit', className: 'ed-button ed-button--main' }, words.passcode.button);
+  const proceed = () => [`${words.passcode.button} `, h('span', { 'aria-hidden': 'true' }, '→')];
+  const submit = h('button', { type: 'submit', className: 'ed-button ed-button--main' }, ...proceed());
   const form = h(
     'form',
     {
@@ -533,13 +569,12 @@ function showPasscode(message = '') {
         submit.textContent = words.passcode.checking;
         const error = await unlock(input.value.trim());
         submit.disabled = false;
-        submit.textContent = words.passcode.button;
+        submit.replaceChildren(...proceed());
         if (error) problem.textContent = problemText(error);
         else start();
       },
     },
     h('p', { className: 'ed-title' }, words.passcode.title),
-    h('p', { className: 'ed-hint' }, words.passcode.text),
     h('label', { className: 'ed-label' }, words.passcode.label, input),
     problem,
     h('div', { className: 'ed-foot' }, button(words.passcode.cancel, () => gate.close(), 'ed-link'), submit),
@@ -549,7 +584,7 @@ function showPasscode(message = '') {
 }
 
 document.head.append(h('style', {}, css));
-root.append(status, bar, panel, gate, opener);
+root.append(status, bar, showButton, panel, gate, opener);
 document.body.append(root);
 
 // Visitors only see the "Edit this page" button. Somebody who already entered the

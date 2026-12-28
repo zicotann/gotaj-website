@@ -26,7 +26,7 @@ const t = text.formers;
 <BaseLayout title={t.meta.title} description={t.meta.description}>
   <Navbar />
   <main>
-    <PageHero crumb={t.hero.crumb} eyebrow={t.hero.eyebrow}>
+    <PageHero>
       <Fragment slot="title"><Rich text={t.hero.title} /></Fragment>
       <p class="formers-lede">
         {t.hero.intro}

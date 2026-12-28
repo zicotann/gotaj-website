@@ -19,7 +19,7 @@ const t = text.contact;
 <BaseLayout title={t.meta.title} description={t.meta.description}>
   <Navbar />
   <main>
-    <PageHero crumb={t.hero.crumb} eyebrow={t.hero.eyebrow} compact>
+    <PageHero>
       <Fragment slot="title">{t.hero.title}</Fragment>
       <p class="contact-lede">{t.hero.intro}</p>
     </PageHero>

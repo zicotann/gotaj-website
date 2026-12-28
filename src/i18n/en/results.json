@@ -4,8 +4,7 @@
     "description": "Real client case studies: how Green Formers made cleaning and chemical problems visible, and how one line made its cleaning agent last longer."
   },
   "list": {
-    "crumb": "Results",
-    "title": "Case studies <accent>by problem.</accent>",
+    "title": "Case Studies",
     "intro": "See how Gotaj diagnoses and resolves real manufacturing bottlenecks for glove makers.",
     "filterLabel": "Filter case studies by topic",
     "topics": {
@@ -47,8 +46,7 @@
   },
   "study": {
     "metaTitle": "{title} — Gotaj case study",
-    "eyebrow": "Case study",
-    "back": "Back to Results list",
+    "back": "Back to results",
     "problem": "What was observed",
     "finding": "Root cause",
     "change": "Solution",

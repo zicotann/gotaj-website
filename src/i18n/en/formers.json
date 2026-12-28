@@ -4,8 +4,6 @@
     "description": "Ceramic formers for surgical, examination, industrial, household and PVC / vinyl gloves, plus custom shapes made from a drawing or sample."
   },
   "hero": {
-    "crumb": "Formers",
-    "eyebrow": "Ceramic formers",
     "title": "Made to your<br/>specification.",
     "intro": "We make formers for surgical, examination, industrial, household and PVC / vinyl gloves, and review custom shapes from a drawing or sample.",
     "button": "See the glove types"
@@ -66,7 +64,7 @@
       },
       "industrial": {
         "name": "Industrial former, ambidextrous or hand-specific",
-        "text": "For gloves for chemical, thermal resistance, a form of personal protective equipment (PPE).",
+        "text": "For gloves for chemical resistance, a form of personal protective equipment (PPE).",
         "use": "Industrial PPE",
         "sizes": "To your spec"
       },
@@ -109,7 +107,7 @@
         "text": "Glazed or matte glazed formers for surgical gloves, made to the glove shape and your holder.",
         "points": [
           "Glazed or matte glazed finish",
-          "Ambidextrous or hand-specific",
+          "Hand-specific, either smooth or palm textured",
           "Length and shape to your glove spec"
         ]
       },
@@ -123,8 +121,8 @@
         ]
       },
       "industrial": {
-        "title": "Industrial / PPE former",
-        "text": "Ambidextrous or hand-specific formers for chemical-resistant PPE and electrical gloves.",
+        "title": "Industrial / Electrician former",
+        "text": "Ambidextrous or hand-specific formers for chemical-resistant PPE or electrical gloves.",
         "points": [
           "Sand blast, spray-on or pattern texture",
           "Ambidextrous or hand-specific",

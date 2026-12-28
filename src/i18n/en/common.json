@@ -20,10 +20,6 @@
       "contact": "Contact"
     }
   },
-  "breadcrumbs": {
-    "label": "Breadcrumb",
-    "home": "Home"
-  },
   "footer": {
     "label": "Sitemap",
     "formers": {
