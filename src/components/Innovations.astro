@@ -53,7 +53,7 @@ const sections = [
             <p class="panel__note">{greenFormers.why.note} <Note id="innovations.trialPhotos" /></p>
           </div>
           <div class="callout">
-            <h3 class="panel__h3">{greenFormers.chemicals.title} <Note id="innovations.chemicals" /></h3>
+            <h3 class="panel__h3">{greenFormers.chemicals.title}</h3>
             <p class="panel__text">
               <Rich text={greenFormers.chemicals.text} />
             </p>
@@ -64,7 +64,7 @@ const sections = [
         </div>
 
         <ul class="panel__links">
-          <li><a href={path('/results/residue-hard-to-see')}>{cases['residue-hard-to-see'].title}</a> <Note id="results.cases.residue-hard-to-see.story" /> {links.relatedCase}</li>
+          <li><a href={path('/results/longer-cleaning-agent-life')}>{cases['longer-cleaning-agent-life'].title}</a> {links.relatedCase}</li>
           <li><a href={path('/results')}>{links.allCases}</a></li>
         </ul>
       </article>
@@ -106,7 +106,6 @@ const sections = [
         </div>
 
         <ul class="panel__links">
-          <li><a href={path('/results/coating-wear')}>{cases['coating-wear'].title}</a> <Note id="results.cases.coating-wear.story" /> {links.relatedCase}</li>
           <li><a href={path('/results')}>{links.allCases}</a></li>
         </ul>
       </article>

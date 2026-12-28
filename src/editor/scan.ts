@@ -139,7 +139,7 @@ export function draw(key: string, raw: string, textOf: (key: string) => string) 
 
 /** Every element that shows a note, or used to before it was answered. */
 const noteElements = new Map<string, HTMLElement[]>();
-const legends = new Set(['about.companyFacts', 'about.network', 'results.facts']);
+const legends = new Set(['about.companyFacts', 'about.network']);
 
 export function drawNote(id: string, note: string, answer: true | string | null) {
   if (!noteElements.has(id))

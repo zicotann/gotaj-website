@@ -1,5 +1,4 @@
 ---
-import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
@@ -44,11 +43,12 @@ const t = text.home.greenFormer;
 
       <div class="chart">
         <div class="chart__head">
-          <strong>{t.chart.title}</strong> <Note id="home.chemicalChanges" />
+          <strong>{t.chart.title}</strong>
         </div>
         <div class="chart__row">
           <span class="chart__label">{t.chart.white}</span>
-          <div class="chart__track"><span class="chart__bar chart__bar--white" style="width:72%">{t.chart.whiteValue}</span></div>
+          {/* bars are to scale: 2 of 13 days. The short bar has its value beside it */}
+          <div class="chart__track"><span class="chart__bar chart__bar--white" style="width:14.8%"></span><span class="chart__value">{t.chart.whiteValue}</span></div>
         </div>
         <div class="chart__row">
           <span class="chart__label">{t.chart.green}</span>
@@ -256,6 +256,8 @@ const t = text.home.greenFormer;
   .chart__label { font-size: 11px; color: var(--muted); }
 
   .chart__track {
+    display: flex;
+    align-items: center;
     height: 18px;
     background: #f6efe8;
     border-radius: 3px;
@@ -272,7 +274,14 @@ const t = text.home.greenFormer;
     border-radius: 3px;
   }
 
-  .chart__bar--white { background: #ead7c5; color: var(--ink-soft); }
+  .chart__value {
+    margin-left: 8px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .chart__bar--white { padding-right: 0; background: #ead7c5; }
   .chart__bar--green { background: var(--green); color: #fff; }
 
   .hides__link {

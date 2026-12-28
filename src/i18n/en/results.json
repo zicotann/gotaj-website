@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Client results on glove production lines — Gotaj",
-    "description": "Case studies by problem: residue that is hard to see, coating wear and uneven glove release, and what changed on the line."
+    "description": "Real client case studies: how Green Formers made cleaning and chemical problems visible, and how one line made its cleaning agent last longer."
   },
   "list": {
     "title": "Case Studies",
@@ -9,9 +9,8 @@
     "filterLabel": "Filter case studies by topic",
     "topics": {
       "all": "All",
-      "cleaning": "Cleaning",
-      "coating": "Coating",
-      "release": "Release"
+      "residue": "Finding residue",
+      "savings": "Cost savings"
     },
     "sort": {
       "label": "Sort",
@@ -23,8 +22,7 @@
       "label": "Layout",
       "grid": "Grid view",
       "list": "List view"
-    },
-    "note": "Client identity and exact line data"
+    }
   },
   "approach": {
     "eyebrow": "How we work",
@@ -48,18 +46,30 @@
   },
   "study": {
     "metaTitle": "{title} — Gotaj case study",
-    "draft": "Facts below are <note id=\"results.facts\"/> until the client confirms them.",
     "back": "Back to results",
-    "problem": "The problem",
-    "problemNote": "Client line details",
-    "finding": "What we found",
-    "change": "What changed",
+    "problem": "What was observed",
+    "finding": "Root cause",
+    "change": "Solution",
     "result": "The result",
-    "measured": "How it was measured",
-    "period": "Over what period",
-    "limits": "Limits",
-    "resultNote": "Figures and dates to be confirmed.",
-    "related": "Related"
+    "related": {
+      "eyebrow": "Related",
+      "title": "Green Formers and dipped coating",
+      "text": "Start with Green Formers for cleaning checks, then the coating and the former match.",
+      "links": {
+        "greenFormers": {
+          "label": "Green Formers",
+          "text": "residue visible during cleaning. See why white hides residue and green shows it."
+        },
+        "dippedCoating": {
+          "label": "Dipped coating",
+          "text": "one even layer, so colour can be read across the former."
+        },
+        "match": {
+          "label": "Match the former you use now",
+          "text": "same shape and holder fit, checked before a sample is made."
+        }
+      }
+    }
   },
   "trial": {
     "eyebrow": "Your line",
@@ -84,272 +94,114 @@
     "link": "Go to the Contact form"
   },
   "cases": {
-    "residue-hard-to-see": {
-      "title": "Residue hard to see during cleaning",
-      "photo": "White former after cleaning, residue hard to see",
-      "card": {
-        "problem": "After cleaning, residue could not be seen on white formers. Cleaning looked complete when it was not.",
-        "changed": "Line switched to Green Formers to make residue easy to see.",
-        "result": "Residue stood out on green during cleaning checks, so the crew could inspect the former."
-      },
-      "intro": "The crew cleaned each former and checked it by eye. On a white former, pale residue blended in, so the check passed even when residue was still there, and the next dip showed the marks.",
+    "diluted-cleaning-agent": {
+      "title": "A sudden spike in glove rejects",
+      "photo": "Green Former on the client's production line",
+      "summary": "A client in Algeria saw rejection rates jump. Residue on the Green Formers pointed to the cleaning agent, and replacing the batch restored product quality.",
       "problem": {
-        "text": "The line could not verify that a former was clean, so defects showed up later in the dip.",
-        "photo": "White former after cleaning, pale residue barely visible"
+        "text": "A client in Algeria experienced a sudden spike in rejection rates during glove production."
       },
       "finding": {
-        "title": "White on white gave no contrast",
-        "text": "The check relied on eyes on a pale surface. Coating was even enough to read, but colour gave no contrast.",
-        "points": [
-          {
-            "lead": "Checked the former first:",
-            "text": "shape and holder fit matched, so this was not a fit problem."
-          },
-          {
-            "lead": "Checked the coating:",
-            "text": "even enough to read, but white on white hides residue."
-          },
-          {
-            "lead": "Checked the cleaning check:",
-            "text": "visual inspection with no contrast to work with."
-          }
-        ],
-        "note": "Photos and cleaning notes to be added.",
-        "photo": "Crew inspecting a white former after cleaning"
+        "title": "The cleaning agent may have been diluted",
+        "text": "A diluted agent cleans less effectively. The line was running both green and white formers. White residue was clearly visible on the Green Formers but could not be seen on the white ones."
       },
       "change": {
-        "title": "Green Formers in the same shape and fit",
-        "text": "We supplied Green Formers with dipped coating for an even surface. The line itself did not change.",
-        "points": [
-          {
-            "lead": "Sample made first:",
-            "text": "one Green Former made to the current former the line uses now."
-          },
-          {
-            "lead": "Sample approved on the line:",
-            "text": "shape and holder fit checked before mass production."
-          },
-          {
-            "lead": "Run followed approval:",
-            "text": "batch checked against the approved sample."
-          }
-        ],
-        "photo": "Green former, same shape as the white former"
+        "title": "The whole chemical batch was replaced",
+        "text": "The supervisor inspected the Green Formers, spotted the residue and addressed the worker's oversight. The team then replaced the entire chemical batch."
       },
       "result": {
-        "title": "Residue stood out on green",
-        "text": "The crew could see missed spots and inspect the former. Green Formers make residue visible.",
-        "before": {
-          "title": "Before, white former",
-          "text": "Residue blended in. The check was hard to trust.",
-          "photo": "White former after cleaning, residue hard to see"
-        },
-        "after": {
-          "title": "After, Green Former",
-          "text": "Residue stood out on green. The crew could spot missed spots during cleaning.",
-          "photo": "Green former after cleaning, residue visible"
-        },
-        "measured": "After cleaning, the crew checked each former against a photo checklist and ticked whether residue was visible. Same check on white and green.",
-        "period": "Four weeks of checks on one line, over the normal cleaning routine.",
-        "limits": "One line, one former type and one cleaning routine. It shows residue is easier to see during cleaning. It is not a guarantee for every line, and it does not promise fewer rejects or chemical savings."
-      },
-      "related": {
-        "title": "Green Formers and dipped coating",
-        "text": "Start with Green Formers for cleaning checks, then the coating and the former match.",
-        "links": {
-          "greenFormers": {
-            "label": "Green Formers",
-            "text": "residue visible during cleaning. See why white hides residue and green shows it."
-          },
-          "dippedCoating": {
-            "label": "Dipped coating",
-            "text": "one even layer, so colour can be read across the former."
-          },
-          "match": {
-            "label": "Match the former you use now",
-            "text": "same shape and holder fit, checked before a sample is made."
-          },
-          "gloveTypes": {
-            "label": "Industrial / PPE formers",
-            "text": "one former type this line used."
-          }
-        }
+        "title": "Product quality was restored",
+        "text": "Replacing the batch brought quality back and prevented further defects."
       }
     },
-    "coating-wear": {
-      "title": "Coating wear on a running line",
-      "photo": "Former with worn coating, close-up",
-      "card": {
-        "problem": "Coating wore unevenly, so gloves released unevenly late in the run.",
-        "changed": "Moved to dipped coating built in one even layer.",
-        "result": "Coating stayed more even across the former in checks on one line."
-      },
-      "intro": "Gloves released well early in the run and unevenly later on. The coating was wearing at different rates across the former, so one former no longer behaved the same all over.",
+    "worn-cleaning-brushes": {
+      "title": "Worn brushes found after one week",
+      "photo": "Green Former held up for inspection, with white residue on the thumb tip",
+      "summary": "White residue showed on Green Formers after just one week of use. The cause was worn cleaning brushes, and adjusting them eliminated the buildup.",
       "problem": {
-        "text": "The line could not keep release even through a full run, because the coating did not wear evenly.",
-        "photo": "Former with worn coating, close-up"
+        "text": "White residue was clearly visible on Green Formers after just one week of use."
       },
       "finding": {
-        "title": "The coating wore in patches",
-        "text": "The change showed up late in the run, which pointed to wear on the coating and not to the former shape.",
-        "points": [
-          {
-            "lead": "Checked the former first:",
-            "text": "shape and holder fit matched, so this was not a fit problem."
-          },
-          {
-            "lead": "Checked the coating:",
-            "text": "compared across the former, not at one point. Wear was uneven."
-          },
-          {
-            "lead": "Checked the timing:",
-            "text": "uneven release appeared late in the run, not at the start."
-          }
-        ],
-        "note": "Photos and coating measurements to be added.",
-        "photo": "Coating compared at several points on one former"
+        "title": "The cleaning brushes were worn out",
+        "text": "The brushes were no longer effective in removing residue from the formers."
       },
       "change": {
-        "title": "Dipped coating in one even layer",
-        "text": "We supplied the same former shape with a dipped coating, which leaves more material to wear through.",
-        "points": [
-          {
-            "lead": "Sample made first:",
-            "text": "one former with dipped coating, made to the former the line uses now."
-          },
-          {
-            "lead": "Sample approved on the line:",
-            "text": "shape, holder fit and coating checked before mass production."
-          },
-          {
-            "lead": "Run followed approval:",
-            "text": "batch checked against the approved sample."
-          }
-        ],
-        "photo": "Former being dipped, showing coating evenness"
+        "title": "Brushes adjusted and maintained",
+        "text": "The brushes were adjusted and maintained so they could clean the formers properly again."
       },
       "result": {
-        "title": "Coating stayed more even",
-        "text": "In checks on one line, the coating stayed more even across the former.",
-        "before": {
-          "title": "Before, worn coating",
-          "text": "Coating wore unevenly. Release changed late in the run.",
-          "photo": "Former with uneven coating wear"
-        },
-        "after": {
-          "title": "After, dipped coating",
-          "text": "Coating stayed more even across the former.",
-          "photo": "Former with dipped coating after a run"
-        },
-        "measured": "Coating compared across the former.",
-        "period": "Checks on one line.",
-        "limits": "One line and one former type. It is not a guarantee for every line, and wear depends on your compound, cleaning and line speed."
-      },
-      "related": {
-        "title": "Dipped coating and former match",
-        "text": "Start with the coating, then check the former against the one you use now.",
-        "links": {
-          "dippedCoating": {
-            "label": "Dipped coating",
-            "text": "one even layer with more material to wear through."
-          },
-          "greenFormers": {
-            "label": "Green Formers",
-            "text": "colour makes leftover residue easier to see during cleaning."
-          },
-          "match": {
-            "label": "Match the former you use now",
-            "text": "same shape and holder fit, checked before a sample is made."
-          }
-        }
+        "title": "No more residue buildup",
+        "text": "Proper cleaning performance was restored and the residue buildup was eliminated."
       }
     },
-    "uneven-release": {
-      "title": "Gloves releasing unevenly",
-      "photo": "Glove releasing unevenly from former",
-      "card": {
-        "problem": "Gloves did not release evenly, so the finish varied along the dip.",
-        "changed": "Former matched to the holder and approved as a sample before mass production.",
-        "result": "Finish looked more even in the sample trial on one line."
-      },
-      "intro": "Gloves came off the former unevenly and the finish varied along the dip. The former and its holder were checked together before any change was suggested.",
+    "anti-stick-agent-residue": {
+      "title": "Residue spotted while testing a new agent",
+      "photo": "Brown Former with white residue along the pinky finger",
+      "summary": "White residue appeared on Brown Formers after just 5 days of production, an early sign that a newly tested anti-stick agent may not have suited the line.",
       "problem": {
-        "text": "The line could not get the same finish along the full length of the glove.",
-        "photo": "Glove releasing unevenly from former"
+        "text": "After just 5 days of production using Brown Formers, made for latex gloves, white residue appeared on the pinky finger area."
       },
       "finding": {
-        "title": "The former did not match the holder",
-        "text": "The finish varied along the dip, so we looked at how the former sat in its holder as well as its surface.",
-        "points": [
-          {
-            "lead": "Checked the former first:",
-            "text": "finish and shape compared with what the line should be running."
-          },
-          {
-            "lead": "Checked the holder fit:",
-            "text": "the former was not matched to the holder."
-          },
-          {
-            "lead": "Checked the dip:",
-            "text": "finish compared along the length of the glove."
-          }
-        ],
-        "note": "Photos and holder measurements to be added.",
-        "photo": "Former seated in its holder on the line"
+        "title": "The new anti-stick agent may not have suited the setup",
+        "text": "The newly tested anti-stick agent may not have been fully compatible or effective in the current setup. The coloured former made the residue visible within days."
+      }
+    },
+    "chemical-dosage-by-size": {
+      "title": "Residue on large sizes only",
+      "photo": "Green Former with white powder residue on the palm and thumb",
+      "summary": "White powder residue was found only on size L and XL Green Formers. The chemical dosage had been set for size M, and increasing it for the larger sizes solved the problem.",
+      "problem": {
+        "text": "White powder residue was found only on size L and XL Green Formers, not on size S and M."
+      },
+      "finding": {
+        "title": "One dosage was used for every size",
+        "text": "The chemical dosage was standardised across all sizes, based on size M. Larger sizes have a greater surface area and needed a higher dosage."
       },
       "change": {
-        "title": "A former matched to the holder",
-        "text": "We modelled the former to the holder and had it approved as a sample before mass production.",
-        "points": [
-          {
-            "lead": "Sample made first:",
-            "text": "one former modelled to the holder on the line."
-          },
-          {
-            "lead": "Sample approved on the line:",
-            "text": "holder fit and finish checked before mass production."
-          },
-          {
-            "lead": "Run followed approval:",
-            "text": "batch checked against the approved sample."
-          }
-        ],
-        "photo": "New former fitted to the holder"
+        "title": "A higher dosage for L and XL",
+        "text": "The chemical dosage was increased for size L and XL."
       },
       "result": {
-        "title": "Finish looked more even",
-        "text": "In the sample trial on one line, the finish looked more even along the glove.",
-        "before": {
-          "title": "Before, unmatched former",
-          "text": "Gloves released unevenly. Finish varied along the dip.",
-          "photo": "Glove with uneven finish"
-        },
-        "after": {
-          "title": "After, matched former",
-          "text": "Finish looked more even in the sample trial.",
-          "photo": "Glove with even finish from the matched former"
-        },
-        "measured": "Finish compared by eye in the sample trial.",
-        "period": "One sample trial on one line.",
-        "limits": "One line, one former type and a sample trial, not a full production run. It is not a guarantee for every line."
+        "title": "The issue was resolved",
+        "text": "With the right dosage for the larger sizes, the residue problem was successfully resolved."
+      }
+    },
+    "longer-cleaning-agent-life": {
+      "title": "Cleaning agent changed every 13 days, not every 2",
+      "summary": "A client was replacing its cleaning agent every 48 hours. By watching for residue on Green Formers, it extended the change to every 13 days.",
+      "problem": {
+        "text": "Our client was replacing its cleaning agent every 48 hours, which meant high chemical consumption and cost."
       },
-      "related": {
-        "title": "Former match and finish",
-        "text": "Start with the former you use now, then the coating.",
-        "links": {
-          "match": {
-            "label": "Match the former you use now",
-            "text": "same shape and holder fit, checked before a sample is made."
-          },
-          "gloveTypes": {
-            "label": "Glove types",
-            "text": "see the finishes made for each glove."
-          },
-          "dippedCoating": {
-            "label": "Dipped coating",
-            "text": "one even layer across the former."
-          }
-        }
+      "finding": {
+        "title": "No reliable way to tell when the agent stopped working",
+        "text": "There was no reliable method to determine how long the cleaning agent remained effective."
+      },
+      "change": {
+        "title": "Residue used as the signal",
+        "text": "With the Green Former, the client monitored residue buildup and extended the time between changes step by step."
+      },
+      "result": {
+        "title": "11 extra days per cycle",
+        "text": "Residue only appeared on day 14, so the client could confidently change the cleaning agent every 13 days."
+      }
+    },
+    "locally-mixed-chemicals": {
+      "title": "Cutting the cost of imported chemicals",
+      "summary": "A client in Uzbekistan was paying to import chemicals that were 45–60% water. It mixed its own locally and used the Green Former to check that they worked.",
+      "problem": {
+        "text": "A client in Uzbekistan faced high chemical import costs because of the country's central location and the need to ship chemicals containing 45–60% water."
+      },
+      "finding": {
+        "title": "Much of the shipment was water",
+        "text": "The high percentage of water in the imported chemicals made shipping inefficient and expensive."
+      },
+      "change": {
+        "title": "Chemicals blended locally",
+        "text": "To reduce costs, the client formulated its own chemicals by blending caustic soda and hypo locally."
+      },
+      "result": {
+        "title": "Performance checked on the former",
+        "text": "The Green Former was used to track white residue buildup, to make sure the client's own formulation remained effective."
       }
     }
   }

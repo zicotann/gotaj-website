@@ -63,9 +63,9 @@
     "chart": {
       "title": "Time between cleaning chemical changes",
       "white": "White",
-      "whiteValue": "Every 3 days",
+      "whiteValue": "Every 2 days",
       "green": "Green",
-      "greenValue": "Every 5 days"
+      "greenValue": "Every 13 days"
     },
     "link": "See how it works"
   },

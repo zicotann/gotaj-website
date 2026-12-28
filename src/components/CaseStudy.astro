@@ -1,9 +1,6 @@
 ---
-// The full story of one case, always in the same order: problem, what we found,
-// what changed, result. Steps run down a line on the left, photos are staggered on the right.
-import ImagePlaceholder from './ImagePlaceholder.astro';
-import Note from './Note.astro';
-import Ticks from './Ticks.astro';
+// The full story of one case, always in the same order: what was observed, root cause,
+// solution, result. Steps run down a line on the left, with the photo on the right.
 import type { Case } from '../data/cases';
 import { useI18n } from '../i18n';
 
@@ -12,94 +9,57 @@ interface Props {
 }
 
 const { study } = Astro.props;
-const { text } = useI18n(Astro.url);
+const { path, text } = useI18n(Astro.url);
 const t = text.results.study;
-// notes for one part of this case; parts without an entry in notes.json show none
-const note = (part: string) => `results.cases.${study.slug}.${part}`;
-const { problem, finding, change, result, related } = study;
 
-const facts = [
-  { id: 'measured', title: t.measured, text: result.measured },
-  { id: 'period', title: t.period, text: result.period },
-  { id: 'limits', title: t.limits, text: result.limits },
+const steps = [
+  { label: t.problem, title: undefined, ...study.problem },
+  { label: t.finding, ...study.finding },
+  ...(study.change ? [{ label: t.change, ...study.change }] : []),
+  ...(study.result ? [{ label: t.result, ...study.result }] : []),
+];
+
+const { links } = t.related;
+const related = [
+  { ...links.greenFormers, href: path('/innovations#green-formers') },
+  { ...links.dippedCoating, href: path('/innovations#dipped-coating') },
+  { ...links.match, href: path('/formers#match') },
 ];
 ---
 
 <section class="story">
-  <div class="container story__grid">
+  <div class:list={['container', 'story__grid', { 'story__grid--text': !study.image }]}>
     <div class="story__steps">
-      <section class="story-step">
-        <h2 class="story-step__label">{t.problem}</h2>
-        <p class="story-step__text">{problem.text} <Note id={note('problem')} /></p>
-        <p class="story-step__note">{t.problemNote} <Note id={note('client')} /></p>
-      </section>
-
-      <section class="story-step">
-        <h2 class="story-step__label">{t.finding}</h2>
-        <p class="story-step__lead">{finding.title}</p>
-        <p class="story-step__text">{finding.text} <Note id={note('finding')} /></p>
-        <div class="story-step__points"><Ticks items={finding.points} /></div>
-        <p class="story-step__note">{finding.note} <Note id={note('findingMedia')} /></p>
-      </section>
-
-      <section class="story-step">
-        <h2 class="story-step__label">{t.change}</h2>
-        <p class="story-step__lead">{change.title}</p>
-        <p class="story-step__text">{change.text} <Note id={note('change')} /></p>
-        <div class="story-step__points"><Ticks items={change.points} /></div>
-        <p class="story-step__note"><Note id={note('approvalSheet')} /></p>
-      </section>
-
-      <section class="story-step">
-        <h2 class="story-step__label">{t.result}</h2>
-        <p class="story-step__lead">{result.title}</p>
-        <p class="story-step__text">{result.text} <Note id={note('result')} /></p>
-
-        <div class="story__cards">
-          {[{ ...result.before, id: 'before' }, { ...result.after, id: 'after' }].map((s) => (
-            <div class="story-card story-card--photo">
-              <ImagePlaceholder note={s.photo} ratio="16 / 10" />
-              <h3 class="story-card__title">{s.title}</h3>
-              <p class="story-card__text">{s.text} <Note id={note(s.id)} /></p>
-            </div>
-          ))}
-          {facts.map((f) => (
-            <div class="story-card">
-              <h3 class="story-card__title">{f.title}</h3>
-              <p class="story-card__text">
-                {f.text}
-                <Note id={note(f.id)} />
-              </p>
-            </div>
-          ))}
-        </div>
-        <p class="story-step__note">
-          {t.resultNote} <Note id={note('evidence')} />
-        </p>
-      </section>
+      {steps.map((s) => (
+        <section class="story-step">
+          <h2 class="story-step__label">{s.label}</h2>
+          {s.title && <p class="story-step__lead">{s.title}</p>}
+          <p class="story-step__text">{s.text}</p>
+        </section>
+      ))}
     </div>
 
-    <div class="story__media">
-      <div class="story__photo story__photo--wide"><ImagePlaceholder note={problem.photo} ratio="14 / 9" /></div>
-      <div class="story__photo story__photo--tall"><ImagePlaceholder note={finding.photo} ratio="2 / 3" /></div>
-      <div class="story__photo story__photo--wide"><ImagePlaceholder note={change.photo} ratio="4 / 5" /></div>
-    </div>
+    {study.image && (
+      <div class="story__media">
+        <img class="story__photo" src={study.image} alt={study.photo ?? ''} />
+      </div>
+    )}
   </div>
 </section>
 
 <section class="cs section">
   <div class="container cs__related">
     <div class="cs__copy">
-      <p class="eyebrow">{t.related}</p>
-      <h2 class="h2">{related.title}</h2>
-      <p class="cs__text">{related.text}</p>
+      <p class="eyebrow">{t.related.eyebrow}</p>
+      <h2 class="h2">{t.related.title}</h2>
+      <p class="cs__text">{t.related.text}</p>
     </div>
     <ul class="cs__links">
-      {related.links.map((l) => (
+      {related.map((l) => (
         <li>
           <a href={l.href}>
             <span class="cs__link-label">{l.label}</span>
-            <span class="cs__small">{l.text} <Note id={note(l.id)} /></span>
+            <span class="cs__small">{l.text}</span>
             <span class="cs__link-arrow" aria-hidden="true">→</span>
           </a>
         </li>
@@ -123,6 +83,8 @@ const facts = [
     gap: 72px;
     align-items: start;
   }
+
+  .story__grid--text { grid-template-columns: minmax(0, 1fr); }
 
   .story__steps {
     display: grid;
@@ -166,60 +128,13 @@ const facts = [
 
   .story-step__label + .story-step__text { margin-top: 14px; }
 
-  .story-step__points { margin-top: 18px; }
-
-  .story-step__note {
-    margin-top: 16px;
-    font-size: 11.5px;
-    color: var(--muted);
-  }
-
-  .story__cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 24px;
-  }
-
-  .story-card {
-    padding: 20px;
-    background: var(--paper);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .story-card--photo { padding: 10px 10px 20px; }
-  .story-card--photo .story-card__title { margin: 16px 10px 0; }
-  .story-card--photo .story-card__text { margin-inline: 10px; }
-
-  .story-card__title {
-    font-size: 15px;
-    line-height: 1.25;
-    font-variation-settings: 'wdth' 108;
-  }
-
-  .story-card__text {
-    margin-top: 6px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .story-card:last-child { grid-column: 1 / -1; }
-
-  /* Staggered photos, with a ring behind them */
-  .story__media {
-    position: relative;
-    /* spread the photos down the full height of the story */
-    align-self: stretch;
-    align-content: space-between;
-    display: grid;
-    gap: 28px;
-  }
+  /* Photo, with a ring behind it */
+  .story__media { position: relative; }
 
   .story__media::before {
     content: '';
     position: absolute;
-    top: 230px;
+    top: 60px;
     right: -60px;
     width: 420px;
     aspect-ratio: 1;
@@ -229,10 +144,15 @@ const facts = [
     mask: radial-gradient(closest-side, transparent 71%, #000 71.5%);
   }
 
-  .story__photo { position: relative; }
-  .story__photo :global(.ph) { border-radius: var(--radius-lg); }
-  .story__photo--wide { width: 84%; justify-self: end; }
-  .story__photo--tall { width: 82%; }
+  .story__photo {
+    position: relative;
+    display: block;
+    width: 84%;
+    margin-left: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
 
   /* Related pages */
   .cs { background: var(--cream); padding-block: 88px; }
@@ -300,11 +220,9 @@ const facts = [
     .story { padding-block: 8px 64px; }
     .story__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 
-    /* photos sit in a row under the story */
-    .story__media { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    /* the photo sits under the story */
     .story__media::before { display: none; }
-    .story__photo { width: 100%; }
-    .story__photo :global(.ph) { aspect-ratio: 3 / 4 !important; }
+    .story__photo { width: 100%; max-width: 420px; margin-left: 0; }
 
     .cs { padding-block: 64px; }
     .cs__related { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -312,6 +230,5 @@ const facts = [
 
   @media (max-width: 600px) {
     .story-step { padding-left: 20px; }
-    .story__cards { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
