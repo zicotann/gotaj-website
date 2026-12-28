@@ -176,7 +176,7 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
 
   .nav__logo-sub {
     font-family: var(--font-mono);
-    font-size: 8.5px;
+    font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
@@ -187,13 +187,13 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
     display: flex;
     gap: 34px;
     margin-left: auto;
-    font-size: 13px;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--ink-soft);
   }
 
   .nav__links a { transition: color 0.15s ease; }
-  .nav__links a:hover { color: var(--orange); }
+  .nav__links a:hover { color: var(--orange-600); }
 
   /* current page: dark pill; the negative margin keeps the other links where they were */
   .nav__links a[aria-current] {
@@ -232,13 +232,13 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
     position: absolute;
     top: -4px;
     right: -4px;
-    min-width: 16px;
-    height: 16px;
+    min-width: 18px;
+    height: 18px;
     padding: 0 4px;
     border-radius: 999px;
-    background: var(--orange);
+    background: var(--orange-fill);
     color: #fff;
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     display: grid;
     place-items: center;
@@ -351,7 +351,7 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
 
     .menu__links a span {
       font-size: 18px;
-      color: var(--orange);
+      color: var(--orange-600);
     }
 
     .menu__links a[aria-current],

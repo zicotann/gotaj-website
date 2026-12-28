@@ -76,14 +76,14 @@ const { back, compact = false, story = false } = Astro.props;
     align-items: center;
     gap: 8px;
     margin-bottom: 26px;
-    font-size: 14px;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--ink-soft);
     transition: color 0.18s ease;
   }
 
   .page-hero__back svg { transition: transform 0.18s ease; }
-  .page-hero__back:hover { color: var(--orange); }
+  .page-hero__back:hover { color: var(--orange-600); }
   .page-hero__back:hover svg { transform: translateX(-3px); }
 
   .page-hero--story .page-hero__grid { align-items: start; }

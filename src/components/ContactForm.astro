@@ -147,7 +147,7 @@ const { intentLabel, intents } = text.common.request;
   }
 
   .form__label {
-    font-size: 12px;
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--ink-soft);
   }
@@ -181,7 +181,7 @@ const { intentLabel, intents } = text.common.request;
     border: 1px solid var(--line);
     border-radius: var(--radius-pill);
     text-align: center;
-    font-size: 12.5px;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--ink-soft);
     cursor: pointer;
@@ -191,7 +191,7 @@ const { intentLabel, intents } = text.common.request;
   .form__intent span:hover { border-color: var(--muted); }
 
   .form__intent input:checked + span {
-    border-color: var(--orange);
+    border-color: var(--orange-600);
     box-shadow: inset 0 0 0 0.5px var(--orange);
     background: #fdf6f2;
     color: var(--ink);
@@ -215,8 +215,7 @@ const { intentLabel, intents } = text.common.request;
     border: 1px solid var(--line);
     border-radius: var(--radius-xs);
     background: #fff;
-    font: inherit;
-    font-size: 14px;
+    font: inherit; /* keep at 16px or more: iOS zooms in on smaller fields */
     color: var(--ink);
   }
 
@@ -225,13 +224,13 @@ const { intentLabel, intents } = text.common.request;
   .form__field input:focus,
   .form__field textarea:focus {
     outline: none;
-    border-color: var(--orange);
+    border-color: var(--orange-600);
     box-shadow: 0 0 0 3px var(--orange-050);
   }
 
   .form__field input[type='file'] {
     padding: 8px;
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -251,7 +250,7 @@ const { intentLabel, intents } = text.common.request;
     padding: 12px 14px;
     border-radius: var(--radius-xs);
     background: var(--orange-050);
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--orange-600);
     overflow-wrap: anywhere;
   }
@@ -263,7 +262,7 @@ const { intentLabel, intents } = text.common.request;
   }
 
   .form__note {
-    font-size: 11.5px;
+    font-size: var(--text-small);
     color: var(--muted);
   }
 
@@ -272,7 +271,7 @@ const { intentLabel, intents } = text.common.request;
     text-underline-offset: 2px;
   }
 
-  .form__note :global(a:hover) { color: var(--orange); }
+  .form__note :global(a:hover) { color: var(--orange-600); }
 
   /* Side panel */
   .info { padding: 8px 30px; }
@@ -292,7 +291,7 @@ const { intentLabel, intents } = text.common.request;
     padding: 0;
     display: grid;
     gap: 16px;
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -303,21 +302,21 @@ const { intentLabel, intents } = text.common.request;
 
   .info__n {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-label);
     line-height: 20px;
-    color: var(--orange);
+    color: var(--orange-600);
   }
 
   .info__step-title {
     margin-bottom: 4px;
-    font-size: 14px;
+    font-size: var(--text-base);
     line-height: 20px;
     font-variation-settings: 'wdth' 108;
   }
 
   .info__line {
     margin-top: 18px;
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -332,7 +331,7 @@ const { intentLabel, intents } = text.common.request;
 
   .info__list a {
     font-weight: 600;
-    color: var(--orange);
+    color: var(--orange-600);
     text-decoration: underline;
     text-underline-offset: 2px;
     overflow-wrap: anywhere;
@@ -344,12 +343,6 @@ const { intentLabel, intents } = text.common.request;
 
   @media (max-width: 900px) {
     .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  }
-
-  @media (max-width: 720px) {
-    /* 16px stops iOS zooming in when a field is focused */
-    .form__field input:not([type='file']),
-    .form__field textarea { font-size: 16px; }
   }
 
   @media (max-width: 520px) {

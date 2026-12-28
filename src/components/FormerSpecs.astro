@@ -1,0 +1,254 @@
+---
+// Spec sheet of one former, opened from its card in Range.astro.
+import { bodyZones, circumferenceZones, lengthZones, specs, tolerance, type SpecId, type SpecSheet, type Zone } from '../data/specs';
+import { useI18n } from '../i18n';
+import { fill } from '../i18n/format';
+
+interface Props {
+  id: SpecId;
+  name: string;
+}
+
+const { id, name } = Astro.props;
+const { text } = useI18n(Astro.url);
+const t = text.formers.range.specs;
+const { pdf, drawings, sheets } = specs[id];
+
+const label = (zone: Zone, sheet: SpecSheet) =>
+  zone === 'B' ? fill(t.zones.B, { distance: sheet.beadingFromTip }) : t.zones[zone];
+
+const groups = (sheet: SpecSheet) => [
+  { title: null, zones: bodyZones },
+  { title: t.fingerLength, zones: lengthZones },
+  { title: sheet.midFinger ? t.fingerCircumferenceMiddle : t.fingerCircumference, zones: circumferenceZones },
+];
+---
+
+<dialog class="specs" id={`specs-${id}`} aria-labelledby={`specs-${id}-title`}>
+  <div class="specs__head">
+    <div>
+      <p class="mono-label">{t.eyebrow}</p>
+      <h2 class="specs__title" id={`specs-${id}-title`}>{name}</h2>
+    </div>
+    <div class="specs__tools">
+      <a href={pdf} download class="btn btn--primary btn--sm specs__download" aria-label={t.download}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
+        <span>{t.download}</span>
+      </a>
+      <form method="dialog">
+        <button class="specs__close" aria-label={t.close}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="specs__body">
+    <div class="specs__drawings">
+      {drawings.map((d) => <img {...d} alt={t.drawingAlt} loading="lazy" decoding="async" />)}
+    </div>
+
+    <div class="specs__sheets">
+      {sheets.map((sheet, i) => (
+        <section>
+          <h3 class="specs__model" id={`specs-${id}-${i}`}>
+            {sheet.model
+              ? fill(t.modelHeight, { model: sheet.model, height: sheet.height })
+              : fill(t.height, { height: sheet.height })}
+          </h3>
+          <div class="specs__scroll" role="region" tabindex="0" aria-labelledby={`specs-${id}-${i}`}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t.measurement}</th>
+                  <th scope="col">{t.zone}</th>
+                  {sheet.sizes.map((size) => <th scope="col">{size}</th>)}
+                  <th scope="col">{t.tolerance}</th>
+                </tr>
+              </thead>
+              {groups(sheet).map((group) => (
+                <tbody>
+                  {group.title && (
+                    <tr class="specs__group">
+                      <th scope="rowgroup">{group.title}</th>
+                      <td colspan={sheet.sizes.length + 2}></td>
+                    </tr>
+                  )}
+                  {group.zones.map((zone) => (
+                    <tr>
+                      <th scope="row">{label(zone, sheet)}</th>
+                      <td class="specs__zone">{zone}</td>
+                      {sheet.rows[zone].map((value) => <td>{value}</td>)}
+                      <td>{tolerance(zone)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+              {sheet.models && (
+                <tbody>
+                  <tr>
+                    <th scope="row">{t.model}</th>
+                    <td></td>
+                    {sheet.models.map((model) => <td>{model}</td>)}
+                    <td></td>
+                  </tr>
+                </tbody>
+              )}
+            </table>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .specs {
+    width: min(1120px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .specs::backdrop { background: rgba(35, 26, 21, 0.45); }
+
+  .specs__head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 28px 18px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .specs__title {
+    margin-top: 6px;
+    font-size: 1.5rem;
+    font-variation-settings: 'wdth' 110;
+  }
+
+  .specs__tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .specs__close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .specs__close:hover { border-color: var(--ink); }
+
+  .specs__body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 24px 28px 28px;
+  }
+
+  .specs__drawings {
+    display: grid;
+    gap: 28px;
+  }
+
+  .specs__drawings img {
+    width: 100%;
+    height: auto;
+  }
+
+  .specs__sheets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .specs__model {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-variation-settings: 'wdth' 108;
+  }
+
+  .specs__scroll { overflow-x: auto; }
+
+  .specs__scroll:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* measurement names stay in view while the sizes scroll sideways */
+  th:first-child {
+    position: sticky;
+    left: 0;
+    min-width: 170px;
+    padding-left: 0;
+    background: var(--paper);
+    text-align: left;
+    white-space: normal;
+  }
+
+  tbody th { font-weight: 500; }
+  thead th,
+  .specs__group th { font-weight: 700; }
+  .specs__group th { padding-top: 16px; }
+  .specs__zone { color: var(--orange-600); }
+
+  @media (max-width: 860px) {
+    .specs__body {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 20px;
+    }
+    .specs__head { padding: 20px 20px 16px; }
+    .specs__drawings {
+      grid-auto-flow: column;
+      justify-content: center;
+    }
+    .specs__drawings img { max-width: 260px; }
+    th:first-child { min-width: 124px; }
+  }
+
+  /* only the icon fits beside the title */
+  @media (max-width: 600px) {
+    .specs__download {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+    }
+    .specs__download span { display: none; }
+  }
+</style>

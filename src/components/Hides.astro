@@ -160,7 +160,7 @@ const t = text.home.greenFormer;
     top: 14px;
     left: 14px;
     font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: var(--text-label);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     background: #fff;
@@ -238,7 +238,7 @@ const t = text.home.greenFormer;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 12px;
+    font-size: var(--text-small);
     color: var(--muted);
     margin-bottom: 14px;
   }
@@ -253,12 +253,12 @@ const t = text.home.greenFormer;
     margin-top: 8px;
   }
 
-  .chart__label { font-size: 11px; color: var(--muted); }
+  .chart__label { font-size: var(--text-small); color: var(--muted); }
 
   .chart__track {
     display: flex;
     align-items: center;
-    height: 18px;
+    height: 24px;
     background: #f6efe8;
     border-radius: 3px;
   }
@@ -269,14 +269,14 @@ const t = text.home.greenFormer;
     align-items: center;
     justify-content: flex-end;
     padding-right: 10px;
-    font-size: 9.5px;
+    font-size: var(--text-label);
     font-weight: 600;
     border-radius: 3px;
   }
 
   .chart__value {
     margin-left: 8px;
-    font-size: 9.5px;
+    font-size: var(--text-label);
     font-weight: 600;
     color: var(--ink-soft);
   }
@@ -289,7 +289,7 @@ const t = text.home.greenFormer;
     align-items: center;
     gap: 8px;
     margin-top: 26px;
-    font-size: 14.5px;
+    font-size: var(--text-body);
     font-weight: 500;
     transition: color 0.2s ease;
   }
@@ -301,7 +301,7 @@ const t = text.home.greenFormer;
   }
 
   .hides__link .arrow { transition: transform 0.2s ease; }
-  .hides__link:hover { color: var(--green); }
+  .hides__link:hover { color: var(--green-600); }
   .hides__link:hover .arrow { transform: translateX(3px); }
 
   @media (max-width: 900px) {

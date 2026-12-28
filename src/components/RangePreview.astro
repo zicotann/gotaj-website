@@ -1,6 +1,6 @@
 ---
 // Homepage route into the range: pick a glove, land on its entry on /formers.
-// The full catalogue is Range.astro. href targets are the ids set in GloveTypes.astro.
+// The full catalogue is Range.astro. href targets are the ids of its cards.
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
@@ -8,10 +8,10 @@ const { path, text } = useI18n(Astro.url);
 const t = text.home.range;
 
 const gloves = [
-  { ...t.items.surgical, img: 'preview-surgical.png', href: '/formers#type-surgical' },
-  { ...t.items.examination, img: 'preview-examination.png', href: '/formers#type-examination' },
-  { ...t.items.household, img: 'preview-household.png', href: '/formers#type-household' },
-  { ...t.items.industrial, img: 'preview-industrial.png', href: '/formers#type-industrial' },
+  { ...t.items.surgical, img: 'preview-surgical.png', href: '/formers#former-surgical' },
+  { ...t.items.examination, img: 'preview-examination.png', href: '/formers#former-examination' },
+  { ...t.items.household, img: 'preview-household.png', href: '/formers#former-household' },
+  { ...t.items.industrial, img: 'preview-industrial.png', href: '/formers#former-industrial' },
 ];
 ---
 
@@ -121,7 +121,7 @@ const gloves = [
     align-items: center;
     gap: 8px;
     margin: auto 6px 8px;
-    font-size: 14.5px;
+    font-size: var(--text-body);
     font-weight: 500;
     transition: color 0.2s ease;
   }
@@ -134,7 +134,7 @@ const gloves = [
 
   .peek__cta .arrow { transition: transform 0.2s ease; }
 
-  .peek a:hover .peek__cta { color: var(--orange); }
+  .peek a:hover .peek__cta { color: var(--orange-600); }
   .peek a:hover .arrow { transform: translateX(3px); }
 
   @media (max-width: 1100px) {

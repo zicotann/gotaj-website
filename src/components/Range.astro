@@ -1,6 +1,8 @@
 ---
 import FormerImage from './FormerImage.astro';
+import FormerSpecs from './FormerSpecs.astro';
 import Rich from './Rich.astro';
+import { specs, type SpecId } from '../data/specs';
 import { useI18n } from '../i18n';
 import { fill } from '../i18n/format';
 
@@ -15,28 +17,46 @@ interface Props {
 
 const { bar = true, tone = 'light' } = Astro.props;
 
-type Former = { id: keyof typeof t.items; img: string; tone?: 'white' | 'beige' | 'green' };
+type Former = { id: keyof typeof t.items; img: string };
+/** sizes and height are only given where a spec sheet has them */
+type FormerText = { name: string; text: string; use: string; sizes?: string; height?: string };
+const formerText: Record<Former['id'], FormerText> = t.items;
 
 const general: Former[] = [
-  { id: 'examination', img: 'former-examination.jpg' },
-  { id: 'surgical', img: 'former-surgical.jpg' },
-  { id: 'electrical', img: 'former-electrical.jpg' },
-  { id: 'household', img: 'former-household.jpg' },
-  { id: 'pvc', img: 'former-pvc.jpg' },
-  { id: 'industrial', img: 'former-industrial.jpg', tone: 'beige' },
+  { id: 'examination', img: 'former-examination.webp' },
+  { id: 'surgical', img: 'former-surgical.webp' },
+  { id: 'electrical', img: 'former-electrical.webp' },
+  { id: 'household', img: 'former-household.webp' },
+  { id: 'pvc', img: 'former-pvc.webp' },
+  { id: 'industrial', img: 'former-industrial.webp' },
 ];
 
 const niche: Former[] = [
-  { id: 'longCuff', img: 'former-long-cuff.jpg' },
-  { id: 'fingerCot', img: 'former-finger-cot.jpg', tone: 'beige' },
-  { id: 'texturedGrip', img: 'former-textured.jpg' },
-  { id: 'customShape', img: 'former-custom.jpg', tone: 'beige' },
+  { id: 'rubberShoes', img: 'former-rubber-shoes.webp' },
+  { id: 'cattleHoof', img: 'former-cattle-hoof.webp' },
+  { id: 'miniHand', img: 'former-mini-hand.webp' },
 ];
 
 const groups = [
   { key: 'general', items: general },
   { key: 'niche', items: niche },
-].map((g) => ({ ...g, items: g.items.map((f) => ({ ...f, ...t.items[f.id] })) }));
+].map((g) => ({
+  ...g,
+  items: g.items.map((f) => {
+    const former = formerText[f.id];
+    const meta = [
+      [t.use, former.use],
+      [t.sizes, former.sizes],
+      [t.height, former.height],
+      // the same choices for every general former
+      [t.coating, g.key === 'general' && t.coatings],
+      [t.texture, g.key === 'general' && t.textures],
+    ].filter(([, value]) => value);
+    return { ...f, ...former, meta };
+  }),
+}));
+
+const hasSpecs = (id: string): id is SpecId => id in specs;
 ---
 
 <section class:list={['range section', { 'range--warm': tone === 'warm' }]} id="product-lines">
@@ -70,26 +90,29 @@ const groups = [
     {groups.map((group) => (
       <div class="range__grid" data-panel={group.key} hidden={group.key !== 'general'}>
         {group.items.map((f) => (
-          <article class="card" data-name={`${f.name} ${f.text} ${f.use}`.toLowerCase()}>
+          <article class="card" id={`former-${f.id}`} data-name={`${f.name} ${f.text} ${f.use}`.toLowerCase()}>
             <div class="card__img">
-              <FormerImage file={f.img} alt={f.name} tone={f.tone ?? 'white'} fallbackClass="card__glove" />
+              <FormerImage file={f.img} alt={f.name} fallbackClass="card__glove" />
             </div>
             <div class="card__body">
               <h3 class="card__name">{f.name}</h3>
               <p class="card__desc">{f.text}</p>
               <dl class="card__meta">
-                <div><dt class="mono-label">{t.use}</dt><dd>{f.use}</dd></div>
-                <div><dt class="mono-label">{t.sizes}</dt><dd>{f.sizes}</dd></div>
+                {f.meta.map(([label, value]) => <div><dt class="mono-label">{label}</dt><dd>{value}</dd></div>)}
               </dl>
               <div class="card__actions">
                 <button type="button" class="btn btn--primary btn--sm" data-add-to-basket data-id={f.id} data-added={t.added}>{t.add}</button>
-                <a href="#request" class="btn btn--outline btn--sm">{t.specifications}</a>
+                {hasSpecs(f.id)
+                  ? <button type="button" class="btn btn--outline btn--sm" aria-haspopup="dialog" data-specs={`specs-${f.id}`}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6" /></svg>{t.specifications}</button>
+                  : <a href="#request" class="btn btn--outline btn--sm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" /></svg>{t.askSpecifications}</a>}
               </div>
             </div>
           </article>
         ))}
       </div>
     ))}
+
+    {general.map((f) => hasSpecs(f.id) && <FormerSpecs id={f.id} name={t.items[f.id].name} />)}
 
     <p class="range__footnote">{t.footnote}</p>
 
@@ -133,6 +156,15 @@ const groups = [
     });
   });
 
+  document.querySelectorAll<HTMLButtonElement>('[data-specs]').forEach((btn) => {
+    const dialog = document.getElementById(btn.dataset.specs!) as HTMLDialogElement;
+    btn.addEventListener('click', () => dialog.showModal());
+    // a click on the dialog itself, not its content, is a click on the backdrop
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+
   const search = document.querySelector<HTMLInputElement>('[data-range-search]');
   search?.addEventListener('input', () => {
     const q = search.value.trim().toLowerCase();
@@ -156,7 +188,7 @@ const groups = [
     gap: 32px;
   }
 
-  .range__head :global(.tag-sample) { font-size: 8.5px; transform: translateY(-4px); }
+  .range__head :global(.tag-sample) { font-size: 11px; transform: translateY(-4px); }
 
   .range__intro {
     color: var(--muted);
@@ -168,7 +200,7 @@ const groups = [
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 340px;
+    width: 370px;
     max-width: 100%;
     padding: 0 14px;
     height: 46px;
@@ -184,11 +216,12 @@ const groups = [
     flex: 1;
     min-width: 0;
     font: inherit;
-    font-size: 12.5px;
+    font-size: var(--text-base);
     background: transparent;
     color: var(--ink);
   }
 
+  .range__search input::placeholder { font-size: var(--text-small); }
   .range__search:focus-within { border-color: var(--orange); }
 
   .range__tabs {
@@ -225,11 +258,11 @@ const groups = [
     letter-spacing: -0.02em;
   }
 
-  .range__tab-sub { font-size: 10.5px; }
+  .range__tab-sub { font-size: var(--text-small); }
 
   .range__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 14px;
   }
 
@@ -242,6 +275,7 @@ const groups = [
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-sm);
+    scroll-margin-top: 100px; /* sticky nav */
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -252,9 +286,16 @@ const groups = [
 
   .card__img {
     position: relative;
+    overflow: hidden;
     aspect-ratio: 1 / 1;
-    background: radial-gradient(70% 60% at 50% 45%, #f7ede3 0%, #efe2d4 100%);
+    /* blurred cement wall, as on the homepage; each card shows a different patch of it */
+    background: #8c887d url('/images/cement-blur.webp') 0% 30% / 190% auto;
   }
+
+  .card:nth-child(3n + 2) .card__img { background-position: 50% 80%; }
+  .card:nth-child(3n) .card__img { background-position: 100% 10%; }
+
+  .card__img :global(.former-photo) { filter: drop-shadow(0 10px 16px rgba(35, 26, 21, 0.32)); }
 
   .card__img :global(.card__glove) {
     position: absolute;
@@ -266,6 +307,7 @@ const groups = [
   }
 
   .card__body {
+    container-type: inline-size;
     padding: 18px 16px 16px;
     display: flex;
     flex-direction: column;
@@ -275,18 +317,18 @@ const groups = [
   .card__name {
     font-family: var(--font-display);
     font-variation-settings: 'wdth' 108;
-    font-size: 15px;
+    font-size: 1.1rem;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.015em;
   }
 
   .card__desc {
-    font-size: 11.5px;
+    font-size: var(--text-body);
     color: var(--muted);
     margin-top: 8px;
     line-height: 1.55;
-    min-height: 36px;
+    min-height: 47px; /* two lines */
   }
 
   .card__meta {
@@ -299,11 +341,14 @@ const groups = [
     margin-top: 16px;
   }
 
-  .card__meta dt { font-size: 8.5px; }
+  /* the first entry has the row to itself, the rest pair up */
+  .card__meta > :first-child { grid-column: 1 / -1; }
+
+  .card__meta dt { font-size: var(--text-label); }
 
   .card__meta dd {
     margin: 4px 0 0;
-    font-size: 11px;
+    font-size: var(--text-small);
     font-weight: 600;
   }
 
@@ -311,17 +356,24 @@ const groups = [
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    margin-top: 16px;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  /* too narrow for two buttons side by side */
+  @container (max-width: 281px) {
+    .card__actions { grid-template-columns: 1fr; }
   }
 
   .card__actions .btn {
+    gap: 7px;
     padding: 9px 8px;
-    font-size: 11px;
+    font-size: var(--text-small);
   }
 
   .range__footnote {
     margin-top: 18px;
-    font-size: 11px;
+    font-size: var(--text-small);
     color: var(--muted);
   }
 
@@ -337,7 +389,7 @@ const groups = [
   }
 
   .range__bar p {
-    font-size: 12.5px;
+    font-size: var(--text-body);
     color: var(--ink-soft);
     max-width: 58ch;
   }
@@ -346,10 +398,6 @@ const groups = [
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-  }
-
-  @media (max-width: 1000px) {
-    .range__grid { grid-template-columns: repeat(3, 1fr); }
   }
 
   @media (max-width: 760px) {

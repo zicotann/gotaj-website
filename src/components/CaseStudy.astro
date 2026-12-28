@@ -173,7 +173,7 @@ const related = [
   }
 
   .cs__small {
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -209,11 +209,11 @@ const related = [
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: center;
-    color: var(--orange);
+    color: var(--orange-600);
     transition: transform 0.18s ease;
   }
 
-  .cs__links a:hover .cs__link-label { color: var(--orange); }
+  .cs__links a:hover .cs__link-label { color: var(--orange-600); }
   .cs__links a:hover .cs__link-arrow { transform: translateX(3px); }
 
   @media (max-width: 900px) {

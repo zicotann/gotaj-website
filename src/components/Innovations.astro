@@ -288,13 +288,13 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   .inno__nav a {
     padding: 10px 12px;
     border-radius: var(--radius-xs);
-    font-size: 13px;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--ink-soft);
     transition: background-color 0.18s ease, color 0.18s ease;
   }
 
-  .inno__nav a:hover { color: var(--orange); }
+  .inno__nav a:hover { color: var(--orange-600); }
 
   .inno__nav a[aria-current] {
     background: var(--orange-050);
@@ -332,13 +332,13 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
 
   .panel__h4 {
     margin-top: 16px;
-    font-size: 15px;
+    font-size: 1.1rem;
     font-variation-settings: 'wdth' 108;
   }
 
   .panel__text {
     margin-top: 8px;
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -346,7 +346,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
 
   .panel__note {
     margin-top: 14px;
-    font-size: 11.5px;
+    font-size: var(--text-small);
     color: var(--muted);
   }
 
@@ -419,7 +419,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   .seen span {
     display: block;
     margin-top: 10px;
-    font-size: 13px;
+    font-size: var(--text-body);
     font-weight: 600;
     line-height: 1.4;
   }
@@ -467,7 +467,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
 
   .stat__unit {
     margin-left: 4px;
-    font-size: 10px;
+    font-size: var(--text-label);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
@@ -498,7 +498,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
     padding: 0;
     display: grid;
     gap: 10px;
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -530,7 +530,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   .ticks :global(a),
   .panel__text :global(a),
   .panel__links a {
-    color: var(--orange);
+    color: var(--orange-600);
     text-decoration: underline;
     text-underline-offset: 2px;
   }

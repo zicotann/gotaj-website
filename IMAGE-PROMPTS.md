@@ -79,36 +79,8 @@ Check these against a real Gotaj former before publishing, especially the coatin
 
 ## 3. Product cards (range grid)
 
-All cards share one setup so the grid looks like one photo shoot:
-
-| | |
-|---|---|
-| Size / ratio | 1200 × 1200 px (1 : 1, square) |
-| Shared setup | Start each card prompt with the block below |
-
-**Shared opening for every card prompt:**
-
-> Photorealistic studio product photograph of a single ceramic glove former (a hand-shaped industrial
-> mould for dipping gloves), standing upright, centred, palm facing the camera, on a seamless warm
-> beige paper background (#efe2d4) with a soft lighter glow behind it (#f7ede3). A narrow dark brown
-> glazed band at the base. Soft overhead softbox light, gentle contact shadow under the base. 85mm
-> lens, f/8, the whole former in sharp focus, filling about 75% of the frame height, centred with
-> even margins.
-
-Then add the line for that card:
-
-| File | Card | Add to the shared opening |
-|---|---|---|
-| `former-examination.jpg` | Examination glove former | White matte porcelain. Short wrist-length cuff. Straight fingers, slightly apart. Simple, clean silhouette. |
-| `former-surgical.jpg` | Surgical glove former | White glossy glazed porcelain. Anatomical shape: fingers gently curved forward in a natural relaxed pose, thumb angled inward. Medium-length cuff with a slight flare. |
-| `former-electrical.jpg` | Electrical glove former | White matte porcelain. Bulky, thicker fingers and palm. Long gauntlet cuff reaching to the elbow, wider at the opening. |
-| `former-household.jpg` | House glove former | White semi-gloss porcelain. Long forearm cuff with a raised rolled rim near the opening. Finely textured grip pattern on the palm and fingertips. |
-| `former-pvc.jpg` | PVC / vinyl glove former | Bright white high-gloss glazed porcelain with a smooth mirror-like reflection. Straight fingers held close together. Wrist-length cuff. |
-| `former-industrial.jpg` | Industrial former, ambidextrous or hand-specific | Warm cream-beige unglazed ceramic (#dccab1). Ambidextrous flat hand shape with the thumb in the same plane as the palm. Long sturdy cuff. |
-| `former-long-cuff.jpg` | Long-cuff chemical former | White matte porcelain. Extra-long straight forearm extending well past the elbow line, so the whole former is tall and slender. Fingers slightly apart. |
-| `former-finger-cot.jpg` | Finger cot former | Replace "a single ceramic glove former" with: a neat row of five small finger-shaped cream-beige ceramic formers (rounded tips, about 8 cm tall) standing upright side by side on a narrow dark brown ceramic bar. |
-| `former-textured.jpg` | Textured grip former | White matte porcelain. Raised diamond-pattern grip texture moulded across the whole palm and all fingers, clearly visible in raking side light. |
-| `former-custom.jpg` | Custom shape former | Cream-beige ceramic (#dccab1). Unusual made-to-order shape: a three-finger work-mitt former, with the thumb, index finger and the other three fingers joined into one section. |
+No prompts needed: the cards use Gotaj's own product photos from gotajceramics.com, saved as
+`former-*.webp` (800 × 800 px, transparent background).
 
 ---
 

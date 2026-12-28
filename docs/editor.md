@@ -35,7 +35,8 @@ After changing code on `main`, merge `main` into `staging` as well, so both stay
 - Staging is unlisted, not private. The passcode protects editing, not viewing.
 - To stop access, change `EDITOR_PASSCODE` and deploy `staging` again.
 - Not editable here: photos, the email address and phone number (`src/data/site.ts`), and
-  the coating figures 14, 19 and 63 (`src/components/Innovations.astro`).
+  the coating figures 14, 19 and 63 (`src/components/Innovations.astro`), and the former sizes
+  from the spec sheets (`src/data/specs.ts`).
 - Answers to gaps and confirmed samples are in `src/i18n/answers.json`. Remove an entry to
   bring the tag back. To get rid of a tag for good, delete it from `src/i18n/notes.json`.
 - Try it on your computer with `npm run editor`, then open http://localhost:4400. The passcode

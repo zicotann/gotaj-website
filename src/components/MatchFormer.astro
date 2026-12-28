@@ -48,7 +48,7 @@ const t = text.formers.match;
   .match__text {
     margin-top: 18px;
     max-width: 50ch;
-    font-size: 13px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
@@ -71,25 +71,25 @@ const t = text.formers.match;
     display: flex;
     gap: 18px;
     padding: 16px 18px;
-    font-size: 12.5px;
+    font-size: var(--text-body);
     color: var(--ink-soft);
   }
 
   .match__n {
     font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--orange);
+    font-size: var(--text-label);
+    color: var(--orange-600);
   }
 
   .match__tolerance {
     margin-top: 16px;
     padding: 18px;
-    font-size: 11.5px;
+    font-size: var(--text-body);
     color: var(--muted);
   }
 
   .match__tolerance-title {
-    font-size: 14px;
+    font-size: 1.1rem;
     margin-bottom: 6px;
   }
 
