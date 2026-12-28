@@ -1,19 +1,22 @@
 ---
-import ImagePlaceholder from './ImagePlaceholder.astro';
-
+import { getCases } from '../data/cases';
 import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
 const { path, text } = useI18n(Astro.url);
-const { menu, links, greenFormers, dippedCoating, future } = text.innovations;
-const cases = text.results.cases;
+const { menu, links, greenFormers, dippedCoating, crackle, fir } = text.innovations;
 
 const sections = [
   { id: 'green-formers', label: menu.greenFormers },
   { id: 'dipped-coating', label: menu.dippedCoating },
-  { id: 'future-innovations', label: menu.future },
+  { id: 'crackle-texture', label: menu.crackle },
+  { id: 'fir-former', label: menu.fir },
 ];
+
+// cases where the Green Former showed the problem, with a photo of it
+const shown = ['diluted-cleaning-agent', 'worn-cleaning-brushes', 'chemical-dosage-by-size'];
+const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
 ---
 
 <section class="inno section">
@@ -27,64 +30,80 @@ const sections = [
     <div class="inno__panels">
       <article class="panel" id="green-formers">
         <h2 class="h2 panel__title"><Rich text={greenFormers.title} /></h2>
-        <p class="panel__lede">
-          {greenFormers.intro}
-        </p>
+        <p class="panel__lede">{greenFormers.intro}</p>
 
         <div class="panel__pair">
           <div class="shot">
-            <ImagePlaceholder note={greenFormers.white.photo} />
+            <img class="photo photo--square" src="/images/innovations/line-white.webp" alt={greenFormers.white.photo} width="368" height="368" loading="lazy" />
             <h3 class="panel__h4">{greenFormers.white.title}</h3>
             <p class="panel__text">{greenFormers.white.text}</p>
           </div>
           <div class="shot">
-            <ImagePlaceholder note={greenFormers.green.photo} />
+            <img class="photo photo--square" src="/images/innovations/line-green.webp" alt={greenFormers.green.photo} width="368" height="368" loading="lazy" />
             <h3 class="panel__h4">{greenFormers.green.title}</h3>
             <p class="panel__text">{greenFormers.green.text}</p>
           </div>
         </div>
+        <p class="panel__note">{greenFormers.pairNote}</p>
 
-        <div class="panel__split">
-          <div>
-            <h3 class="panel__h3">{greenFormers.why.title}</h3>
-            <p class="panel__text">
-              {greenFormers.why.text}
-            </p>
-            <p class="panel__note">{greenFormers.why.note} <Note id="innovations.trialPhotos" /></p>
-          </div>
-          <div class="callout">
-            <h3 class="panel__h3">{greenFormers.chemicals.title}</h3>
-            <p class="panel__text">
-              <Rich text={greenFormers.chemicals.text} />
-            </p>
-            <p class="panel__text callout__foot">
-              <Rich text={greenFormers.chemicals.summary} />
-            </p>
+        <div class="panel__film">
+          <figure class="film">
+            <video class="photo" src="/videos/green-former-line.mp4" poster="/images/innovations/line-poster.webp" width="368" height="654" aria-label={greenFormers.video.label} controls muted playsinline preload="none"></video>
+            <figcaption class="panel__note">{greenFormers.video.caption}</figcaption>
+          </figure>
+          <div class="panel__stack">
+            <div>
+              <h3 class="panel__h3">{greenFormers.why.title}</h3>
+              <p class="panel__text">{greenFormers.why.text}</p>
+            </div>
+            <div class="callout">
+              <h3 class="panel__h3">{greenFormers.chemicals.title}</h3>
+              <p class="panel__text">
+                <Rich text={greenFormers.chemicals.text} />
+              </p>
+              <p class="panel__text callout__foot">
+                <Rich text={greenFormers.chemicals.summary} />
+              </p>
+              <p class="panel__text">
+                <a href={path('/results/longer-cleaning-agent-life')}>{links.relatedCase}</a>
+              </p>
+            </div>
           </div>
         </div>
 
+        <h3 class="panel__h3 seen__title">{greenFormers.cases.title}</h3>
+        <ul class="seen">
+          {cases.map((c) => (
+            <li>
+              <a href={c.href}>
+                <img class="photo" src={c.image} alt={c.photo ?? ''} width="400" height="300" loading="lazy" />
+                <span>{c.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
         <ul class="panel__links">
-          <li><a href={path('/results/longer-cleaning-agent-life')}>{cases['longer-cleaning-agent-life'].title}</a> {links.relatedCase}</li>
           <li><a href={path('/results')}>{links.allCases}</a></li>
         </ul>
       </article>
 
       <article class="panel" id="dipped-coating">
         <h2 class="h2 panel__title"><Rich text={dippedCoating.title} /></h2>
-        <p class="panel__lede">
-          {dippedCoating.intro}
-        </p>
+        <p class="panel__lede">{dippedCoating.intro}</p>
 
         <div class="panel__pair">
           <div class="stat">
+            <img class="photo stat__photo" src="/images/innovations/coating-sprayed.webp" alt={dippedCoating.standard.photo} width="560" height="419" loading="lazy" />
             <h3 class="mono-label">{dippedCoating.standard.title}</h3>
-            <p class="stat__value"><span data-count="14">14</span>–<span data-count="19">19</span> <span class="stat__unit">{dippedCoating.unit}</span> <Note id="innovations.standardMicrons" /></p>
+            <p class="stat__value"><span data-count="14">14</span>–<span data-count="19">19</span> <span class="stat__unit">{dippedCoating.unit}</span></p>
             <div class="stat__bar"><span style="width:28%"></span></div>
             <p class="panel__text">{dippedCoating.standard.text}</p>
           </div>
           <div class="stat stat--hl">
+            <img class="photo stat__photo" src="/images/innovations/coating-dipped.webp" alt={dippedCoating.gotaj.photo} width="350" height="262" loading="lazy" />
             <h3 class="mono-label">{dippedCoating.gotaj.title}</h3>
-            <p class="stat__value">~<span data-count="63">63</span> <span class="stat__unit">{dippedCoating.unit}</span> <Note id="innovations.gotajMicrons" /></p>
+            <p class="stat__value"><span data-count="63">63</span> <span class="stat__unit">{dippedCoating.unit}</span></p>
             <div class="stat__bar"><span style="width:100%"></span></div>
             <p class="panel__text">{dippedCoating.gotaj.text}</p>
           </div>
@@ -94,41 +113,68 @@ const sections = [
         </p>
 
         <div class="panel__split">
-          <ImagePlaceholder note={dippedCoating.photo} ratio="8 / 5" />
+          <div>
+            <h3 class="panel__h3">{dippedCoating.why.title}</h3>
+            <ul class="ticks">
+              <li><Rich text={dippedCoating.why.wear} /></li>
+              <li><Rich text={dippedCoating.why.even} /></li>
+              <li><Rich text={dippedCoating.why.colour} /></li>
+            </ul>
+          </div>
           <div>
             <h3 class="panel__h3">{dippedCoating.checks.title}</h3>
             <ul class="ticks">
               <li><Rich text={dippedCoating.checks.evenness} /></li>
-              <li><Rich text={dippedCoating.checks.thickness} /> <Note id="innovations.coatingThickness" /></li>
+              <li><Rich text={dippedCoating.checks.thickness} /></li>
               <li><Rich text={dippedCoating.checks.trial} tags={{ link: { href: '#request' } }} /></li>
             </ul>
           </div>
         </div>
-
-        <ul class="panel__links">
-          <li><a href={path('/results')}>{links.allCases}</a></li>
-        </ul>
       </article>
 
-      <article class="panel" id="future-innovations">
-        <h2 class="h2 panel__title">{future.title}</h2>
-        <p class="panel__lede">
-          {future.intro} <Note id="innovations.upcoming" />
-        </p>
+      <article class="panel" id="crackle-texture">
+        <h2 class="h2 panel__title"><Rich text={crackle.title} /></h2>
+        <p class="panel__lede">{crackle.intro}</p>
 
-        <div class="future">
-          <h3 class="panel__h3">{future.example.title} <Note id="innovations.example" /></h3>
-          <div class="panel__split">
-            <ImagePlaceholder note={future.example.photo} ratio="8 / 5" />
+        <div class="panel__pair">
+          <img class="photo photo--tall" src="/images/innovations/crackle-former.webp" alt={crackle.former} width="649" height="863" loading="lazy" />
+          <img class="photo photo--tall" src="/images/innovations/crackle-close.webp" alt={crackle.close} width="672" height="840" loading="lazy" />
+        </div>
+
+        <div class="panel__split">
+          <div>
+            <h3 class="panel__h3">{crackle.benefits.title}</h3>
+            <ul class="ticks">
+              <li><Rich text={crackle.benefits.grip} /></li>
+              <li><Rich text={crackle.benefits.coverage} /></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="panel__h3">{crackle.compare.title}</h3>
+            <p class="panel__text">{crackle.compare.text}</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" id="fir-former">
+        <h2 class="h2 panel__title"><Rich text={fir.title} /></h2>
+        <p class="panel__lede">{fir.intro}</p>
+
+        <div class="panel__film">
+          <figure class="film">
+            <video class="photo" src="/videos/fir-former.mp4" poster="/images/innovations/fir-poster.webp" width="480" height="848" aria-label={fir.video.label} controls muted playsinline preload="none"></video>
+            <figcaption class="panel__note">{fir.video.caption}</figcaption>
+          </figure>
+          <div class="panel__stack">
             <div>
+              <h3 class="panel__h3">{fir.problem.title}</h3>
+              <p class="panel__text">{fir.problem.text}</p>
+            </div>
+            <div>
+              <h3 class="panel__h3">{fir.offer.title}</h3>
               <p class="panel__text">
-                {future.example.text} <Note id="innovations.exampleDetails" />
+                <Rich text={fir.offer.text} tags={{ link: { href: '#request' } }} /> <Note id="innovations.firResults" />
               </p>
-              <ul class="dashes">
-                <li>{future.example.improves}</li>
-                <li>{future.example.measured} <Note id="innovations.exampleMeasured" /></li>
-                <li>{future.example.related}</li>
-              </ul>
             </div>
           </div>
         </div>
@@ -276,6 +322,62 @@ const sections = [
     border-radius: var(--radius);
   }
 
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .photo--square { aspect-ratio: 1; }
+  .photo--tall { aspect-ratio: 4 / 5; object-position: top; }
+
+  /* Upright clip beside the text */
+  .panel__film {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    margin-top: 36px;
+  }
+
+  .film { margin: 0; }
+
+  .film video {
+    aspect-ratio: 9 / 16;
+    background: var(--ink);
+  }
+
+  .panel__stack {
+    display: grid;
+    gap: 28px;
+  }
+
+  /* Case studies with a photo */
+  .seen__title { margin-top: 40px; }
+
+  .seen {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .seen .photo { aspect-ratio: 4 / 3; }
+
+  .seen span {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .seen a:hover span { color: var(--orange-600); text-decoration: underline; text-underline-offset: 2px; }
+
   .callout {
     padding: 22px;
     background: var(--green-050);
@@ -301,6 +403,8 @@ const sections = [
     border-color: #e7b8a5;
     box-shadow: 0 0 0 1px #f1d2c4;
   }
+
+  .stat__photo { aspect-ratio: 4 / 3; margin-bottom: 18px; }
 
   .stat h3 { line-height: 1.6; font-variation-settings: normal; }
 
@@ -340,7 +444,6 @@ const sections = [
 
   /* Lists */
   .ticks,
-  .dashes,
   .panel__links {
     list-style: none;
     margin: 14px 0 0;
@@ -353,8 +456,7 @@ const sections = [
 
   .ticks :global(strong) { color: var(--ink); }
 
-  .ticks li,
-  .dashes li {
+  .ticks li {
     position: relative;
     padding-left: 22px;
   }
@@ -371,18 +473,6 @@ const sections = [
     transform: rotate(45deg);
   }
 
-  .dashes li { color: var(--ink-soft); }
-
-  .dashes li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 8px;
-    height: 1.5px;
-    background: var(--orange);
-  }
-
   .panel__links {
     margin-top: 32px;
     padding-top: 22px;
@@ -390,6 +480,7 @@ const sections = [
   }
 
   .ticks :global(a),
+  .panel__text :global(a),
   .panel__links a {
     color: var(--orange);
     text-decoration: underline;
@@ -399,16 +490,8 @@ const sections = [
   .panel__links a { font-weight: 600; }
 
   .ticks :global(a:hover),
+  .panel__text :global(a:hover),
   .panel__links a:hover { color: var(--orange-600); }
-
-  .future {
-    margin-top: 28px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
-  }
-
-  .future .panel__split { margin-top: 18px; }
-  .future .panel__text { margin-top: 0; }
 
   @media (max-width: 960px) {
     .inno__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -427,7 +510,20 @@ const sections = [
     .panel { padding: 28px 20px; }
 
     .panel__pair,
-    .panel__split { grid-template-columns: minmax(0, 1fr); }
+    .panel__split,
+    .panel__film { grid-template-columns: minmax(0, 1fr); }
+
+    .film { max-width: 320px; }
+
+    .seen li a {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .seen { grid-template-columns: minmax(0, 1fr); }
+    .seen span { margin-top: 0; }
 
     .panel__split { gap: 24px; }
   }

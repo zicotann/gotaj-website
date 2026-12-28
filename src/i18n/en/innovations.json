@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Innovations: Green Formers and Dipped Coating — Gotaj",
-    "description": "Green Formers make leftover residue easier to see during cleaning. Dipped Coating leaves a thicker, more even layer on the former."
+    "title": "Innovations: Green Formers, Dipped Coating and more — Gotaj",
+    "description": "See residue on Green Formers, compare dipped and spray-on coating under a microscope, and explore our Crackle texture and FIR Former."
   },
   "hero": {
     "title": "We improve<br/>what matters.",
@@ -11,7 +11,8 @@
     "label": "Innovations on this page",
     "greenFormers": "Green Formers",
     "dippedCoating": "Dipped Coating",
-    "future": "Future innovations"
+    "crackle": "Crackle texture",
+    "fir": "FIR Former"
   },
   "links": {
     "relatedCase": "Related case study",
@@ -22,62 +23,95 @@
     "intro": "Green Formers are ceramic formers coloured green so leftover production residue is easier to see during the cleaning.",
     "white": {
       "title": "White former",
-      "text": "Leftover dip material blends into the white surface. Cleaning can look complete when it is not.",
-      "photo": "White former after cleaning, residue hard to see"
+      "text": "The residue cannot be seen. Cleaning can look complete when it is not.",
+      "photo": "White former on a client's line, looking clean"
     },
     "green": {
       "title": "Green former",
-      "text": "Residue stands out on green. That makes the former easier to inspect during cleaning.",
-      "photo": "Green former after cleaning, residue visible"
+      "text": "White residue stands out on the palm, so your team can act on it early.",
+      "photo": "Green former on the same line, with white residue visible across the palm"
     },
     "why": {
       "title": "Why a colour works",
-      "text": "A coloured former is only useful if the coating is even enough to read. Dipping gives the surface that evenness, so the colour helps you inspect the former.",
-      "note": "Photos and video to be added."
+      "text": "Coagulant and slurry residue is white, so it is hard to see on a white former. On green, the contrast shows it."
     },
     "chemicals": {
       "title": "Fewer chemical changes",
       "text": "Because residue shows on a Green Former, one client could see how long its cleaning agent stayed effective. It went from changing the agent every 48 hours to every 13 days, 11 extra days per cycle.",
       "summary": "<strong>What it shows:</strong> you can monitor the cleaning bath and make it last longer. Savings depend on your line."
+    },
+    "pairNote": "Both formers were filmed on the same client line.",
+    "video": {
+      "label": "Video of green and white formers on a client's line",
+      "caption": "Client line: green formers first, then white."
+    },
+    "cases": {
+      "title": "Seen on real lines"
     }
   },
   "dippedCoating": {
     "title": "<accent>Dipped</accent> Coating",
-    "intro": "Dipped Coating is built by dipping the former in one even layer, leaving a thicker coating with more material to wear through.",
+    "intro": "We dip, where others typically spray. Dipping covers the whole former in one even layer, about 3 times thicker.",
     "unit": "microns",
     "standard": {
-      "title": "Standard Spray On Coating",
-      "text": "A thinner coating leaves less material to wear through."
+      "title": "Spray-on coating",
+      "text": "Thin and uneven: measured from 14.81 to 19.44 microns on one sample.",
+      "photo": "Microscope view of a spray-on coating, a thin and uneven layer"
     },
     "gotaj": {
-      "title": "Gotaj dip",
-      "text": "A thicker, more even coating."
+      "title": "Gotaj dipped coating",
+      "text": "Thick and even: measured at 63 microns on a Green Former.",
+      "photo": "Microscope view of Gotaj's dipped coating, a thick, even green layer"
     },
-    "note": "A micron is one thousandth of a millimetre. Illustrative comparison.",
-    "photo": "Former being dipped, showing coating evenness",
+    "note": "A micron is one thousandth of a millimetre. The two photos may not be at the same magnification, so compare the figures.",
     "checks": {
       "title": "What to check",
       "evenness": "<strong>Evenness:</strong> compare the coating across the former, not at one point.",
       "thickness": "<strong>Thickness:</strong> ask for the measured figures for your former.",
       "trial": "<strong>Trial:</strong> <link>ask about a trial on one line</link>."
+    },
+    "why": {
+      "title": "Why it matters",
+      "wear": "<strong>Lasts longer:</strong> there is more coating to wear through.",
+      "even": "<strong>More consistent gloves:</strong> an even surface helps reduce glove defects.",
+      "colour": "<strong>Makes colour possible:</strong> an even coat lets you read residue across the whole former."
     }
   },
-  "future": {
-    "title": "Future innovations",
-    "intro": "Each new innovation gets its own section and its own shared link when it is confirmed.",
-    "example": {
-      "title": "Future innovation example",
-      "text": "Placeholder for the next innovation.",
-      "photo": "Future innovation, to be confirmed",
-      "improves": "What it improves on the line",
-      "measured": "How it was measured",
-      "related": "Related case study, when there is one"
+  "crackle": {
+    "title": "<accent>Crackle</accent> texture",
+    "intro": "A raised, crackled pattern developed by Gotaj to give gloves a better grip.",
+    "former": "White former covered in the Crackle texture, from fingertips to palm",
+    "close": "Close-up of the raised Crackle texture",
+    "benefits": {
+      "title": "What it does",
+      "grip": "<strong>Better grip:</strong> the pattern is more pronounced on the finished glove.",
+      "coverage": "<strong>Full coverage:</strong> the texture runs across the whole hand, fingers included."
+    },
+    "compare": {
+      "title": "How it differs",
+      "text": "It is an alternative to diamond, fish scale, sandblasted and spray-on textures."
+    }
+  },
+  "fir": {
+    "title": "<accent>FIR</accent> Former",
+    "intro": "A Far Infrared (FIR) Former, developed to tackle gel, latex and nitrile slip.",
+    "video": {
+      "label": "Video of an ion tester held against an FIR Former",
+      "caption": "An ion tester held against an FIR Former."
+    },
+    "problem": {
+      "title": "The problem: slip",
+      "text": "When a line runs faster, gel, latex or nitrile can slip on the former. That affects the quality of the glove."
+    },
+    "offer": {
+      "title": "Test it with us",
+      "text": "The FIR Former is available now. <link>Ask about a trial</link> and we will check the result together on your line."
     }
   },
   "trial": {
     "eyebrow": "Start small",
     "title": "Ask about <accent>a trial.</accent>",
-    "text": "Try Green Formers or Dipped Coating on a single line first. A drawing, a photo or a sample former is enough to start.",
+    "text": "Try one of our innovations on a single line first. A drawing, a photo or a sample former is enough to start.",
     "points": [
       {
         "lead": "Send what you have:",
