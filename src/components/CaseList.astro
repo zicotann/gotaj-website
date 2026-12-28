@@ -55,24 +55,20 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
     <ul class="cases__list" data-list>
       {cases.map((c) => (
         <li class="case-row" data-topic={c.topic} data-title={c.title}>
-          <div class="case-row__img"><ImagePlaceholder note={c.photo} ratio="16 / 10" /></div>
+          <div class="case-row__img">{c.image ? <img class="case-row__photo" src={c.image} alt="" loading="lazy" /> : <ImagePlaceholder note={c.title} ratio="16 / 10" />}</div>
           <div class="case-row__meta">
             <span class="case-row__topic">{t.topics[c.topic]}</span>
             {c.date ? <span class="case-row__date">{c.date}</span> : <Note id={`results.cases.${c.slug}.date`} answerClass="case-row__date" />}
           </div>
           <div class="case-row__body">
             <h2 class="case-row__title">
-              <a href={c.href}>{c.title}</a> <Note id={`results.cases.${c.slug}.story`} />
+              <a href={c.href}>{c.title}</a>
             </h2>
-            <p class="case-row__text">{c.card.changed} {c.card.result}</p>
+            <p class="case-row__text">{c.summary}</p>
           </div>
         </li>
       ))}
     </ul>
-
-    <p class="cases__note">
-      {t.note} <Note id="results.clients" />
-    </p>
   </div>
 </section>
 
@@ -220,6 +216,14 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
 
   .case-row__img { display: none; }
 
+  .case-row__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
   .case-row__meta {
     display: flex;
     flex-direction: column;
@@ -283,12 +287,6 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
 
   .is-grid .case-row__title { font-size: 1.25rem; }
   .is-grid .case-row__text { margin-top: 10px; font-size: 13px; }
-
-  .cases__note {
-    margin-top: 28px;
-    font-size: 11.5px;
-    color: var(--muted);
-  }
 
   @media (max-width: 900px) {
     .cases { padding: 112px 0 16px; }

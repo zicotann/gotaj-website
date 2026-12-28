@@ -1,7 +1,6 @@
 {
   "home": {
-    "coatingFigures": "sample",
-    "chemicalChanges": "sample"
+    "coatingFigures": "sample"
   },
   "about": {
     "companyFacts": "sample",
@@ -82,9 +81,6 @@
   },
   "innovations": {
     "trialPhotos": "gap: trial photos and video",
-    "chemicals": "sample",
-    "chemicalDays": "sample",
-    "chemicalClient": "gap: to be confirmed",
     "standardMicrons": "sample",
     "gotajMicrons": "sample",
     "coatingReport": "gap: measured coating report",
@@ -95,72 +91,24 @@
     "exampleMeasured": "gap"
   },
   "results": {
-    "clients": "gap: to be confirmed",
-    "permission": "gap: publish permission and approved case data",
-    "facts": "sample",
     "cases": {
-      "residue-hard-to-see": {
-        "story": "sample",
-        "date": "gap: date",
-        "problem": "sample",
-        "client": "gap: to be confirmed",
-        "finding": "sample",
-        "finding1": "sample",
-        "findingMedia": "gap: photos and cleaning notes",
-        "change": "sample",
-        "change3": "sample",
-        "approvalSheet": "gap: sample approval sheet and former photo",
-        "result": "sample",
-        "before": "sample",
-        "after": "sample",
-        "measured": "sample",
-        "period": "sample",
-        "gloveTypes": "sample",
-        "evidence": "gap: approved photos, checklist and exact dates"
+      "diluted-cleaning-agent": {
+        "date": "gap: date"
       },
-      "coating-wear": {
-        "story": "sample",
-        "date": "gap: date",
-        "problem": "sample",
-        "client": "gap: to be confirmed",
-        "finding": "sample",
-        "finding1": "sample",
-        "finding2": "sample",
-        "finding3": "sample",
-        "findingMedia": "gap: photos and coating measurements",
-        "change": "sample",
-        "change1": "sample",
-        "change2": "sample",
-        "change3": "sample",
-        "approvalSheet": "gap: sample approval sheet and former photo",
-        "result": "sample",
-        "before": "sample",
-        "after": "sample",
-        "measured": "gap: method and measured figures",
-        "period": "gap: dates and length of trial",
-        "evidence": "gap: approved photos, checklist and exact dates"
+      "worn-cleaning-brushes": {
+        "date": "gap: date"
       },
-      "uneven-release": {
-        "story": "sample",
-        "date": "gap: date",
-        "problem": "sample",
-        "client": "gap: to be confirmed",
-        "finding": "sample",
-        "finding1": "sample",
-        "finding2": "sample",
-        "finding3": "sample",
-        "findingMedia": "gap: photos and holder measurements",
-        "change": "sample",
-        "change1": "sample",
-        "change2": "sample",
-        "change3": "sample",
-        "approvalSheet": "gap: sample approval sheet and former photo",
-        "result": "sample",
-        "before": "sample",
-        "after": "sample",
-        "measured": "gap: method and approved photos",
-        "period": "gap: dates and length of trial",
-        "evidence": "gap: approved photos, checklist and exact dates"
+      "anti-stick-agent-residue": {
+        "date": "gap: date"
+      },
+      "chemical-dosage-by-size": {
+        "date": "gap: date"
+      },
+      "longer-cleaning-agent-life": {
+        "date": "gap: date"
+      },
+      "locally-mixed-chemicals": {
+        "date": "gap: date"
       }
     }
   }

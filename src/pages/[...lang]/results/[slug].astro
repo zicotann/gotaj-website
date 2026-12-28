@@ -2,7 +2,6 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Navbar from '../../../components/Navbar.astro';
 import PageHero from '../../../components/PageHero.astro';
-import Rich from '../../../components/Rich.astro';
 import CaseStudy from '../../../components/CaseStudy.astro';
 import ProblemCta from '../../../components/ProblemCta.astro';
 import CrossSell from '../../../components/CrossSell.astro';
@@ -11,7 +10,6 @@ import Cart from '../../../components/Cart.astro';
 import { caseSlugs, getCases } from '../../../data/cases';
 import { languagePaths, useI18n } from '../../../i18n';
 import { fill } from '../../../i18n/format';
-import { isAnswered } from '../../../i18n/notes';
 
 export function getStaticPaths() {
   return languagePaths().flatMap(({ params }) => caseSlugs.map((slug) => ({ params: { ...params, slug } })));
@@ -22,13 +20,13 @@ const t = text.results.study;
 const study = getCases(text, path).find((c) => c.slug === Astro.params.slug)!;
 ---
 
-<BaseLayout title={fill(t.metaTitle, { title: study.title })} description={`${study.card.problem} ${study.card.changed}`}>
+<BaseLayout title={fill(t.metaTitle, { title: study.title })} description={study.summary}>
   <Navbar />
   <main>
     <PageHero crumb={study.title} parent={{ label: text.results.list.crumb, href: path('/results') }} eyebrow={t.eyebrow} compact story>
       <Fragment slot="title">{study.title}</Fragment>
       <p class="case-lede">
-        {study.intro} {!isAnswered('results.facts') && <Rich text={t.draft} />}
+        {study.summary}
       </p>
       <a href={path('/results')} class="btn btn--outline btn--sm case-back">{t.back}</a>
     </PageHero>
