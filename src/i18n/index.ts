@@ -11,7 +11,7 @@ import formers from './en/formers.json';
 import home from './en/home.json';
 import innovations from './en/innovations.json';
 import results from './en/results.json';
-import { onFill } from './format';
+import { onFill, pageHref } from './format';
 
 const base = { about, common, contact, formers, home, innovations, results };
 export type Text = typeof base;
@@ -61,7 +61,7 @@ export function useI18n(url: URL) {
     page,
     text: texts[language],
     /** Link to a page in the current language: path('/formers#match') */
-    path: (href: string) => (href === '/' ? prefix || '/' : `${prefix}${href}`),
+    path: (href: string) => pageHref(href, prefix),
   };
 }
 
