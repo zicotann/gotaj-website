@@ -6,7 +6,7 @@
   "hero": {
     "title": "Made to your<br/>specification.",
     "intro": "We make formers for surgical, examination, industrial, household and PVC / vinyl gloves, and review custom shapes from a drawing or sample.",
-    "button": "See the glove types"
+    "button": "See the formers"
   },
   "range": {
     "eyebrow": "Our ceramic range",
@@ -32,7 +32,6 @@
     "added": "Added ✓",
     "specifications": "Specifications",
     "askSpecifications": "Ask for specs",
-    "downloadSpecs": "Download spec sheet: {name} (PDF)",
     "height": "Height",
     "coating": "Surface coating",
     "texture": "Texture",
@@ -123,66 +122,6 @@
     "bar": {
       "text": "General glove formers are glazed, matte glazed or unglazed, with sand blast, spray-on or pattern texture. Niche shapes are made to a drawing or sample.",
       "basket": "View quote basket"
-    }
-  },
-  "gloveTypes": {
-    "eyebrow": "Glove types",
-    "title": "A former for <accent>each glove.</accent>",
-    "items": {
-      "surgical": {
-        "title": "Surgical glove former",
-        "text": "Glazed, matte glazed or unglazed formers for surgical gloves, made to the glove shape and your holder.",
-        "points": [
-          "Glazed, matte glazed or unglazed finish",
-          "Sand blast, spray-on or pattern texture",
-          "Hand-specific, either smooth or palm textured",
-          "Length and shape to your glove spec"
-        ]
-      },
-      "examination": {
-        "title": "Examination glove former",
-        "text": "Formers for examination, industrial and general hand gloves, in the finish your line needs.",
-        "points": [
-          "Glazed, matte glazed or unglazed",
-          "Sand blast, spray-on or pattern texture",
-          "Ambidextrous",
-          "Length and shape to your glove spec"
-        ]
-      },
-      "industrial": {
-        "title": "Industrial / Electrician former",
-        "text": "Ambidextrous or hand-specific formers for industrial chemical-resistant gloves, a form of personal protective equipment (PPE), or gloves for electrical resistance.",
-        "points": [
-          "Glazed, matte glazed or unglazed",
-          "Sand blast, spray-on or pattern texture",
-          "Ambidextrous or hand-specific",
-          "Length cut for the task"
-        ]
-      },
-      "household": {
-        "title": "House and PVC / vinyl former",
-        "text": "Formers for household gloves and for food and beverage industry gloves, in the finish your line needs.",
-        "points": [
-          "Glazed, matte glazed or unglazed",
-          "Sand blast, spray-on or pattern texture",
-          "White, green or custom colour",
-          "Length and shape to your glove spec"
-        ]
-      },
-      "custom": {
-        "title": "Custom shapes",
-        "text": "Rubber footwear, cattle hoof protectors, miniatures, or a shape or texture not listed here. Send a drawing or a sample and we will review it.",
-        "points": [
-          "Rubber footwear for hiking, trekking, water sports or any adventure activity on rough terrain",
-          "Cattle hoof protectors or shoes, which protect the hoof and contribute to the treatment of lameness (laminitis)",
-          "Mini ceramic hands, as souvenirs or decorations",
-          "Customized examination formers, such as the one we donated so gloves could be made for a doctor with a deformed hand",
-          "Unique textures that improve the grip of the glove, beyond spray-on and sand blast",
-          "Shape taken from your drawing or sample",
-          "Finish and texture to suit the job",
-          "Quantity and target date"
-        ]
-      }
     }
   },
   "custom": {

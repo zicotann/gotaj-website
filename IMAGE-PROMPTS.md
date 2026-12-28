@@ -80,8 +80,7 @@ Check these against a real Gotaj former before publishing, especially the coatin
 ## 3. Product cards (range grid)
 
 No prompts needed: the cards use Gotaj's own product photos from gotajceramics.com, saved as
-`former-*.webp` (800 × 800 px, transparent background). `former-custom.jpg` is the one file still
-missing. It is for "Custom shapes" under the glove types, which shows a drawing until it exists.
+`former-*.webp` (800 × 800 px, transparent background).
 
 ---
 

@@ -90,14 +90,9 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     {groups.map((group) => (
       <div class="range__grid" data-panel={group.key} hidden={group.key !== 'general'}>
         {group.items.map((f) => (
-          <article class="card" data-name={`${f.name} ${f.text} ${f.use}`.toLowerCase()}>
+          <article class="card" id={`former-${f.id}`} data-name={`${f.name} ${f.text} ${f.use}`.toLowerCase()}>
             <div class="card__img">
               <FormerImage file={f.img} alt={f.name} fallbackClass="card__glove" />
-              {hasSpecs(f.id) && (
-                <a href={specs[f.id].pdf} download class="card__download" aria-label={fill(t.downloadSpecs, { name: f.name })} title={fill(t.downloadSpecs, { name: f.name })}>
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
-                </a>
-              )}
             </div>
             <div class="card__body">
               <h3 class="card__name">{f.name}</h3>
@@ -109,7 +104,7 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
                 <button type="button" class="btn btn--primary btn--sm" data-add-to-basket data-id={f.id} data-added={t.added}>{t.add}</button>
                 {hasSpecs(f.id)
                   ? <button type="button" class="btn btn--outline btn--sm" aria-haspopup="dialog" data-specs={`specs-${f.id}`}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6" /></svg>{t.specifications}</button>
-                  : <a href="#request" class="btn btn--outline btn--sm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M10 9.6a2.1 2.1 0 1 1 3 1.9c-.7.4-1 .8-1 1.5M12 15.6v.01" /></svg>{t.askSpecifications}</a>}
+                  : <a href="#request" class="btn btn--outline btn--sm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" /></svg>{t.askSpecifications}</a>}
               </div>
             </div>
           </article>
@@ -280,6 +275,7 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-sm);
+    scroll-margin-top: 100px; /* sticky nav */
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -300,28 +296,6 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
   .card:nth-child(3n) .card__img { background-position: 100% 10%; }
 
   .card__img :global(.former-photo) { filter: drop-shadow(0 10px 16px rgba(35, 26, 21, 0.32)); }
-
-  .card__download {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--orange-fill);
-    color: #fff;
-    box-shadow: var(--shadow-sm);
-    transition: background-color 0.18s ease;
-  }
-
-  .card__download:hover { background: var(--orange-600); }
-
-  .card__download:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
-  }
 
   .card__img :global(.card__glove) {
     position: absolute;

@@ -4,7 +4,6 @@ import Navbar from '../../components/Navbar.astro';
 import PageHero from '../../components/PageHero.astro';
 import Rich from '../../components/Rich.astro';
 import Range from '../../components/Range.astro';
-import GloveTypes from '../../components/GloveTypes.astro';
 import CustomCta from '../../components/CustomCta.astro';
 import Choices from '../../components/Choices.astro';
 import MatchFormer from '../../components/MatchFormer.astro';
@@ -33,13 +32,12 @@ const t = text.formers;
       </p>
       <div class="formers-actions">
         <a href="#request" class="btn btn--primary">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
-        <a href="#glove-types" class="btn btn--outline">{t.hero.button}</a>
+        <a href="#product-lines" class="btn btn--outline">{t.hero.button}</a>
       </div>
     </PageHero>
 
     <Range tone="warm" bar={false} />
 
-    <GloveTypes />
     <CustomCta />
     <Choices />
     <MatchFormer />
