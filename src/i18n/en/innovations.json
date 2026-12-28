@@ -9,6 +9,8 @@
   },
   "menu": {
     "label": "Innovations on this page",
+    "previous": "Scroll menu left",
+    "next": "Scroll menu right",
     "greenFormers": "Green Formers",
     "dippedCoating": "Dipped Coating",
     "crackle": "Crackle texture",
