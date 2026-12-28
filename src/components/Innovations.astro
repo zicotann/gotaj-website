@@ -21,11 +21,19 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
 
 <section class="inno section">
   <div class="container inno__grid">
-    <nav class="inno__nav" aria-label={menu.label} data-spy>
-      {sections.map((s, i) => (
-        <a href={`#${s.id}`} aria-current={i === 0 ? 'true' : undefined}>{s.label}</a>
-      ))}
-    </nav>
+    <div class="inno__nav" data-tabs>
+      <button type="button" class="inno__arrow" aria-label={menu.previous} data-dir="-1" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <nav class="inno__links" aria-label={menu.label} data-spy>
+        {sections.map((s, i) => (
+          <a href={`#${s.id}`} aria-current={i === 0 ? 'true' : undefined}>{s.label}</a>
+        ))}
+      </nav>
+      <button type="button" class="inno__arrow" aria-label={menu.next} data-dir="1" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
 
     <div class="inno__panels">
       <article class="panel" id="green-formers">
@@ -188,10 +196,38 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy] a')];
   const panels = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
 
+  // small screens: the menu is one row that scrolls sideways, with an arrow at each end
+  const row = document.querySelector<HTMLElement>('[data-spy]')!;
+  const arrows = [...document.querySelectorAll<HTMLButtonElement>('[data-tabs] [data-dir]')];
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  const updateArrows = () => {
+    // measured on the whole bar, so showing the arrows cannot change the answer; 12 is the row's side padding
+    const content = links[links.length - 1].getBoundingClientRect().right - links[0].getBoundingClientRect().left;
+    const fits = getComputedStyle(row).display !== 'flex' || content + 12 <= row.parentElement!.clientWidth;
+    const end = row.scrollWidth - row.clientWidth;
+    arrows.forEach((b) => {
+      b.hidden = fits;
+      b.disabled = b.dataset.dir === '1' ? row.scrollLeft >= end - 1 : row.scrollLeft <= 1;
+    });
+  };
+
+  arrows.forEach((b) =>
+    b.addEventListener('click', () => {
+      row.scrollBy({ left: Number(b.dataset.dir) * row.clientWidth * 0.7, behavior });
+    }),
+  );
+  row.addEventListener('scroll', updateArrows, { passive: true });
+  // also runs once at the start, and again when the arrows appear or the screen turns
+  new ResizeObserver(updateArrows).observe(row);
+  document.fonts.ready.then(updateArrows);
+
+  let current = 0;
   let queued = false;
   const update = () => {
     queued = false;
-    const line = window.innerHeight * 0.35;
+    // never above where a menu jump lands, or short screens would mark the section before
+    const line = Math.max(window.innerHeight * 0.35, 170);
     let active = 0;
     panels.forEach((p, i) => {
       if (p.getBoundingClientRect().top <= line) active = i;
@@ -200,6 +236,13 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
       if (i === active) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    if (active !== current) {
+      current = active;
+      // keep the section being read in view; moves the row only, never the page
+      const a = links[active].getBoundingClientRect();
+      const box = row.getBoundingClientRect();
+      row.scrollBy({ left: a.left + a.width / 2 - (box.left + box.width / 2), behavior });
+    }
   };
   const queue = () => {
     if (queued) return;
@@ -229,13 +272,18 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   .inno__nav {
     position: sticky;
     top: 100px;
-    display: grid;
-    gap: 4px;
     padding: 12px;
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
+
+  .inno__links {
+    display: grid;
+    gap: 4px;
+  }
+
+  .inno__arrow { display: none; }
 
   .inno__nav a {
     padding: 10px 12px;
@@ -496,13 +544,57 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   @media (max-width: 960px) {
     .inno__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 
+    /* one row, edge to edge, stuck under the site header (76px + its border) */
     .inno__nav {
-      position: static;
+      top: 77px;
+      z-index: 10;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      min-width: 0;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0;
+      border-width: 1px 0;
+      border-radius: 0;
     }
 
-    .panel { scroll-margin-top: 68px; }
+    .inno__links {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      padding: 6px;
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .inno__links::-webkit-scrollbar { display: none; }
+
+    .inno__nav a {
+      flex: none;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    /* the row clips anything outside it, so the focus ring goes inside */
+    .inno__nav a:focus-visible { outline-offset: -2px; }
+
+    .inno__arrow:not([hidden]) {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      transition: color 0.18s ease;
+    }
+
+    .inno__arrow:disabled { color: var(--line); cursor: default; }
+
+    /* clear of the header and the stuck menu */
+    .panel { scroll-margin-top: 122px; }
   }
 
   @media (max-width: 720px) {
