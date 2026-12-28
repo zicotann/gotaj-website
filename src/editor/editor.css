@@ -13,17 +13,33 @@ edit-text[hidden], [data-note][hidden] { display: none !important; }
 #site-editor button { cursor: pointer; }
 #site-editor :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
-.ed-bar, .ed-status, .ed-open { position: fixed; left: 50%; bottom: 18px; z-index: 10000; transform: translateX(-50%); }
+.ed-bar, .ed-status, .ed-open, .ed-show { position: fixed; left: 50%; bottom: 18px; z-index: 10000; transform: translateX(-50%); }
 .ed-bar {
-  display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+  display: flex; align-items: center; gap: 6px; width: max-content; padding: 6px; border-radius: 999px;
   background: var(--darker); color: var(--on-dark) !important; box-shadow: 0 10px 34px rgba(34, 21, 15, 0.35); white-space: nowrap;
 }
 /* the panel has its own Save button */
-.has-panel .ed-bar { display: none; }
-.ed-modes { display: flex; padding: 3px; border-radius: 999px; background: rgba(243, 233, 223, 0.12); }
-.ed-modes button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--on-dark) !important; }
-.ed-modes button[aria-pressed='true'] { background: var(--paper); color: var(--ink) !important; font-weight: 600; }
+.has-panel .ed-bar, .has-panel .ed-show { display: none; }
+.ed-modes { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(243, 233, 223, 0.12); }
+.ed-modes button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 1.5px dashed transparent; border-radius: 999px; background: none; color: var(--on-dark) !important; }
+/* orange with a dashed edge, like the text it edits: clicks change the text. Grey: clicks just browse. */
+.ed-modes button[aria-pressed='true'] { border-color: var(--mode-edge); background: var(--mode); color: var(--mode-ink) !important; font-weight: 600; }
+#site-editor { --mode: #d6d1cb; --mode-ink: var(--ink); --mode-edge: transparent; }
+.site-editing #site-editor { --mode: rgb(240 83 45 / 50%); --mode-ink: #fff; --mode-edge: rgb(240 83 45); }
+.ed-row { display: flex; align-items: center; gap: 6px; }
+.ed-button.ed-save { display: grid; place-items: center; width: 42px; padding: 0; }
+.ed-save.is-saving .ed-icon { animation: ed-spin 0.8s linear infinite; }
+@keyframes ed-spin { to { transform: rotate(1turn); } }
+.ed-icon { display: inline-flex; flex: none; }
+.ed-minimize { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--on-dark) !important; }
+.ed-minimize:hover { background: rgba(243, 233, 223, 0.12); }
+.ed-show {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px dashed var(--mode-edge); border-radius: 999px;
+  background: linear-gradient(var(--mode), var(--mode)) var(--darker); color: var(--mode-ink) !important; font-weight: 600 !important; box-shadow: 0 8px 24px rgba(34, 21, 15, 0.3);
+}
+.ed-badge { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--darker); color: var(--on-dark); font-size: 13px; text-align: center; }
 .ed-count { min-height: 40px; padding: 0 12px; border: 0; background: none; color: var(--on-dark) !important; }
+.ed-count--hidden { text-decoration: underline dashed 1px; text-underline-offset: 4px; }
 .ed-count:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ed-status {
   bottom: 84px; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 10px 16px; border-radius: 10px;
@@ -76,10 +92,19 @@ edit-text[hidden], [data-note][hidden] { display: none !important; }
 .ed-gate form { display: grid; gap: 14px; }
 .ed-gate .ed-foot { padding: 8px 0 0; border: 0; }
 
-@media (max-width: 700px) {
-  .ed-bar { bottom: 10px; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; width: calc(100vw - 20px); border-radius: 26px; }
-  .ed-bar .ed-button--main { order: -1; }
-  .ed-modes { order: -2; }
-  .ed-panel, .ed-panel.is-left { top: auto; left: 0; right: 0; width: auto; max-height: 62vh; border-radius: 16px 16px 0 0; }
+/* where one row does not fit: modes and Save, then hidden text | unsaved count | minimize */
+@media (max-width: 780px) {
+  .ed-bar { bottom: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 2px 0; border-radius: 26px; }
+  .ed-row { grid-column: 1 / -1; }
+  .ed-bar > .ed-count { grid-area: 2 / 1; }
+  .ed-bar > .ed-count--unsaved { grid-area: 2 / 2; }
+  .ed-minimize { grid-area: 2 / 3; }
   .ed-status { bottom: 116px; }
+}
+@media (max-width: 360px) {
+  .ed-modes button { padding: 0 9px; }
+  .ed-count { padding: 0 6px; font-size: 14px !important; }
+}
+@media (max-width: 700px) {
+  .ed-panel, .ed-panel.is-left { top: auto; left: 0; right: 0; width: auto; max-height: 62vh; border-radius: 16px 16px 0 0; }
 }
