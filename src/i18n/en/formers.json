@@ -164,7 +164,7 @@
     "steps": [
       "Send a drawing as a PDF file, or a photo of your current former next to a ruler.",
       "We model the former to your spec and holder.",
-      "We confirm the dimensions before a sample is made."
+      "We confirm the tolerances before a sample is made."
     ],
     "tolerance": {
       "title": "Tolerance",
