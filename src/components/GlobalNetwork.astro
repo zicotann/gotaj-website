@@ -178,7 +178,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
       radial-gradient(45% 50% at 92% 8%, rgba(237, 164, 131, 0.07), transparent 70%),
       var(--darker);
     color: var(--on-dark);
-    padding-block: 96px;
+    padding-block: var(--section-space);
   }
 
   .net__stars {
@@ -271,7 +271,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
   }
 
   .card-net__title {
-    font-size: 1.1rem;
+    font-size: var(--title-small);
     line-height: 1.25;
     font-variation-settings: 'wdth' 110;
     letter-spacing: -0.01em;
@@ -408,8 +408,6 @@ const stars = Array.from({ length: STARS }, (_, i) => {
   }
 
   @media (max-width: 900px) {
-    .net { padding-block: 64px; }
-
     .star--behind-text { display: none; }
 
     .net__grid {

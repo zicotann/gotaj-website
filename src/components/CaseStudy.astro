@@ -74,7 +74,7 @@ const related = [
     position: relative;
     overflow: hidden;
     background: var(--cream-2);
-    padding-block: 24px 112px;
+    padding-block: 24px var(--section-space);
   }
 
   .story__grid {
@@ -110,7 +110,7 @@ const related = [
   }
 
   .story-step__label {
-    font-size: 1.3rem;
+    font-size: var(--title);
     line-height: 26px;
     font-variation-settings: 'wdth' 110;
   }
@@ -155,7 +155,7 @@ const related = [
   }
 
   /* Related pages */
-  .cs { background: var(--cream); padding-block: 88px; }
+  .cs { background: var(--cream); padding-block: var(--section-space); }
 
   .cs__related {
     display: grid;
@@ -164,7 +164,6 @@ const related = [
     align-items: start;
   }
 
-  .cs .h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
 
   .cs__text {
     margin-top: 16px;
@@ -217,14 +216,13 @@ const related = [
   .cs__links a:hover .cs__link-arrow { transform: translateX(3px); }
 
   @media (max-width: 900px) {
-    .story { padding-block: 8px 64px; }
+    .story { padding-top: 8px; }
     .story__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 
     /* the photo sits under the story */
     .story__media::before { display: none; }
     .story__photo { width: 100%; max-width: 420px; margin-left: 0; }
 
-    .cs { padding-block: 64px; }
     .cs__related { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   }
 

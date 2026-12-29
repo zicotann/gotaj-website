@@ -103,7 +103,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
 <style>
   .sample {
     background: var(--cream-2);
-    padding-block: 120px;
+    padding-block: var(--section-space);
   }
 
   .sample__card {
@@ -125,7 +125,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
 
   .sample__title {
     color: #fff;
-    font-size: clamp(2rem, 3.4vw, 2.7rem);
+    font-size: var(--heading);
   }
 
   /* :global so the accent also applies to a title passed in by a page */
@@ -244,7 +244,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
 
   .steps-bar .is-on { background: var(--orange); }
 
-  .sample__form-title { font-size: 1.25rem; }
+  .sample__form-title { font-size: var(--title); }
 
   .sample__form-step {
     margin-top: 4px;
