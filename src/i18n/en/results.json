@@ -9,7 +9,7 @@
     "filterLabel": "Filter case studies by topic",
     "topics": {
       "all": "All",
-      "residue": "Finding residue",
+      "residue": "Residue Indicator",
       "savings": "Cost savings"
     },
     "sort": {
