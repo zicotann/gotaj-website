@@ -168,7 +168,7 @@
     },
     "longer-cleaning-agent-life": {
       "title": "Cleaning agent changed every 13 days, not every 2",
-      "summary": "A client was replacing its cleaning agent every 48 hours. By watching for residue on Green Formers, it extended the change to every 13 days.",
+      "summary": "A client was replacing its cleaning agent every 48 hours (2 days). By watching for residue on Green Formers, it extended the change to every 13 days.",
       "problem": {
         "text": "Our client was replacing its cleaning agent every 48 hours (2 days), which meant high chemical consumption and cost."
       },
