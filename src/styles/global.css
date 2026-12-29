@@ -52,6 +52,18 @@
   --text-small: 14px;
   --text-label: 13px;
 
+  /* Headings: main sections, then short banners */
+  --heading: clamp(2rem, 3.06vw, 2.75rem);
+  --heading-small: clamp(1.6rem, 2.4vw, 2.125rem);
+
+  /* Card titles, tabs and subheadings: large cards, then compact ones */
+  --title: 1.25rem;
+  --title-small: 1.1rem;
+
+  /* Space above and below a section's content: full sections, then short banners */
+  --section-space: 112px;
+  --section-space-compact: 64px;
+
   --shadow-sm: 0 1px 2px rgba(35, 26, 21, 0.05), 0 1px 3px rgba(35, 26, 21, 0.04);
   --shadow: 0 10px 30px rgba(35, 26, 21, 0.08);
   --shadow-lg: 0 30px 70px rgba(35, 26, 21, 0.16);
@@ -126,11 +138,11 @@ button {
 }
 
 .section {
-  padding-block: 112px;
+  padding-block: var(--section-space);
 }
 
 .h2 {
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-size: var(--heading);
 }
 
 /* Small mono label above a heading */
@@ -197,7 +209,6 @@ button {
 .btn:active { transform: translateY(1px); }
 
 .btn .arrow {
-  font-size: 1.05em;
   transition: transform 0.18s ease;
 }
 
@@ -247,8 +258,11 @@ button {
 }
 
 @media (max-width: 720px) {
-  .section { padding-block: 72px; }
-  :root { --gutter: 20px; }
+  :root {
+    --gutter: 20px;
+    --section-space: 72px;
+    --section-space-compact: 52px;
+  }
 }
 
 /* ============================================================

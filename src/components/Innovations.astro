@@ -258,7 +258,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
 <style>
   .inno {
     background: var(--cream);
-    padding-block: 72px 112px;
+    padding-block: 72px var(--section-space);
   }
 
   .inno__grid {
@@ -316,7 +316,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
     scroll-margin-top: 100px;
   }
 
-  .panel__title { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .panel__title { font-size: var(--heading); }
 
   .panel__lede {
     margin-top: 16px;
@@ -325,14 +325,14 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   }
 
   .panel__h3 {
-    font-size: 1.2rem;
+    font-size: var(--title);
     font-variation-settings: 'wdth' 110;
     line-height: 1.25;
   }
 
   .panel__h4 {
     margin-top: 16px;
-    font-size: 1.1rem;
+    font-size: var(--title-small);
     font-variation-settings: 'wdth' 108;
   }
 
@@ -459,7 +459,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   .stat__value {
     margin-top: 14px;
     font-family: var(--font-mono);
-    font-size: 2rem;
+    font-size: clamp(2rem, 2.4vw, 2.125rem);
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -598,7 +598,7 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   }
 
   @media (max-width: 720px) {
-    .inno { padding-block: 40px 72px; }
+    .inno { padding-top: 40px; }
     .panel { padding: 28px 20px; }
 
     .panel__pair,

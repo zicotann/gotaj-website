@@ -170,7 +170,7 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
   .cases__tab {
     font-family: var(--font-display);
     font-variation-settings: 'wdth' 110;
-    font-size: 1.2rem;
+    font-size: var(--title);
     font-weight: 600;
     letter-spacing: -0.02em;
   }
@@ -242,7 +242,7 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
   .case-row__date { color: var(--muted); }
 
   .case-row__title {
-    font-size: 1.5rem;
+    font-size: var(--title);
     font-variation-settings: 'wdth' 110;
     line-height: 1.2;
   }
@@ -290,7 +290,6 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
     padding: 18px 0 10px;
   }
 
-  .is-grid .case-row__title { font-size: 1.25rem; }
   .is-grid .case-row__text { margin-top: 10px; font-size: var(--text-body); }
 
   @media (max-width: 900px) {

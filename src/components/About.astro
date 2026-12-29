@@ -106,7 +106,7 @@ const steps = [
 </section>
 
 <style>
-  .ab { background: var(--cream); padding-block: 96px; }
+  .ab { background: var(--cream); padding-block: var(--section-space); }
   .ab--light { background: var(--cream-2); }
 
   .ab__split {
@@ -153,7 +153,7 @@ const steps = [
     margin-top: 28px;
     padding-top: 24px;
     border-top: 1px solid var(--line);
-    font-size: 1.2rem;
+    font-size: var(--title);
     font-variation-settings: 'wdth' 110;
   }
 
@@ -175,7 +175,7 @@ const steps = [
 
   .make__title {
     margin: 18px 6px 0;
-    font-size: 1.2rem;
+    font-size: var(--title);
     font-variation-settings: 'wdth' 110;
   }
 
@@ -234,7 +234,7 @@ const steps = [
   }
 
   .stop__date {
-    font-size: 1.1rem;
+    font-size: var(--title-small);
     line-height: 1.25;
     font-variation-settings: 'wdth' 108;
     color: var(--on-dark);
@@ -263,8 +263,6 @@ const steps = [
   }
 
   @media (max-width: 900px) {
-    .ab { padding-block: 64px; }
-
     .ab__split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .ab__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   }
