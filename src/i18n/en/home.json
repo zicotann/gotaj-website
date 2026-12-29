@@ -100,7 +100,7 @@
     "steps": {
       "send": {
         "title": "Send drawing or sample",
-        "text": "A drawing, a photo or a physical former. We review the shape, tolerances and finish.",
+        "text": "A drawing, a photo or a physical former. We review the shape, dimensions and finish.",
         "button": "Send a drawing"
       },
       "model": {
