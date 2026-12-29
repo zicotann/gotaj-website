@@ -33,7 +33,7 @@
       },
       "finish": {
         "title": "Surface finish",
-        "text": "Glazed, semi-glazed or bisque. The finish sets how the compound wets the former and how cleanly the glove strips.",
+        "text": "Glazed, semi-glazed or unglazed. The finish sets how the compound wets the former and how cleanly the glove strips.",
         "link": "See the finishes",
         "alt": "Close-up of the surface finish on the fingertips of a former"
       },
@@ -45,7 +45,7 @@
       },
       "material": {
         "title": "Raw material",
-        "text": "A dense, high-fired ceramic body resists thermal shock in the dipping line and keeps its shape run after run.",
+        "text": "A dense, high-fired ceramic body resists thermal shock and corrosion in the dipping line.",
         "link": "See how formers are made",
         "alt": "Close-up of the ceramic body at the cuff of a former"
       }
