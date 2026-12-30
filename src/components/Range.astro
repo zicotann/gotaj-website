@@ -49,8 +49,8 @@ const groups = [
       [t.sizes, former.sizes],
       [t.height, former.height],
       // the same choices for every general former
-      [t.coating, g.key === 'general' && t.coatings],
-      [t.texture, g.key === 'general' && t.textures],
+      [t.coating, g.key === 'general' && t.coatings, true],
+      [t.texture, g.key === 'general' && t.textures, true],
     ].filter(([, value]) => value);
     return { ...f, ...former, meta };
   }),
@@ -103,7 +103,7 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
               <h3 class="card__name">{f.name}</h3>
               <p class="card__desc">{f.text}</p>
               <dl class="card__meta">
-                {f.meta.map(([label, value]) => <div><dt class="mono-label">{label}</dt><dd>{value}</dd></div>)}
+                {f.meta.map(([label, value, shared]) => <div class:list={{ card__shared: shared }}><dt class="mono-label">{label}</dt><dd>{value}</dd></div>)}
               </dl>
               <div class="card__actions">
                 <button type="button" class="btn btn--primary btn--sm" data-add-to-basket data-id={f.id} data-added={t.added}>{t.add}</button>
@@ -462,7 +462,7 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     flex-wrap: wrap;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 720px) {
     .range__head,
     .range__bar {
       flex-direction: column;
@@ -472,6 +472,21 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
   }
 
   @media (max-width: 480px) {
-    .range__grid { grid-template-columns: 1fr; }
+    .range__grid { gap: 10px; }
+
+    /* General formers stay two in a row, so each card keeps to what sets it apart. The
+       description repeats "Use", and the finishes and textures are the same for all of
+       them and explained under "Choices for every former". */
+    .card__body { padding: 14px 12px 12px; }
+    .card__name { overflow-wrap: break-word; }
+    .card__meta { grid-template-columns: minmax(0, 1fr); margin-top: 12px; padding-top: 12px; }
+
+    [data-panel='general'] .card__desc,
+    [data-panel='general'] .card__shared { display: none; }
+
+    /* Niche formers need their description, so they stay one in a row, photo on the left */
+    [data-panel='niche'] { grid-template-columns: minmax(0, 1fr); }
+    [data-panel='niche'] .card { flex-direction: row; }
+    [data-panel='niche'] .card__img { flex: 0 0 36%; aspect-ratio: auto; background-size: cover; }
   }
 </style>

@@ -109,7 +109,7 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
   });
 
   // back to the desktop bar (rotation, window resize)
-  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
   });
 
@@ -249,7 +249,12 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
   .nav__toggle,
   .menu { display: none; }
 
-  @media (max-width: 960px) {
+  /* keeps the whole menu on one line down to the phone menu */
+  @media (max-width: 1100px) {
+    .nav__links { gap: 20px; }
+  }
+
+  @media (max-width: 900px) {
     .nav__links { display: none; }
     .nav__logo-sub { white-space: nowrap; }
     .nav__cta { gap: 10px; margin-left: auto; }
@@ -365,15 +370,15 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
   }
 
   /* the quote button lives in the menu on phones, in the bar above that */
-  @media (max-width: 560px) {
+  @media (max-width: 720px) {
     .nav__cta .nav__quote { display: none; }
   }
 
-  @media (min-width: 561px) {
+  @media (min-width: 721px) {
     .menu__foot { display: none; }
   }
 
-  @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
     .menu__links li,
     .menu__foot {
       opacity: 0;

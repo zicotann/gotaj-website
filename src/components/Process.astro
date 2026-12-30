@@ -295,4 +295,9 @@ const steps = [
     .process__aside { position: static; }
     .process__steps { gap: 64px; }
   }
+
+  /* long button labels wrap instead of pushing the page wider than the screen */
+  @media (max-width: 480px) {
+    .step__cta { white-space: normal; line-height: 1.3; }
+  }
 </style>

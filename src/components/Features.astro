@@ -403,7 +403,8 @@ const needsStandin = photos.length < views.length;
     stroke-linejoin: round;
   }
 
-  /* no room beside the list; the pills do the same job */
+  /* No room beside the list; the pills do the same job. The one width outside the shared
+     four (see global.css): it is where the arrows would run off the screen. */
   @media (max-width: 1340px) {
     .look__nav { display: none; }
   }

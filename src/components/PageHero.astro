@@ -47,7 +47,8 @@ const { back, compact = false, story = false } = Astro.props;
     align-items: end;
   }
 
-  .page-hero__title { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+  /* the smallest phones get a slightly smaller title, so a long word still fits */
+  .page-hero__title { font-size: clamp(min(2.6rem, 11.8vw), 6vw, 4.6rem); }
   .page-hero__title--compact { font-size: clamp(2.2rem, 4.2vw, 3.2rem); }
 
   /* Case study look */

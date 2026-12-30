@@ -257,6 +257,15 @@ button {
   border: 0;
 }
 
+/* ============================================================
+   Screen widths
+   Every layout change uses one of these four, always as max-width
+   (or 1px more as min-width). tests/breakpoints.test.ts checks it.
+     1100px  small laptops and tablets on their side
+      900px  tablets
+      720px  large phones
+      480px  phones
+   ============================================================ */
 @media (max-width: 720px) {
   :root {
     --gutter: 20px;
@@ -359,6 +368,6 @@ button {
 }
 
 /* section padding is tighter on small screens: keep menu jumps clear of the sticky nav */
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   html { scroll-padding-top: 28px; }
 }

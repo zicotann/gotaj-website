@@ -146,10 +146,17 @@ const gloves = [
     .peek:nth-child(4) { grid-column: 2 / span 2; }
   }
 
-  @media (max-width: 600px) {
+  /* two, two, then one centred */
+  @media (max-width: 720px) {
+    .preview__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .peek:nth-child(4) { grid-column: span 2; }
+    .peek:nth-child(5) { grid-column: 2 / span 2; }
+  }
+
+  @media (max-width: 480px) {
     .preview__grid { grid-template-columns: minmax(0, 1fr); }
     .peek,
-    .peek:nth-child(4) { grid-column: auto; }
+    .peek:nth-child(n + 4) { grid-column: auto; }
   }
 
   @media (prefers-reduced-motion: reduce) {
