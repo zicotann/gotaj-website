@@ -25,6 +25,8 @@ const known: NonNullable<Props['tags']> = {
 
 const html = text
   .replace(/&/g, '&amp;')
+  // phones hide line breaks in headings (global.css), so the words need a space between them
+  .replace(/(\S)<br\/>(?=\S)/g, '$1 <br/>')
   .replace(/<note id="([^"]+)"\s*\/>/g, (_, id) => noteHtml(id, language))
   .replace(/<(\/?)([\w-]+)>/g, (match, close, name) => {
     const tag = known[name];

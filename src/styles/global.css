@@ -265,6 +265,12 @@ button {
   }
 }
 
+/* Line breaks are placed for wide screens. On phones headings wrap by themselves, in even lines. */
+@media (max-width: 720px) {
+  h1, h2 { text-wrap: balance; }
+  h1 br, h2 br { display: none; }
+}
+
 /* ============================================================
    Scroll motion
    `.motion` is added to <html> by the script in BaseLayout, so

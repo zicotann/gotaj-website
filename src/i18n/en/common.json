@@ -91,15 +91,9 @@
       "quote": "Get a quote"
     },
     "eyebrow": "Start a request",
-    "title": "Send a drawing, a<br/>photo, <dark>or a<br/>sample.</dark>",
+    "title": "Send a drawing, a <br/>photo, <dark>or a <br/>sample.</dark>",
     "text": "Tell us what you are making and what you need to improve. We will confirm the shape, finish, quantity and lead time before you commit.",
-    "progress": "Step 1 of 2",
-    "progressStatus": "What do you need?",
-    "leadTime": "Lead time",
-    "leadTimeStatus": "To be confirmed",
     "formLabel": "Start a request",
-    "formStep": "Step 1 of 3",
-    "needLabel": "What do you need?",
     "gloveTypeLabel": "Glove type",
     "gloveTypes": {
       "examination": "Examination",
@@ -111,12 +105,7 @@
       "other": "Other"
     },
     "continue": "Continue",
-    "example": {
-      "count": "1 item · Clear",
-      "item": "Examination glove former",
-      "quantity": "Qty to confirm",
-      "addMore": "+ Add more"
-    }
+    "addFormers": "+ Add formers"
   },
   "crossSell": {
     "eyebrow": "Beyond glove formers",

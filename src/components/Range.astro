@@ -76,6 +76,11 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
       </label>
     </div>
 
+    <div class="range__result" data-range-result data-found={JSON.stringify(t.found)} data-none={t.noResults} hidden>
+      <p role="status" data-range-status></p>
+      <button type="button" class="range__clear" data-range-clear>{t.clearSearch}</button>
+    </div>
+
     <div class="range__tabs" role="tablist" aria-label={t.tabsLabel}>
       <button class="range__tab is-active" role="tab" aria-selected="true" data-tab="general">
         <span class="range__tab-title">{t.tabs.general.title}</span>
@@ -129,17 +134,23 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
 </section>
 
 <script>
+  import { fill, plural } from '../i18n/format';
   import { addItem } from '../scripts/basket';
 
   const tabs = document.querySelectorAll<HTMLButtonElement>('.range__tab');
   const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+  let current = 'general';
+  const showTab = () => {
+    tabs.forEach((t) => {
+      t.classList.toggle('is-active', t.dataset.tab === current);
+      t.setAttribute('aria-selected', String(t.dataset.tab === current));
+    });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== current));
+  };
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      tabs.forEach((t) => {
-        t.classList.toggle('is-active', t === tab);
-        t.setAttribute('aria-selected', String(t === tab));
-      });
-      panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+      current = tab.dataset.tab!;
+      showTab();
     });
   });
 
@@ -165,12 +176,38 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     });
   });
 
-  const search = document.querySelector<HTMLInputElement>('[data-range-search]');
-  search?.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
-    document.querySelectorAll<HTMLElement>('.range .card').forEach((c) => {
-      c.style.display = !q || (c.dataset.name ?? '').includes(q) ? '' : 'none';
+  // A search looks through both tabs, so the tabs make way for the result until it is cleared.
+  const search = document.querySelector<HTMLInputElement>('[data-range-search]')!;
+  const tabBar = document.querySelector<HTMLElement>('.range__tabs')!;
+  const result = document.querySelector<HTMLElement>('[data-range-result]')!;
+  const status = result.querySelector<HTMLElement>('[data-range-status]')!;
+
+  const runSearch = () => {
+    const query = search.value.trim();
+    const words = query.toLowerCase().split(/\s+/);
+    let found = 0;
+    panels.forEach((panel) => {
+      let here = 0;
+      panel.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+        const match = words.every((word) => card.dataset.name!.includes(word));
+        card.hidden = !match;
+        if (match) here += 1;
+      });
+      panel.hidden = here === 0;
+      found += here;
     });
+    tabBar.hidden = query !== '';
+    result.hidden = query === '';
+    if (!query) return showTab();
+    status.textContent = found
+      ? plural(JSON.parse(result.dataset.found!), found, document.documentElement.lang)
+      : fill(result.dataset.none!, { query });
+  };
+  search.addEventListener('input', runSearch);
+  result.querySelector('[data-range-clear]')!.addEventListener('click', () => {
+    search.value = '';
+    runSearch();
+    search.focus();
   });
 </script>
 
@@ -266,7 +303,32 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     gap: 14px;
   }
 
-  .range__grid[hidden] { display: none; }
+  .range__grid[hidden],
+  .range__tabs[hidden],
+  .range__result[hidden],
+  .card[hidden] { display: none; }
+
+  .range__grid + .range__grid { margin-top: 14px; }
+
+  .range__result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin: 56px 0 24px;
+    overflow-wrap: anywhere;
+  }
+
+  .range__clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--orange-600);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
   .card {
     background: var(--paper);

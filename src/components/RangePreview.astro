@@ -10,7 +10,8 @@ const t = text.home.range;
 const gloves = [
   { ...t.items.surgical, img: 'preview-surgical.png', href: '/formers#former-surgical' },
   { ...t.items.examination, img: 'preview-examination.png', href: '/formers#former-examination' },
-  { ...t.items.household, img: 'preview-household.png', href: '/formers#former-household' },
+  { ...t.items.household, img: 'preview-household.webp', href: '/formers#former-household' },
+  { ...t.items.pvc, img: 'preview-pvc.webp', href: '/formers#former-pvc' },
   { ...t.items.industrial, img: 'preview-industrial.png', href: '/formers#former-industrial' },
 ];
 ---
@@ -64,8 +65,8 @@ const gloves = [
     margin: 56px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
   }
 
   /* light panel with the picture inset, a shade darker than the section */
@@ -92,9 +93,10 @@ const gloves = [
     background: #8c887d url('/images/cement-blur.webp') 0% 30% / 190% auto;
   }
 
-  .peek:nth-child(2) .peek__img { background-position: 35% 80%; }
-  .peek:nth-child(3) .peek__img { background-position: 65% 10%; }
-  .peek:nth-child(4) .peek__img { background-position: 100% 60%; }
+  .peek:nth-child(2) .peek__img { background-position: 25% 80%; }
+  .peek:nth-child(3) .peek__img { background-position: 50% 10%; }
+  .peek:nth-child(4) .peek__img { background-position: 75% 60%; }
+  .peek:nth-child(5) .peek__img { background-position: 100% 30%; }
 
   .peek__img img {
     width: 100%;
@@ -137,12 +139,17 @@ const gloves = [
   .peek a:hover .peek__cta { color: var(--orange-600); }
   .peek a:hover .arrow { transform: translateX(3px); }
 
+  /* three cards, then two centred under them */
   @media (max-width: 1100px) {
-    .preview__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .preview__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .peek { grid-column: span 2; }
+    .peek:nth-child(4) { grid-column: 2 / span 2; }
   }
 
   @media (max-width: 600px) {
-    .preview__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .preview__grid { grid-template-columns: minmax(0, 1fr); }
+    .peek,
+    .peek:nth-child(4) { grid-column: auto; }
   }
 
   @media (prefers-reduced-motion: reduce) {

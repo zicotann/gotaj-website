@@ -4,17 +4,23 @@
     "description": "Ceramic formers for surgical, examination, industrial, household and PVC / vinyl gloves, plus custom shapes made from a drawing or sample."
   },
   "hero": {
-    "title": "Made to your<br/>specification.",
+    "title": "Made to your <br/>specification.",
     "intro": "We make formers for surgical, examination, industrial, household and PVC / vinyl gloves, and review custom shapes from a drawing or sample.",
     "button": "See the formers"
   },
   "range": {
     "eyebrow": "Our ceramic range",
-    "title": "Superior Clay. <accent>Innovative<br/>Craftsmanship.</accent>",
+    "title": "Superior Clay. <accent>Innovative <br/>Craftsmanship.</accent>",
     "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors.",
     "footnote": "Every former is made to your drawing or sample and confirmed at the sampling stage.",
     "searchLabel": "Search formers",
     "searchPlaceholder": "Search formers, e.g. surgical, household",
+    "found": {
+      "one": "{count} former found",
+      "other": "{count} formers found"
+    },
+    "noResults": "No formers match “{query}”. Try another word, such as surgical or household.",
+    "clearSearch": "Clear search",
     "tabsLabel": "Former categories",
     "tabs": {
       "general": {
@@ -159,7 +165,7 @@
   },
   "match": {
     "eyebrow": "Match to line",
-    "title": "Match the former <accent>you<br/>use now.</accent>",
+    "title": "Match the former <accent>you <br/>use now.</accent>",
     "text": "Send a drawing or a sample of what runs on your line today. Either way, we model the former to your spec before a sample is made.",
     "steps": [
       "Send a drawing as a PDF file, or a photo of your current former next to a ruler.",
@@ -172,7 +178,7 @@
     }
   },
   "approval": {
-    "title": "Approve the sample<br/><accent>before mass production.</accent>",
+    "title": "Approve the sample <br/><accent>before mass production.</accent>",
     "intro": "No production starts until you sign off the sample.",
     "steps": [
       {

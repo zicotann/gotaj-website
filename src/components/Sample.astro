@@ -2,19 +2,25 @@
 import Rich from './Rich.astro';
 import { contact } from '../data/site';
 import { useI18n } from '../i18n';
+import { plural } from '../i18n/format';
 
-const { page, path, text: all } = useI18n(Astro.url);
+const { language, page, path, text: all } = useI18n(Astro.url);
 const t = all.common.request;
+const { basket } = all.common;
+
+// text the script below needs
+const basketLabels = {
+  count: basket.count,
+  names: Object.fromEntries(Object.entries(all.formers.range.items).map(([id, { name }]) => [id, name])),
+};
 
 interface Props {
   eyebrow?: string;
   title?: string;
   text?: string;
-  /** progress bars and "I would like to" heading above the form */
-  stepped?: boolean;
 }
 
-const { eyebrow = t.eyebrow, title = t.title, text = t.text, stepped = false } = Astro.props;
+const { eyebrow = t.eyebrow, title = t.title, text = t.text } = Astro.props;
 
 // the cards that add to the basket are on /formers
 const rangeHref = page === '/formers' ? '#product-lines' : path('/formers#product-lines');
@@ -45,38 +51,21 @@ const gloveTypes = Object.entries(t.gloveTypes);
           </li>
         </ul>
 
-        <div class="sample__progress">
-          <span>{stepped ? t.leadTime : t.progress}</span>
-          <span class="sample__progress-chip">{stepped ? t.leadTimeStatus : t.progressStatus}</span>
-        </div>
-
-        <div class="basket">
+        <div class="basket" data-request-basket data-labels={JSON.stringify(basketLabels)}>
           <div class="basket__head">
-            <span>{all.common.basket.name}</span>
-            <span>{t.example.count}</span>
+            <span>{basket.name}</span>
+            <span data-request-count>{plural(basket.count, 0, language)}</span>
           </div>
-          <div class="basket__row">
-            <div>
-              <p>{t.example.item}</p>
-              <p class="basket__sub">{t.example.quantity}</p>
-            </div>
-            <span class="basket__qty">×1</span>
-          </div>
-          <a href={rangeHref} class="basket__add">{t.example.addMore}</a>
+          <p data-request-empty>{basket.empty}</p>
+          <ul class="basket__list" data-request-list hidden></ul>
+          <a href={rangeHref} class="basket__add">{t.addFormers}</a>
         </div>
       </div>
 
-      <form class="sample__form" aria-label={t.formLabel}>
-        {stepped && (
-          <div>
-            <div class="steps-bar" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
-            <h3 class="sample__form-title" aria-hidden="true">{t.intentLabel}</h3>
-            <p class="sample__form-step">{t.formStep}</p>
-          </div>
-        )}
-
+      {/* the Contact form picks up both choices from the address */}
+      <form class="sample__form" action={path('/contact#request')} method="get" aria-label={t.formLabel}>
         <fieldset class="intent">
-          <legend class="sr-only">{stepped ? t.intentLabel : t.needLabel}</legend>
+          <legend class="sample__form-title">{t.intentLabel}</legend>
           {intents.map(([id, label]) => (
             <label class="intent__opt">
               <input type="radio" name="intent" value={id} checked={id === 'quote'} />
@@ -99,6 +88,37 @@ const gloveTypes = Object.entries(t.gloveTypes);
     </div>
   </div>
 </section>
+
+<script>
+  import { plural } from '../i18n/format';
+  import { subscribe, totalQty } from '../scripts/basket';
+
+  // shows what is in the quote basket
+  const root = document.querySelector<HTMLElement>('[data-request-basket]')!;
+  const labels = JSON.parse(root.dataset.labels!);
+  const count = root.querySelector<HTMLElement>('[data-request-count]')!;
+  const empty = root.querySelector<HTMLElement>('[data-request-empty]')!;
+  const list = root.querySelector<HTMLElement>('[data-request-list]')!;
+
+  subscribe((saved) => {
+    const items = saved.filter((i) => labels.names[i.id]);
+    count.textContent = plural(labels.count, totalQty(items), document.documentElement.lang);
+    empty.hidden = items.length > 0;
+    list.hidden = items.length === 0;
+    list.replaceChildren(
+      ...items.map((item) => {
+        const row = document.createElement('li');
+        const name = document.createElement('span');
+        name.textContent = labels.names[item.id];
+        const qty = document.createElement('span');
+        qty.className = 'basket__qty';
+        qty.textContent = `×${item.qty}`;
+        row.append(name, qty);
+        return row;
+      }),
+    );
+  });
+</script>
 
 <style>
   .sample {
@@ -154,27 +174,6 @@ const gloveTypes = Object.entries(t.gloveTypes);
     gap: 10px;
   }
 
-  .sample__progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 30px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #fff;
-  }
-
-  .sample__progress-chip {
-    background: #fff;
-    color: var(--orange-600);
-    padding: 3px 8px;
-    border-radius: 3px;
-  }
-
   .basket {
     margin-top: 22px;
     background: rgba(0, 0, 0, 0.12);
@@ -194,19 +193,26 @@ const gloveTypes = Object.entries(t.gloveTypes);
     margin-bottom: 14px;
   }
 
-  .basket__row {
+  .basket__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .basket__list[hidden] { display: none; }
+
+  /* rows are added by the script, so they have no scoped styles of their own */
+  .basket__list :global(li) {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
   }
 
-  .basket__sub {
-    font-size: var(--text-small);
-    color: #fff;
-    margin-top: 2px;
-  }
-
-  .basket__qty {
+  .basket__list :global(.basket__qty) {
+    flex-shrink: 0;
     font-weight: 700;
     background: rgba(0, 0, 0, 0.18);
     padding: 2px 7px;
@@ -229,27 +235,16 @@ const gloveTypes = Object.entries(t.gloveTypes);
     align-content: start;
   }
 
-  .steps-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-bottom: 24px;
-  }
-
-  .steps-bar span {
-    height: 3px;
-    border-radius: 99px;
-    background: var(--sand);
-  }
-
-  .steps-bar .is-on { background: var(--orange); }
-
-  .sample__form-title { font-size: var(--title); }
-
-  .sample__form-step {
-    margin-top: 4px;
-    font-size: var(--text-small);
-    color: var(--muted);
+  .sample__form-title {
+    margin-bottom: 16px;
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: var(--title);
+    font-variation-settings: 'wdth' 118;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--ink);
   }
 
   .intent {

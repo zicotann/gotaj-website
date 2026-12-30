@@ -1,6 +1,6 @@
 // Export network shown on the globe: Malaysia as the hub with the overseas
 // dipping-plant markets it supplies. Coordinates are approximate city centres.
-// Names, figures and quotes are in i18n/<language>/about.json under network, by id.
+// The list and the labels show countries only. Names, figures and quotes are in i18n/<language>/about.json under network, by id.
 // They are samples until confirmed; the section says so.
 import type { Text } from '../i18n';
 

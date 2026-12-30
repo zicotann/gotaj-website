@@ -40,8 +40,6 @@
       "one": "{count} market",
       "other": "{count} markets"
     },
-    "place": "{region}, {country}",
-    "close": "Close {place}",
     "note": "Markets, figures and quotes are <note id=\"about.network\"/> until confirmed. No client is named.",
     "hub": {
       "name": "Malaysia",
@@ -64,8 +62,6 @@
     },
     "markets": {
       "us-ohio": {
-        "region": "Ohio",
-        "focus": "Medical glove dipping lines",
         "delivered": "Crackle-texture porcelain formers, Class 3 tolerance",
         "metric": {
           "value": "1.4M",
@@ -77,8 +73,6 @@
         }
       },
       "us-texas": {
-        "region": "Texas",
-        "focus": "Examination glove production",
         "delivered": "Latex and nitrile former sets",
         "metric": {
           "value": "26",
@@ -86,8 +80,6 @@
         }
       },
       "mexico": {
-        "region": "Mexico City",
-        "focus": "Industrial dipping plants",
         "delivered": "Green coloured formers for residue checks",
         "metric": {
           "value": "18%",
@@ -99,8 +91,6 @@
         }
       },
       "brazil": {
-        "region": "São Paulo",
-        "focus": "Surgical glove manufacturing",
         "delivered": "High-gloss surgical glove formers",
         "metric": {
           "value": "9 yrs",
@@ -108,8 +98,6 @@
         }
       },
       "ukraine": {
-        "region": "Kyiv",
-        "focus": "Formers & ceramic moulds",
         "delivered": "Industrial casting moulds and former sets",
         "metric": {
           "value": "310",
@@ -121,8 +109,6 @@
         }
       },
       "turkiye": {
-        "region": "Istanbul",
-        "focus": "Nitrile line formers",
         "delivered": "Nitrile line former sets",
         "metric": {
           "value": "640K",
@@ -130,8 +116,6 @@
         }
       },
       "poland": {
-        "region": "Warsaw",
-        "focus": "Coloured former trials",
         "delivered": "Green coloured former trial sets",
         "metric": {
           "value": "2 wks",
@@ -139,8 +123,6 @@
         }
       },
       "algeria": {
-        "region": "Algiers",
-        "focus": "Latex dipping formers",
         "delivered": "Latex dipping formers",
         "metric": {
           "value": "45",
@@ -148,8 +130,6 @@
         }
       },
       "ethiopia": {
-        "region": "Addis Ababa",
-        "focus": "Ceramic formers & moulds",
         "delivered": "Vitrified ceramic formers and moulds",
         "metric": {
           "value": "1,280°C",
@@ -161,8 +141,6 @@
         }
       },
       "iraq": {
-        "region": "Baghdad",
-        "focus": "Glove line consumables",
         "delivered": "Glove line consumables and spares",
         "metric": {
           "value": "12",
@@ -170,8 +148,6 @@
         }
       },
       "pakistan": {
-        "region": "Karachi",
-        "focus": "Surgical glove formers",
         "delivered": "Surgical glove formers",
         "metric": {
           "value": "98.7%",
@@ -183,8 +159,6 @@
         }
       },
       "kazakhstan": {
-        "region": "Astana",
-        "focus": "Industrial casting moulds",
         "delivered": "Industrial casting moulds",
         "metric": {
           "value": "24",
@@ -192,8 +166,6 @@
         }
       },
       "thailand": {
-        "region": "Bangkok",
-        "focus": "Regional dipping hub",
         "delivered": "Mixed SKU former replenishment",
         "metric": {
           "value": "5 days",
@@ -201,8 +173,6 @@
         }
       },
       "vietnam": {
-        "region": "Hanoi",
-        "focus": "Glove former supply",
         "delivered": "Glove former supply programme",
         "metric": {
           "value": "3",

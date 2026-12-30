@@ -43,13 +43,10 @@ type Box = { x1: number; y1: number; x2: number; y2: number };
 type Hit = { node: NetworkNode; x: number; y: number; box?: Box };
 
 export function initNetworkGlobe(root: HTMLElement) {
-  const stage = root.querySelector<HTMLElement>('[data-net-stage]')!;
   const canvas = root.querySelector<HTMLCanvasElement>('[data-net-canvas]')!;
   const planet = root.querySelector<HTMLCanvasElement>('[data-net-planet]')!;
-  const list = root.querySelector<HTMLElement>('[data-net-list]')!;
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-net-market]')];
-  const cards = [...root.querySelectorAll<HTMLElement>('[data-net-card]')];
-  // pin names in the page's language, by id
+  // country names in the page's language
   const labels: Record<string, string> = JSON.parse(root.dataset.netLabels!);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -59,6 +56,7 @@ export function initNetworkGlobe(root: HTMLElement) {
   let surface: Surface | null = null;
   let size = 0;
   let rotation: Rotation = { ...HOME };
+  // both are a country, which can have more than one pin
   let selected: string | null = null;
   let hovered: string | null = null;
   let resting = false; // pointer or keyboard focus on the globe holds the spin
@@ -96,7 +94,7 @@ export function initNetworkGlobe(root: HTMLElement) {
   const draw = (now: number) => {
     const c = size / 2;
     const r = size * RADIUS;
-    const isActive = (id: string) => id === selected || id === hovered;
+    const isActive = ({ country }: NetworkNode) => country === selected || country === hovered;
 
     ctx.clearRect(0, 0, size, size);
     ctx.lineCap = 'round';
@@ -105,8 +103,8 @@ export function initNetworkGlobe(root: HTMLElement) {
     surface?.draw(rotation);
 
     // routes, the active one last so it sits on top
-    for (const route of [...routes].sort((a, b) => Number(isActive(a.node.id)) - Number(isActive(b.node.id)))) {
-      const active = isActive(route.node.id);
+    for (const route of [...routes].sort((a, b) => Number(isActive(a.node)) - Number(isActive(b.node)))) {
+      const active = isActive(route.node);
       traceRoute(route.points, r, c);
       ctx.strokeStyle = active ? COLOR.routeActive : COLOR.route;
       ctx.lineWidth = active ? 2.2 : 1.15;
@@ -125,7 +123,7 @@ export function initNetworkGlobe(root: HTMLElement) {
       if (p.z <= 0.02) continue;
       const x = c + p.x * r;
       const y = c + p.y * r;
-      const active = isActive(node.id);
+      const active = isActive(node);
       ctx.globalAlpha = active ? 1 : 0.6 + 0.4 * p.z;
       dot(x, y, active ? 6.4 : 5, COLOR.halo);
       dot(x, y, active ? 5 : 3.7, active ? COLOR.pinActive : COLOR.pin);
@@ -178,10 +176,13 @@ export function initNetworkGlobe(root: HTMLElement) {
     };
 
     if (h.z > 0.15) label(labels[HUB.id], hx, hy, COLOR.hub);
-    for (const route of [...routes].sort((a, b) => Number(isActive(b.node.id)) - Number(isActive(a.node.id)))) {
+    const named = new Set<string>(); // a country with two pins is named once
+    for (const route of [...routes].sort((a, b) => Number(isActive(b.node)) - Number(isActive(a.node)))) {
+      const { country } = route.node;
       const hit = hits.find((i) => i.node === route.node);
-      if (!hit || project(route.end, rotation).z < 0.25) continue;
-      hit.box = label(labels[route.node.id], hit.x, hit.y, isActive(route.node.id) ? '#ffffff' : COLOR.label);
+      if (!hit || named.has(country) || project(route.end, rotation).z < 0.25) continue;
+      hit.box = label(labels[country], hit.x, hit.y, isActive(route.node) ? '#ffffff' : COLOR.label);
+      if (hit.box) named.add(country);
     }
   };
 
@@ -219,12 +220,19 @@ export function initNetworkGlobe(root: HTMLElement) {
 
   /* ---------- Selection ---------- */
 
-  const select = (id: string | null) => {
-    selected = id;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.netMarket === id)));
-    cards.forEach((card) => (card.hidden = card.dataset.netCard !== id));
-    const node = PARTNERS.find((n) => n.id === id);
-    glideTo(node ? focusRotation(node.lon, node.lat) : HOME);
+  const select = (country: string | null) => {
+    selected = country;
+    for (const button of buttons) {
+      const open = button.dataset.netMarket === country;
+      button.setAttribute('aria-expanded', String(open));
+      const row = button.parentElement!;
+      row.querySelector<HTMLElement>('.net__details')!.hidden = !open;
+      // moves only as far as needed to show the row, in the list and on the page
+      if (open) row.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+    }
+    const nodes = PARTNERS.filter((n) => n.country === country);
+    const middle = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
+    glideTo(nodes.length ? focusRotation(middle(nodes.map((n) => n.lon)), middle(nodes.map((n) => n.lat))) : HOME);
   };
 
   const hover = (id: string | null) => {
@@ -235,13 +243,7 @@ export function initNetworkGlobe(root: HTMLElement) {
 
   buttons.forEach((button) => {
     const id = button.dataset.netMarket!;
-    button.addEventListener('click', () => {
-      select(selected === id ? null : id);
-      // on phones the globe sits above the list; bring it back if it scrolled away
-      if (selected && stage.getBoundingClientRect().top < 0) {
-        stage.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' });
-      }
-    });
+    button.addEventListener('click', () => select(selected === id ? null : id));
     button.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hover(id));
     button.addEventListener('pointerleave', () => hover(null));
   });
@@ -252,7 +254,6 @@ export function initNetworkGlobe(root: HTMLElement) {
     button?.focus({ preventScroll: true });
   };
 
-  cards.forEach((card) => card.querySelector('[data-net-close]')!.addEventListener('click', close));
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && selected) close();
   });
@@ -286,7 +287,7 @@ export function initNetworkGlobe(root: HTMLElement) {
     if (!drag) {
       if (e.pointerType !== 'mouse') return;
       const node = hitAt(e);
-      hover(node?.id ?? null);
+      hover(node?.country ?? null);
       canvas.style.cursor = node ? 'pointer' : '';
       return;
     }
@@ -312,11 +313,7 @@ export function initNetworkGlobe(root: HTMLElement) {
     drag = null;
     if (e.pointerType !== 'mouse') resting = false;
     const node = clicked ? hitAt(e) : undefined;
-    if (!node) return;
-    select(node.id);
-    // show the matching row without moving the page
-    const row = buttons.find((b) => b.dataset.netMarket === node.id)!;
-    list.scrollTop += row.getBoundingClientRect().top - list.getBoundingClientRect().top - 8;
+    if (node) select(node.country);
   });
 
   // the browser took the gesture over, e.g. to scroll the page on a phone
