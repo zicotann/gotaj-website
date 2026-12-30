@@ -53,7 +53,7 @@
   },
   "greenFormer": {
     "eyebrow": "A Gotaj innovation",
-    "title": "<green>One colour</green><br/>reveals all.",
+    "title": "<green>One colour</green> <br/>reveals all.",
     "text": "Residue that hides on a white former shows up on our Green Former, while your line is running.",
     "whiteAlt": "White ceramic hand former on a stone base; residue is hard to see",
     "greenAlt": "The same former in green ceramic; white residue streaks are clearly visible",
@@ -70,7 +70,7 @@
     "link": "See how it works"
   },
   "range": {
-    "title": "Every glove needs<br/><accent>its own former.</accent>",
+    "title": "Every glove needs <br/><accent>its own former.</accent>",
     "intro": "Find the one for the glove you make. We shape and finish it to your specification.",
     "items": {
       "surgical": {
@@ -82,8 +82,12 @@
         "link": "See examination formers"
       },
       "household": {
-        "title": "House and PVC / vinyl",
-        "link": "See house formers"
+        "title": "Household",
+        "link": "See household formers"
+      },
+      "pvc": {
+        "title": "PVC / vinyl",
+        "link": "See PVC / vinyl formers"
       },
       "industrial": {
         "title": "Industrial",
@@ -94,7 +98,7 @@
   },
   "process": {
     "eyebrow": "Process",
-    "title": "See it. Approve<br/>it. <accent>Then we make<br/>the run.</accent>",
+    "title": "See it. Approve <br/>it. <accent>Then we make <br/>the run.</accent>",
     "intro": "We model a former from your drawing or sample before any production batch. The sample is where the decisions are confirmed.",
     "stepLabel": "Step {number}",
     "steps": {
@@ -132,8 +136,7 @@
     },
     "photo": {
       "title": "A photo is enough to start",
-      "text": "If you do not have a drawing, photograph the former you use now next to a ruler and send it with the glove type. We will take it from there.",
-      "note": "No final drawing, final pattern or confidential files at this stage; we sign an NDA before those. (REMOVE)"
+      "text": "If you do not have a drawing, photograph the former you use now next to a ruler and send it with the glove type. We will take it from there."
     }
   }
 }

@@ -10,27 +10,19 @@ const { language, text } = useI18n(Astro.url);
 const t = text.about.network;
 
 type MarketText = {
-  region: string;
-  focus: string;
   delivered: string;
   metric: { value: string; label: string };
   /** Only some markets have a quote on file. */
   testimonial?: { quote: string; author: string };
 };
 
-const markets = PARTNERS.map((n) => {
-  const market: MarketText = t.markets[n.id];
-  const country = t.countries[n.country];
-  return { ...market, id: n.id, country, place: fill(t.place, { region: market.region, country }) };
-});
-const countries = new Set(PARTNERS.map((n) => n.country)).size;
-
-// Pin names on the globe. Two US pins share a country, so those also show the region.
-const pins = PARTNERS.map((n, i) => {
-  const { country, region } = markets[i];
-  return [n.id, PARTNERS.filter((p) => p.country === n.country).length > 1 ? `${country}, ${region}` : country];
-});
-const labels = Object.fromEntries([[HUB.id, t.hub.name], ...pins]);
+// One entry for each country. A country with two pins on the globe lists what both receive.
+const countries = [...new Set(PARTNERS.map((n) => n.country))].map((id) => ({
+  id,
+  name: t.countries[id],
+  markets: PARTNERS.filter((n) => n.country === id).map((n) => ({ id: n.id, ...(t.markets[n.id] as MarketText) })),
+}));
+const labels = { [HUB.id]: t.hub.name, ...t.countries };
 
 // Star field: placed once at build time from a fixed seed, so it never shifts between
 // builds. As in a real sky, a few stars are bright and most are barely there. Bright ones
@@ -97,12 +89,12 @@ const stars = Array.from({ length: STARS }, (_, i) => {
       <p class="eyebrow eyebrow--light">{t.eyebrow}</p>
       <h2 class="h2 net__title"><Rich text={t.title} /></h2>
       <p class="net__intro">
-        {fill(t.intro, { count: countries })}
+        {fill(t.intro, { count: countries.length })}
       </p>
     </div>
 
     <div class="net__grid">
-      <div class="net__stage" data-net-stage>
+      <div>
         <div class="net__globe">
           <canvas class="net__planet" data-net-planet aria-hidden="true"></canvas>
           <canvas
@@ -114,28 +106,6 @@ const stars = Array.from({ length: STARS }, (_, i) => {
           ></canvas>
         </div>
 
-        <div aria-live="polite">
-          {markets.map((n) => (
-            <article class="card-net" data-net-card={n.id} hidden>
-              <div class="card-net__top">
-                <h3 class="card-net__title">{n.place}</h3>
-                <button type="button" class="card-net__close" aria-label={fill(t.close, { place: n.place })} data-net-close>
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                    <path d="M3 3l10 10M13 3L3 13" />
-                  </svg>
-                </button>
-              </div>
-              <p class="card-net__text">{n.delivered}</p>
-              <p class="card-net__metric"><strong>{n.metric.value}</strong> {n.metric.label} <Note id={`about.markets.${n.id}.figure`} /></p>
-              {n.testimonial && (
-                <figure class="card-net__quote">
-                  <blockquote>{n.testimonial.quote}</blockquote>
-                  <figcaption>{n.testimonial.author} <Note id={`about.markets.${n.id}.quote`} /></figcaption>
-                </figure>
-              )}
-            </article>
-          ))}
-        </div>
       </div>
 
       <div class="net__panel">
@@ -144,13 +114,28 @@ const stars = Array.from({ length: STARS }, (_, i) => {
           <p><strong>{t.hub.name}</strong><span>{t.hub.city}</span></p>
         </div>
 
-        <ul class="net__list" aria-label={plural(t.listLabel, markets.length, language)} data-net-list>
-          {markets.map((n) => (
+        <ul class="net__list" aria-label={plural(t.listLabel, countries.length, language)}>
+          {countries.map((c) => (
             <li>
-              <button type="button" class="net__market" aria-pressed="false" data-net-market={n.id}>
+              <button type="button" class="net__market" aria-expanded="false" aria-controls={`net-${c.id}`} data-net-market={c.id}>
                 <span class="net__dot" aria-hidden="true"></span>
-                <span class="net__name"><strong>{n.country}</strong>, {n.region}<span>{n.focus}</span></span>
+                <strong>{c.name}</strong>
+                <svg class="net__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
               </button>
+              <div class="net__details" id={`net-${c.id}`} hidden>
+                {c.markets.map((n) => (
+                  <div class="net__detail">
+                    <p>{n.delivered}</p>
+                    <p class="net__metric"><strong>{n.metric.value}</strong> {n.metric.label} <Note id={`about.markets.${n.id}.figure`} /></p>
+                    {n.testimonial && (
+                      <figure class="net__quote">
+                        <blockquote>{n.testimonial.quote}</blockquote>
+                        <figcaption>{n.testimonial.author} <Note id={`about.markets.${n.id}.quote`} /></figcaption>
+                      </figure>
+                    )}
+                  </div>
+                ))}
+              </div>
             </li>
           ))}
         </ul>
@@ -208,11 +193,6 @@ const stars = Array.from({ length: STARS }, (_, i) => {
   }
 
   /* Globe */
-  .net__stage {
-    position: relative;
-    scroll-margin-top: 88px;
-  }
-
   .net__globe { position: relative; }
 
   .net__planet {
@@ -248,90 +228,6 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     outline-offset: 2px;
   }
 
-  /* Market card, over the lower left of the globe */
-  .card-net {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: min(300px, 100%);
-    padding: 18px;
-    border: 1px solid var(--dark-line);
-    border-radius: var(--radius);
-    background: var(--dark);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-  }
-
-  .card-net[hidden] { display: none; }
-
-  .card-net__top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .card-net__title {
-    font-size: var(--title-small);
-    line-height: 1.25;
-    font-variation-settings: 'wdth' 110;
-    letter-spacing: -0.01em;
-    color: var(--on-dark);
-  }
-
-  .card-net__close {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    margin: -7px -8px 0 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: none;
-    color: var(--on-dark-soft);
-  }
-
-  .card-net__close:hover { color: var(--on-dark); }
-
-  .card-net__text {
-    margin-top: 6px;
-    font-size: var(--text-body);
-    line-height: 1.5;
-    color: var(--on-dark-soft);
-  }
-
-  .card-net__metric {
-    margin-top: 12px;
-    font-size: var(--text-body);
-    line-height: 1.4;
-    color: var(--on-dark-soft);
-  }
-
-  .card-net__metric strong {
-    margin-right: 4px;
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-variation-settings: 'wdth' 112;
-    color: var(--net-green);
-  }
-
-  .card-net__quote {
-    margin: 12px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--dark-line);
-    font-size: var(--text-body);
-    line-height: 1.5;
-  }
-
-  .card-net__quote blockquote { margin: 0; }
-
-  .card-net__quote figcaption {
-    margin-top: 6px;
-    font-size: var(--text-small);
-    color: var(--on-dark-soft);
-  }
-
   /* Market list */
   .net__panel {
     padding: 20px;
@@ -351,8 +247,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     line-height: 1.4;
   }
 
-  .net__hub span:not(.net__dot),
-  .net__name span {
+  .net__hub span:not(.net__dot) {
     display: block;
     font-size: var(--text-small);
     color: var(--on-dark-soft);
@@ -372,7 +267,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     list-style: none;
     margin: 10px 0 0;
     padding: 2px;
-    max-height: 380px;
+    max-height: 460px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(243, 233, 223, 0.25) transparent;
@@ -395,9 +290,59 @@ const stars = Array.from({ length: STARS }, (_, i) => {
   }
 
   .net__market:hover { background: rgba(243, 233, 223, 0.06); }
-  .net__market[aria-pressed='true'] { background: rgba(196, 89, 58, 0.34); }
-  .net__market[aria-pressed='true'] .net__dot { background: #fff; }
-  .net__market[aria-pressed='true'] .net__name span { color: var(--on-dark); }
+  .net__market[aria-expanded='true'] { background: rgba(196, 89, 58, 0.34); }
+  .net__market[aria-expanded='true'] .net__dot { background: #fff; }
+
+  .net__chevron {
+    margin-left: auto;
+    color: var(--on-dark-soft);
+    transition: transform 0.2s ease;
+  }
+
+  .net__market[aria-expanded='true'] .net__chevron {
+    color: var(--on-dark);
+    transform: rotate(180deg);
+  }
+
+  /* what the country receives, lined up with its name */
+  .net__details {
+    display: grid;
+    gap: 16px;
+    padding: 10px 12px 16px 35px;
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--on-dark-soft);
+  }
+
+  .net__details[hidden] { display: none; }
+
+  .net__detail + .net__detail {
+    padding-top: 16px;
+    border-top: 1px solid var(--dark-line);
+  }
+
+  .net__metric { margin-top: 6px; }
+
+  .net__metric strong {
+    margin-right: 4px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-variation-settings: 'wdth' 112;
+    color: var(--net-green);
+  }
+
+  .net__quote {
+    margin: 10px 0 0;
+    color: var(--on-dark);
+  }
+
+  .net__quote blockquote { margin: 0; }
+
+  .net__quote figcaption {
+    margin-top: 4px;
+    font-size: var(--text-small);
+    color: var(--on-dark-soft);
+  }
 
   .net__note {
     margin-top: 14px;
@@ -417,15 +362,5 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     }
 
     .net__globe { max-width: 560px; margin-inline: auto; }
-    .net__list { max-height: 330px; }
-  }
-
-  /* no room beside the globe: the card sits under it */
-  @media (max-width: 600px) {
-    .card-net {
-      position: static;
-      width: 100%;
-      box-shadow: none;
-    }
   }
 </style>

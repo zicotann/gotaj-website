@@ -64,10 +64,7 @@ const steps = [
         <p class="process__foot-text">
           {t.photo.text}
         </p>
-        <p class="process__foot-note">
-          {t.photo.note}
-        </p>
-        <a href="#request" class="btn btn--light btn--sm">{requestQuote} <span class="arrow">→</span></a>
+        <a href="#request" class="btn btn--light btn--sm process__foot-cta">{requestQuote} <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
@@ -287,12 +284,7 @@ const steps = [
     max-width: 56ch;
   }
 
-  .process__foot-note {
-    margin: 14px 0 20px;
-    font-size: var(--text-small);
-    color: var(--on-dark-soft);
-    max-width: 60ch;
-  }
+  .process__foot-cta { margin-top: 20px; }
 
   @media (max-width: 900px) {
     .process__grid,

@@ -42,7 +42,7 @@ const tall = `${wall}-mobile-grain-1290x2796.webp`;
     <div class="hero__copy">
       <p class="eyebrow">{t.eyebrow}</p>
       <h1 class="hero__title">
-        <span class="hero__line"><span>{t.titleLine1}</span></span>
+        <span class="hero__line"><span>{t.titleLine1}</span></span>{' '}
         <span class="hero__line accent"><span>{t.titleLine2}</span></span>
       </h1>
       <p class="hero__lede"><Rich text={t.intro} /></p>
@@ -253,6 +253,18 @@ const tall = `${wall}-mobile-grain-1290x2796.webp`;
     .hero__uses { gap: 8px 20px; }
     .hero__uses li:not(:first-child)::before { content: none; }
     .hero__uses li:first-child { width: 100%; text-align: center; }
+  }
+
+  /* the two lines run on as one title, so no word is left alone */
+  @media (max-width: 720px) {
+    .hero__line,
+    .hero__line > span { display: inline; }
+    :global(.motion) .hero__line > span { animation-name: hero-line-fade; }
+  }
+
+  @keyframes hero-line-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   /* keeps both buttons on one line on phones */
