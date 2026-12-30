@@ -15,7 +15,7 @@
       "Industrial/PPE",
       "Electrical",
       "Household",
-      "PVC / Vinyl"
+      "PVC / vinyl"
     ],
     "button": "See our formers"
   },
@@ -129,7 +129,8 @@
         "Former type: ambidextrous or hand-specific",
         "Glove type produced: surgical, examination, industrial, household or PVC / vinyl",
         "Material: latex, nitrile, neoprene or PVC",
-        "Surface finish: glazed, matte glazed, unglazed Texture: sand blast, spray-on or pattern",
+        "Surface finish: glazed, matte glazed or unglazed",
+        "Texture: sand blast, spray-on or pattern",
         "Length, quantity and target date",
         "A drawing, a photo or a sample former"
       ]

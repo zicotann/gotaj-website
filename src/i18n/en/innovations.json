@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Innovations: Green Formers, Dipped Coating and more — Gotaj",
+    "title": "Innovations: Green Formers, dipped coating and more — Gotaj",
     "description": "See residue on Green Formers, compare dipped and spray-on coating under a microscope, and explore our Crackle texture and FIR Former."
   },
   "hero": {
@@ -12,7 +12,7 @@
     "previous": "Scroll menu left",
     "next": "Scroll menu right",
     "greenFormers": "Green Formers",
-    "dippedCoating": "Dipped Coating",
+    "dippedCoating": "Dipped coating",
     "crackle": "Crackle texture",
     "fir": "FIR Former"
   },
@@ -52,7 +52,7 @@
     }
   },
   "dippedCoating": {
-    "title": "<accent>Dipped</accent> Coating",
+    "title": "<accent>Dipped</accent> coating",
     "intro": "We dip, where others typically spray. Dipping covers the whole former in one even layer, about 3 times thicker.",
     "unit": "microns",
     "standard": {
@@ -96,7 +96,7 @@
   },
   "fir": {
     "title": "<accent>FIR</accent> Former",
-    "intro": "A Far Infrared (FIR) Former, developed to tackle gel, latex and nitrile slip.",
+    "intro": "A far-infrared (FIR) Former, developed to tackle gel, latex and nitrile slip.",
     "video": {
       "label": "Video of an ion tester held against an FIR Former",
       "caption": "An ion tester held against an FIR Former."
