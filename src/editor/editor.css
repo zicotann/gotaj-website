@@ -18,14 +18,18 @@ edit-text[hidden], [data-note][hidden] { display: none !important; }
   display: flex; align-items: center; gap: 6px; width: max-content; padding: 6px; border-radius: 999px;
   background: var(--darker); color: var(--on-dark) !important; box-shadow: 0 10px 34px rgba(34, 21, 15, 0.35); white-space: nowrap;
 }
-/* the panel has its own Save button */
+/* the panel has its own Save button; beside the comments, the bar stays if there is room */
 .has-panel .ed-bar, .has-panel .ed-show { display: none; }
+@media (min-width: 1100px) {
+  .has-comments .ed-bar { display: flex; left: calc(50% - 195px); }
+  .has-comments:has(.ed-panel.is-left) .ed-bar { left: calc(50% + 195px); }
+}
 .ed-modes { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(243, 233, 223, 0.12); }
 .ed-modes button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 1.5px dashed transparent; border-radius: 999px; background: none; color: var(--on-dark) !important; }
-/* orange with a dashed edge, like the text it edits: clicks change the text. Grey: clicks just browse. */
+/* orange with a dashed edge, like what it works on: clicks edit or comment. Grey: clicks just browse. */
 .ed-modes button[aria-pressed='true'] { border-color: var(--mode-edge); background: var(--mode); color: var(--mode-ink) !important; font-weight: 600; }
 #site-editor { --mode: #d6d1cb; --mode-ink: var(--ink); --mode-edge: transparent; }
-.site-editing #site-editor { --mode: rgb(240 83 45 / 50%); --mode-ink: #fff; --mode-edge: rgb(240 83 45); }
+.site-editing #site-editor, .site-commenting #site-editor { --mode: rgb(240 83 45 / 50%); --mode-ink: #fff; --mode-edge: rgb(240 83 45); }
 .ed-row { display: flex; align-items: center; gap: 6px; }
 .ed-button.ed-save { display: grid; place-items: center; width: 42px; padding: 0; }
 .ed-save.is-saving .ed-icon { animation: ed-spin 0.8s linear infinite; }
@@ -62,7 +66,7 @@ edit-text[hidden], [data-note][hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .ed-panel { animation: none; } }
 .ed-head { display: flex; justify-content: space-between; gap: 16px; padding: 22px 22px 14px; border-bottom: 1px solid var(--line); }
 .ed-title { font-size: 18px; font-weight: 700; }
-.ed-where { display: block; color: #6d625a; font-size: 13px; }
+.ed-where { display: block; color: #5d5149; font-size: 13px; }
 .ed-close { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--cream); font-size: 22px !important; line-height: 1; }
 .ed-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 20px 22px; }
 .ed-foot { display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding: 14px 22px; border-top: 1px solid var(--line); }
@@ -87,24 +91,93 @@ edit-text[hidden], [data-note][hidden] { display: none !important; }
 .ed-list li > button:first-child:hover { color: var(--orange-600); }
 .ed-list .ed-link { margin-right: 18px; }
 
+/* comments: outlines and pins lie over the page, so nothing on the page can cut them off */
+.site-commenting body > :not(#site-editor) * { cursor: pointer !important; }
+.ed-marks { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
+.ed-outline { position: absolute; border: 2px dashed var(--orange); border-radius: 6px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75); }
+.ed-outline.is-picked { border: 3px solid var(--orange); background: rgb(240 83 45 / 10%); }
+.ed-pin { position: absolute; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--orange-600); color: #fff !important; pointer-events: auto; box-shadow: 0 2px 8px rgba(34, 21, 15, 0.35); }
+/* "New comment | Contact" */
+.is-writing .ed-head > div { display: flex; flex-wrap: wrap; align-items: center; align-self: center; }
+.is-writing .ed-head .ed-where { font-size: 15px; }
+.is-writing .ed-head .ed-where::before, .ed-divider { content: ''; display: inline-block; width: 1px; height: 1em; margin: 0 9px; background: currentColor; opacity: 0.45; vertical-align: -0.12em; }
+.ed-card { display: grid; gap: 6px; padding: 14px 16px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream-2); font-weight: 400; }
+.ed-card-title { font-weight: 700; }
+.ed-card-text { margin-top: 2px !important; color: #4d423b; overflow-wrap: anywhere; }
+.ed-card-text:empty { display: none; }
+.ed-card-photo { display: block; max-width: 100%; max-height: 110px; margin-top: 8px; border-radius: 6px; }
+.ed-card .ed-link { justify-self: end; font-size: 14px; }
+.ed-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.ed-choices button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 500; }
+.ed-choices button[aria-pressed='true'] { border-color: var(--orange-600); background: var(--orange-050); color: var(--orange-600) !important; font-weight: 600; }
+/* the list is tinted, so it is not mistaken for the white panel where a comment is written */
+.has-comments .ed-panel { background: var(--cream); }
+.has-comments .ed-head { padding-bottom: 8px; border: 0; }
+.has-comments .ed-close { background: var(--sand-2); }
+.has-comments .ed-body { padding: 0; }
+.has-comments .ed-foot { display: none; }
+.ed-tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 22px; padding: 0 22px; overflow-x: auto; border-bottom: 1px solid #d3c4b3; background: var(--cream); scrollbar-width: none; }
+.ed-tabs button { flex: none; min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: #5d5149 !important; font-weight: 500; white-space: nowrap; }
+.ed-tabs button:hover { color: var(--ink) !important; }
+.ed-tabs button[aria-selected='true'] { border-color: var(--orange-600); color: var(--ink) !important; font-weight: 700; }
+#site-editor .ed-tabs :focus-visible { outline-offset: -3px; }
+.ed-groups > p, .ed-groups > .ed-button { margin: 20px 22px 0 !important; }
+/* under "All pages", each page's comments share one colour, and the two colours take turns */
+.ed-groups section:nth-child(even) { background: var(--sand-2); }
+.ed-list .ed-comment { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; padding: 12px 22px 8px; border-color: #d9cbbb; }
+/* the selected comment keeps its page's colour */
+.ed-comment.is-current { box-shadow: inset 5px 0 0 var(--orange-600); }
+.is-current .ed-id { color: var(--orange-600); }
+.ed-id { grid-area: 1 / 1 / 3 / 2; align-self: center; min-width: 32px; font-weight: 700; }
+.ed-tag { grid-area: 1 / 3; z-index: 1; align-self: start; justify-self: end; padding: 2px 9px; border-radius: 999px; background: var(--orange-050); color: var(--orange-600); font-size: 13px; font-weight: 600; pointer-events: none; }
+.is-done .ed-tag { background: var(--green-050); color: var(--green-600); }
+.ed-comment-main { grid-area: 1 / 2 / 2 / 4; padding: 0; border: 0; background: none; text-align: left; overflow-wrap: anywhere; }
+@media (hover: hover) { .ed-comment-main:hover .ed-comment-text { color: var(--orange-600); } }
+.ed-comment-main .ed-where { min-height: 23px; padding: 2px 84px 0 0; }
+.ed-comment-text { display: block; margin-top: 4px; color: var(--ink); white-space: pre-line; }
+.is-done .ed-comment-text { color: #5d5149; text-decoration: line-through; }
+.ed-meta { grid-area: 2 / 2; align-self: center; color: #5d5149; font-size: 13px; }
+.ed-meta span:last-child { white-space: nowrap; }
+.ed-actions { grid-area: 2 / 3; display: flex; align-items: center; gap: 4px; margin-right: -9px; }
+.ed-action { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--orange-600) !important; }
+.ed-action:hover { background: rgb(168 70 41 / 12%); }
+.ed-action svg { width: 19px; height: 19px; }
+.ed-sure { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #9b2c12; color: #fff !important; font-size: 13px !important; font-weight: 600 !important; }
+
 .ed-gate { position: fixed; inset: 0; margin: auto; width: min(430px, calc(100vw - 32px)); height: fit-content; padding: 26px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); }
 .ed-gate::backdrop { background: rgba(34, 21, 15, 0.55); }
 .ed-gate form { display: grid; gap: 14px; }
 .ed-gate .ed-foot { padding: 8px 0 0; border: 0; }
 
-/* where one row does not fit: modes and Save, then hidden text | unsaved count | minimize */
+/* where one row does not fit: modes and Save, then the lists and minimize */
 @media (max-width: 780px) {
-  .ed-bar { bottom: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 2px 0; border-radius: 26px; }
-  .ed-row { grid-column: 1 / -1; }
-  .ed-bar > .ed-count { grid-area: 2 / 1; }
-  .ed-bar > .ed-count--unsaved { grid-area: 2 / 2; }
-  .ed-minimize { grid-area: 2 / 3; }
+  .ed-bar { bottom: 10px; flex-wrap: wrap; gap: 2px 0; width: min(440px, calc(100vw - 16px)); border-radius: 26px; }
+  .ed-row { flex: 1 0 100%; justify-content: space-between; }
+  .ed-modes { flex: 1; }
+  .ed-modes button { flex: 1 0 auto; justify-content: center; }
+  .ed-minimize { margin-left: auto; }
   .ed-status { bottom: 116px; }
 }
+@media (max-width: 480px) {
+  .ed-modes button { padding: 0 8px; }
+  .ed-modes .ed-icon { display: none; }
+  .ed-count { padding: 0 3px; font-size: 13px !important; }
+  .ed-count--hidden { padding-left: 6px; }
+  .ed-minimize { width: 32px; }
+}
 @media (max-width: 360px) {
-  .ed-modes button { padding: 0 9px; }
-  .ed-count { padding: 0 6px; font-size: 14px !important; }
+  .ed-modes button { padding: 0 4px; font-size: 14px !important; }
 }
 @media (max-width: 700px) {
   .ed-panel, .ed-panel.is-left { top: auto; left: 0; right: 0; width: auto; max-height: 62vh; border-radius: 16px 16px 0 0; }
+  /* number and category on top, everything else below, actions down the right side */
+  .ed-list .ed-comment { grid-template-columns: auto minmax(0, 1fr) auto; padding-bottom: 14px; }
+  .ed-id { grid-area: 1 / 1; min-width: 0; }
+  .ed-tag { grid-area: 1 / 2; align-self: center; justify-self: start; }
+  .ed-comment-main { grid-area: 2 / 1 / 3 / 3; }
+  .ed-comment-main .ed-where { min-height: 0; padding: 4px 0 0; }
+  .ed-meta { grid-area: 3 / 1 / 4 / 3; margin-top: 8px !important; }
+  .ed-actions { grid-area: 1 / 3 / 4 / 4; flex-direction: column; justify-content: center; align-items: flex-end; gap: 2px; margin-right: -12px; }
+  .ed-action { width: 44px; height: 44px; }
+  .ed-sure { min-height: 44px; }
 }

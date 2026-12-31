@@ -1,6 +1,9 @@
 // The staging editor: passcode, click-to-edit slide-over, list of changes and saving.
+// Comments are in commenting.ts.
 // Only loaded when the site is built with SITE_EDITOR=1.
 import { fill, plural } from '../i18n/format.ts';
+import { createCommenting } from './commenting.ts';
+import { BUBBLE, button, h, icon, problemLine, store, type Child } from './dom.ts';
 import css from './editor.css?inline';
 import { createField } from './field.ts';
 import { checkAnswer, pieces } from './markup.ts';
@@ -26,54 +29,18 @@ const DRAFTS = `editor-drafts-${language}`;
 let texts: Record<string, string> = {};
 let notes: Record<string, { note: string; answer: Value }> = {};
 let drafts: Record<string, Draft> = {};
-let editing = false;
+type Mode = 'edit' | 'comment' | 'use';
+let mode: Mode = 'use';
 let saving = false;
 
 /* ---------- Small helpers ---------- */
 
-type Child = Node | string | false | null | undefined;
-function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, any> = {}, ...children: Child[]) {
-  const element = document.createElement(tag);
-  for (const [name, value] of Object.entries(props)) {
-    if (name.startsWith('on')) element.addEventListener(name.slice(2), value);
-    else if (name in element) (element as any)[name] = value;
-    else element.setAttribute(name, value);
-  }
-  element.append(...children.filter((c): c is Node | string => !!c));
-  return element;
-}
-const button = (text: string, onclick: () => void, className = 'ed-button') => h('button', { type: 'button', className, onclick }, text);
-
-const icon = (paths: string) =>
-  h('span', {
-    className: 'ed-icon',
-    'aria-hidden': 'true',
-    innerHTML: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`,
-  });
 const PENCIL = '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>';
 const POINTER = '<path d="M5 3l14 8-6.2 1.8L9.5 19z"/>';
 const DISK = '<path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>';
 const SPINNER = '<path d="M21 12a9 9 0 1 1-9-9"/>';
 const SHRINK = '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>';
 const ENLARGE = '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>';
-
-const store = {
-  get: (area: Storage, key: string) => {
-    try {
-      return area.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  set: (area: Storage, key: string, value: string | null) => {
-    try {
-      if (value === null) area.removeItem(key);
-      else area.setItem(key, value);
-    } catch {
-      // storage blocked: edits still work until the page is closed
-    }
-  },
-};
 
 /** "about.glance.title" -> "About › Glance › Title" */
 const nameOf = (key: string) =>
@@ -117,12 +84,12 @@ function change(key: string, to: Value) {
 
 /* ---------- Server ---------- */
 
-async function ask(init: { method?: string; body?: string } = {}, passcode = store.get(sessionStorage, PASSCODE) ?? '') {
+async function request(url: string, init: { method?: string; body?: string } = {}, passcode = store.get(sessionStorage, PASSCODE) ?? '') {
   let response: Response;
   try {
     // header values must be plain characters
     const safe = /^[\x20-\x7e]*$/.test(passcode) ? passcode : '';
-    response = await fetch(init.method ? API : `${API}?lang=${language}`, { ...init, headers: { 'x-editor-passcode': safe } });
+    response = await fetch(url, { ...init, headers: { 'x-editor-passcode': safe } });
   } catch {
     return { status: 0, body: { error: 'offline' } as any };
   }
@@ -132,7 +99,7 @@ async function ask(init: { method?: string; body?: string } = {}, passcode = sto
 const problemText = (error: string) => (words.problems as Record<string, string>)[error] ?? words.problems.github;
 
 async function unlock(passcode: string): Promise<string | null> {
-  const { status, body } = await ask({}, passcode);
+  const { status, body } = await request(`${API}?lang=${language}`, {}, passcode);
   if (status !== 200) return body.error ?? 'github';
   store.set(sessionStorage, PASSCODE, passcode);
   ({ texts, notes } = body);
@@ -169,7 +136,7 @@ async function save() {
   updateBar();
   // local editing reloads the page on save: show the message after that
   if (build === 'local') store.set(sessionStorage, SAVED, build);
-  const { status, body } = await ask({ method: 'POST', body: JSON.stringify({ lang: language, changes }) });
+  const { status, body } = await request(API, { method: 'POST', body: JSON.stringify({ lang: language, changes }) });
   saving = false;
   if (status !== 200) store.set(sessionStorage, SAVED, null);
 
@@ -242,6 +209,7 @@ const root = h('div', { id: 'site-editor' });
 const status = h('p', { className: 'ed-status', role: 'status', hidden: true });
 const modes = h('div', { className: 'ed-modes', role: 'group' });
 const countButton = button('', () => showChanges(), 'ed-count ed-count--unsaved');
+const commentsButton = button('', () => commenting.showList(), 'ed-count ed-count--comments');
 const saveButton = button('', save, 'ed-button ed-button--main ed-save');
 const bar = h(
   'div',
@@ -249,6 +217,7 @@ const bar = h(
   h('div', { className: 'ed-row' }, modes, saveButton),
   h('button', { type: 'button', className: 'ed-count ed-count--hidden', title: words.bar.otherHint, onclick: () => showOther() }, words.bar.other),
   countButton,
+  commentsButton,
   h('button', { type: 'button', className: 'ed-minimize', title: words.bar.minimize, 'aria-label': words.bar.minimize, onclick: () => minimize(true) }, icon(SHRINK)),
 );
 // what is left of the bar while it is minimized
@@ -267,7 +236,7 @@ function showStatus(text: string, problem = false) {
   status.textContent = text;
   status.classList.toggle('is-problem', problem);
   status.hidden = false;
-  if (text === words.status.live || text === words.status.link) statusTimer = window.setTimeout(() => (status.hidden = true), 6000);
+  if (text === words.status.live || text === words.status.link || Object.values<unknown>(words.comments).includes(text)) statusTimer = window.setTimeout(() => (status.hidden = true), 6000);
 }
 
 function updateBar() {
@@ -277,7 +246,7 @@ function updateBar() {
   countButton.hidden = !count;
   showButton.setAttribute('aria-label', [words.bar.show, unsaved].filter(Boolean).join(', '));
   showButton.replaceChildren(
-    icon(editing ? PENCIL : POINTER),
+    icon(MODES.find(([value]) => value === mode)![2]),
     words.bar.minimized,
     ...(count ? [h('span', { className: 'ed-badge' }, String(count))] : []),
     icon(ENLARGE),
@@ -291,15 +260,23 @@ function updateBar() {
   for (const element of [saveButton, panelSave]) element.disabled = saving || !count;
 }
 
-function setMode(edit: boolean) {
-  editing = edit;
-  store.set(sessionStorage, MODE, edit ? 'edit' : 'use');
-  document.documentElement.classList.toggle('site-editing', edit);
+const MODES = [
+  ['edit', words.bar.edit, PENCIL],
+  ['comment', words.bar.comment, BUBBLE],
+  ['use', words.bar.use, POINTER],
+] as const;
+
+function setMode(next: Mode) {
+  mode = next;
+  store.set(sessionStorage, MODE, next);
+  document.documentElement.classList.toggle('site-editing', next === 'edit');
+  document.documentElement.classList.toggle('site-commenting', next === 'comment');
   modes.replaceChildren(
-    ...([[true, words.bar.edit, PENCIL], [false, words.bar.use, POINTER]] as const).map(([value, text, paths]) =>
-      h('button', { type: 'button', 'aria-pressed': String(value === edit), onclick: () => setMode(value) }, icon(paths), text),
+    ...MODES.map(([value, text, paths]) =>
+      h('button', { type: 'button', 'aria-pressed': String(value === next), onclick: () => setMode(value) }, icon(paths), text),
     ),
   );
+  commenting.setOn(next === 'comment');
   updateBar();
 }
 
@@ -307,16 +284,24 @@ function setMode(edit: boolean) {
 
 const panelSave = button(words.bar.save, save, 'ed-button ed-button--main');
 const panel = h('div', { className: 'ed-panel', role: 'dialog', 'aria-modal': 'false', hidden: true });
-let selected: HTMLElement | null = null;
+let selected: Element | null = null;
 
 function closePanel() {
   panel.hidden = true;
-  root.classList.remove('has-panel');
+  root.classList.remove('has-panel', 'has-comments', 'is-writing');
+  commenting.closed();
   selected?.classList.remove('is-selected');
   selected = null;
 }
 
-function openPanel(title: string, where: string, body: Child[], foot: Child[] = [], source: HTMLElement | null = null) {
+/** Puts the panel on the other side of what it is about, so that stays in view. */
+function beside(source: Element) {
+  const box = source.getBoundingClientRect();
+  panel.classList.toggle('is-left', box.left + Math.min(box.width, 300) / 2 > innerWidth / 2);
+}
+
+/** `kind` is what the panel is for: comments are saved on their own, without the Save button. */
+function openPanel(title: string, where: string, body: Child[], foot: Child[] = [], source: Element | null = null, kind: 'text' | 'comment' | 'comments' = 'text') {
   closePanel();
   panel.setAttribute('aria-label', title);
   panel.replaceChildren(
@@ -327,22 +312,21 @@ function openPanel(title: string, where: string, body: Child[], foot: Child[] = 
       button('×', closePanel, 'ed-close'),
     ),
     h('div', { className: 'ed-body' }, ...body),
-    h('div', { className: 'ed-foot' }, ...foot, button(words.panel.done, closePanel), panelSave),
+    h('div', { className: 'ed-foot' }, ...foot, ...(kind === 'text' ? [button(words.panel.done, closePanel), panelSave] : [])),
   );
   panel.querySelector('.ed-close')!.setAttribute('aria-label', words.panel.close);
-  // open on the other side of what is being edited, so it stays in view
-  const box = source?.getBoundingClientRect();
-  panel.classList.toggle('is-left', !!box && box.left + Math.min(box.width, 300) / 2 > innerWidth / 2);
+  panel.classList.remove('is-left');
+  if (source) beside(source);
   panel.hidden = false;
   root.classList.add('has-panel');
+  root.classList.toggle('has-comments', kind === 'comments');
+  root.classList.toggle('is-writing', kind === 'comment');
   if (source) {
     selected = source;
     source.classList.add('is-selected');
     if (innerWidth < 700) scrollBy({ top: source.getBoundingClientRect().top - 110, behavior: 'smooth' });
   }
 }
-
-const problemLine = () => h('p', { className: 'ed-problem', role: 'alert' });
 
 function editText(key: string, source: HTMLElement | null = null, later = false) {
   const raw = textOf(key);
@@ -517,7 +501,12 @@ function targetAt(e: MouseEvent): HTMLElement | null {
 document.addEventListener(
   'click',
   (e) => {
-    if (!editing || root.contains(e.target as Node)) return;
+    if (mode === 'use' || root.contains(e.target as Node)) return;
+    if (mode === 'comment') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return commenting.click(e);
+    }
     const target = targetAt(e);
     if (!target) {
       // a click just beside the text should not lead away from the page
@@ -539,6 +528,21 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !panel.hidden) closePanel();
 });
 
+/* ---------- Comments ---------- */
+
+const commenting = createCommenting({
+  root,
+  request,
+  problemText,
+  openPanel,
+  closePanel,
+  beside,
+  showStatus,
+  textAt: targetAt,
+  onCount: (count) => (commentsButton.textContent = fill(words.bar.comments, { count })),
+});
+commentsButton.textContent = fill(words.bar.comments, { count: '…' });
+
 /* ---------- Passcode ---------- */
 
 const opener = button(words.open, () => showPasscode(), 'ed-button ed-button--main ed-open');
@@ -548,7 +552,9 @@ function start() {
   gate.close();
   opener.hidden = true;
   minimize(store.get(sessionStorage, MINIMIZED) === '1', false);
-  setMode(store.get(sessionStorage, MODE) !== 'use');
+  const last = store.get(sessionStorage, MODE);
+  setMode(last === 'use' || last === 'comment' ? last : 'edit');
+  commenting.begin();
   const saved = store.get(sessionStorage, SAVED);
   if (saved) waitForBuild(saved);
   if (Object.values(drafts).some((d) => d.conflict)) showChanges();

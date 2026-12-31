@@ -1,7 +1,12 @@
-// Answers the editor's requests. Used by the Netlify Function and by local editing.
+// Answers the editor's requests. Used by the Netlify Functions and by local editing.
+// /api/editor
 //   GET  ?lang=en            the newest text
 //   POST { lang, changes }   saves them as one commit
+// /api/comments
+//   GET                      all comments
+//   POST { action, ... }     adds, marks or deletes one, and answers with all comments
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { applyAction, COMMENTS, type CommentFile } from './comments.ts';
 import { ANSWERS, applyChanges, BASE, NOTES, readAll, TEXT_FILES, textPath, type Change, type Files } from './save.ts';
 
 /** Where the i18n files are kept */
@@ -27,11 +32,18 @@ const same = (a: string, b: string) => {
 const isChange = (c: any): c is Change =>
   c && typeof c.key === 'string' && [c.from, c.to].every((v) => v === true || v === null || typeof v === 'string');
 
+async function checkPasscode(request: Request, passcode: string) {
+  if (same(request.headers.get('x-editor-passcode') ?? '', passcode)) return null;
+  await new Promise((done) => setTimeout(done, WRONG_PASSCODE_DELAY));
+  return reply(401, { error: 'passcode' });
+}
+
+/** Somebody else committed at the same moment: worth starting again from their version. */
+const moved = (error: unknown, attempt: number) => (error as { status?: number }).status === 422 && attempt < 2;
+
 export async function handle(request: Request, passcode: string, repo: Repo): Promise<Response> {
-  if (!same(request.headers.get('x-editor-passcode') ?? '', passcode)) {
-    await new Promise((done) => setTimeout(done, WRONG_PASSCODE_DELAY));
-    return reply(401, { error: 'passcode' });
-  }
+  const refused = await checkPasscode(request, passcode);
+  if (refused) return refused;
 
   const load = async (language: string) => {
     const commit = await repo.head();
@@ -72,7 +84,48 @@ export async function handle(request: Request, passcode: string, repo: Repo): Pr
       try {
         return reply(200, { commit: await repo.commit(commit, result.changed, message), count: result.count });
       } catch (error) {
-        if (!((error as { status?: number }).status === 422) || attempt === 2) throw error;
+        if (!moved(error, attempt)) throw error;
+      }
+    }
+  } catch (error) {
+    console.error(error);
+    return reply(502, { error: 'github' });
+  }
+}
+
+export async function handleComments(request: Request, passcode: string, repo: Repo): Promise<Response> {
+  const refused = await checkPasscode(request, passcode);
+  if (refused) return refused;
+
+  const load = async () => {
+    const commit = await repo.head();
+    return { commit, file: (await repo.read(commit, [COMMENTS]))[COMMENTS] as CommentFile | undefined };
+  };
+
+  try {
+    if (request.method === 'GET') return reply(200, { comments: (await load()).file?.comments ?? [] });
+    if (request.method !== 'POST') return reply(405, { error: 'request' });
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return reply(413, { error: 'request' });
+    let action: unknown;
+    try {
+      action = JSON.parse(raw);
+    } catch {
+      return reply(400, { error: 'request' });
+    }
+
+    for (let attempt = 0; ; attempt += 1) {
+      const { commit, file } = await load();
+      const result = applyAction(file, action, new Date().toISOString());
+      if (!result) return reply(400, { error: 'request' });
+      const answer = () => reply(200, { comments: result.file.comments });
+      if (!result.message) return answer();
+      try {
+        // comments are not part of the site, so there is nothing to rebuild
+        await repo.commit(commit, { [COMMENTS]: `${JSON.stringify(result.file, null, 2)}\n` }, `comments: ${result.message} [skip netlify]`);
+        return answer();
+      } catch (error) {
+        if (!moved(error, attempt)) throw error;
       }
     }
   } catch (error) {
