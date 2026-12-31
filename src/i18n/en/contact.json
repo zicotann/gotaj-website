@@ -4,8 +4,13 @@
     "description": "Tell us the glove type, what you need and what you want to improve. Send a drawing, a photo or a sample former."
   },
   "hero": {
-    "title": "Tell us what you need to make.",
-    "intro": "We reply with what fits your line and what is still missing."
+    "title": "Talk to our team <accent>in Malaysia.</accent>",
+    "intro": "Questions about a former, a surface finish or a factory visit? Reach Matthew directly by phone, email or chat."
+  },
+  "team": {
+    "chat": "Chat with Matthew",
+    "locationLabel": "Our location",
+    "location": "Kapar, Selangor, Malaysia"
   },
   "form": {
     "title": "Request <accent>a quote.</accent>",
@@ -45,14 +50,15 @@
   },
   "visit": {
     "title": "Visit and hours",
-    "address": "Gotaj Ceramics, Malaysia",
+    "address": "Lot 4813, Batu 15 1/2, Jalan Kapar, 42200 Kapar, Selangor, Malaysia",
     "hours": "Working hours",
     "map": "Map, location to confirm"
   },
   "faq": {
     "eyebrow": "Before you ask",
     "title": "Common <accent>questions.</accent>",
-    "button": "Start with the form",
+    "ready": "Ready to start a request?",
+    "button": "Start a request",
     "items": {
       "leadTime": {
         "question": "What is the lead time?",

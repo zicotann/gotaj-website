@@ -68,7 +68,6 @@
     "form": "gap: form not connected, nothing is sent",
     "replyTime": "gap: confirm reply time",
     "numbers": "gap: numbers",
-    "address": "gap: city, state and full address",
     "hours": "gap: working hours and time zone",
     "leadTime": "gap: typical lead time",
     "minimumOrder": "gap: minimum order quantity",
