@@ -38,8 +38,8 @@ const requests = [
         <input type="hidden" name="form-name" value="rfq" />
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off" />
         <ol class="steps">
-          <li aria-current="step"><span>1</span>{t.requestStep}</li>
-          <li><span>2</span>{t.identity}</li>
+          <li><button type="button" aria-current="step"><span>1</span>{t.requestStep}</button></li>
+          <li><button type="button"><span>2</span>{t.identity}</button></li>
         </ol>
         <fieldset>
           <legend tabindex="-1">{t.needs}</legend>
@@ -155,6 +155,7 @@ const requests = [
   details.addEventListener('input', () => details.setCustomValidity(''));
   const [request, identity] = form.querySelectorAll('fieldset');
   const steps = form.querySelector<HTMLOListElement>('.steps')!;
+  const [requestStep, detailsStep] = steps.querySelectorAll('button');
   const actions = form.querySelector<HTMLElement>('.actions')!;
   const back = actions.querySelector<HTMLButtonElement>('[data-back]')!;
   const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
@@ -164,8 +165,10 @@ const requests = [
   function showStep(step: HTMLFieldSetElement, focus = true) {
     const first = step === request;
     // Keep the request enabled so its fields and attachment are included in FormData.
-    steps.children[first ? 1 : 0].removeAttribute('aria-current');
-    steps.children[first ? 0 : 1].setAttribute('aria-current', 'step');
+    requestStep.disabled = first;
+    detailsStep.disabled = !first;
+    (first ? detailsStep : requestStep).removeAttribute('aria-current');
+    (first ? requestStep : detailsStep).setAttribute('aria-current', 'step');
     request.hidden = !first;
     identity.hidden = identity.disabled = first;
     back.hidden = first;
@@ -178,6 +181,8 @@ const requests = [
   }
   showStep(request, false);
   back.addEventListener('click', () => showStep(request));
+  requestStep.addEventListener('click', () => showStep(request));
+  detailsStep.addEventListener('click', () => form.requestSubmit(button));
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -196,7 +201,7 @@ const requests = [
       showStep(identity);
       return;
     }
-    back.disabled = true;
+    requestStep.disabled = back.disabled = true;
     error.hidden = true;
     button.disabled = true;
     try {
@@ -209,7 +214,7 @@ const requests = [
       steps.hidden = actions.hidden = true;
     } catch {
       error.hidden = false;
-      back.disabled = button.disabled = false;
+      requestStep.disabled = back.disabled = button.disabled = false;
     }
   });
 </script>
@@ -302,15 +307,22 @@ const requests = [
     margin: 0 0 24px;
     list-style: none;
   }
-  .steps li {
+  .steps button {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-bottom: 12px;
+    width: 100%;
+    padding: 6px 0 12px;
+    background: none;
+    border: none;
     border-bottom: 3px solid var(--line);
+    font: inherit;
     color: var(--muted);
     font-weight: 600;
   }
+  .steps button:disabled { cursor: default; }
+  .steps button:enabled:hover { color: var(--orange-600); border-color: var(--orange); }
+  .steps button:focus-visible { outline: 2px solid var(--orange-600); outline-offset: 3px; }
   .steps span {
     display: grid;
     place-items: center;
@@ -345,7 +357,7 @@ const requests = [
     .product:not([hidden]) { flex-direction: column; align-items: start; }
   }
   @media (max-width: 480px) {
-    .steps li { font-size: var(--text-label); gap: 5px; }
+    .steps button { font-size: var(--text-label); gap: 5px; }
     .fields { grid-template-columns: 1fr; }
     form { padding: 16px; }
     .actions .btn { padding-inline: 12px; }
