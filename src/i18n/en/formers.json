@@ -5,14 +5,9 @@
   },
   "hero": {
     "title": "Made to your <br/>specification.",
-    "intro": "We make formers for surgical, examination, industrial, household and PVC / vinyl gloves, and review custom shapes from a drawing or sample.",
-    "button": "See the formers"
+    "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors."
   },
   "range": {
-    "eyebrow": "Our ceramic range",
-    "title": "Superior clay. <accent>Innovative <br/>craftsmanship.</accent>",
-    "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors.",
-    "footnote": "Every former is made to your drawing or sample and confirmed at the sampling stage.",
     "searchLabel": "Search formers",
     "searchPlaceholder": "Search formers, e.g. surgical, household",
     "found": {
@@ -32,45 +27,39 @@
         "subtitle": "Uncommon & specialty · {count}"
       }
     },
-    "use": "Use",
-    "sizes": "Sizes",
+    "customise": {
+      "title": "Specs can be customised.",
+      "text": "Every former is made to your drawing or sample and confirmed at the sampling stage."
+    },
     "add": "Add to quote",
     "added": "Added ✓",
-    "specifications": "Specifications",
+    "inquire": "Enquire",
+    "specifications": "View spec sheet",
     "askSpecifications": "Ask for specs",
-    "height": "Height",
-    "coating": "Surface finish",
-    "texture": "Texture",
-    "coatings": "Glazed, matte glazed or unglazed",
-    "textures": "Sand blast, spray-on or pattern",
     "items": {
       "examination": {
         "name": "Examination glove former",
         "text": "To produce examination, industrial and general hand gloves.",
-        "use": "Examination, industrial and general hand gloves",
-        "sizes": "XS to XXL",
-        "height": "360mm, 380mm, 400 mm, 420mm"
+        "use": "Examination, industrial and general hand gloves"
       },
       "surgical": {
         "name": "Surgical glove former",
-        "text": "To produce gloves for surgical use.",
-        "use": "Surgical gloves",
-        "sizes": "5.5 to 10.0",
-        "height": "400mm, 412 mm, 450mm"
+        "text": "To produce close-fitting gloves for surgeons and operating theatre teams.",
+        "use": "Surgical gloves"
       },
       "electrical": {
         "name": "Electrical glove former",
-        "text": "To produce gloves for electrical resistance.",
+        "text": "To produce insulating gloves that help protect electricians and line workers from shock.",
         "use": "Electrical gloves"
       },
       "household": {
         "name": "Household glove former",
-        "text": "To produce gloves for household use.",
+        "text": "To produce reusable gloves for dishwashing, cleaning and other chores at home.",
         "use": "Household gloves"
       },
       "pvc": {
         "name": "PVC / vinyl glove former",
-        "text": "To produce gloves for the food and beverage industry.",
+        "text": "To produce PVC and vinyl gloves for handling food in the food and beverage industry.",
         "use": "Food and beverage gloves"
       },
       "industrial": {
