@@ -1,6 +1,5 @@
 ---
 import ImagePlaceholder from './ImagePlaceholder.astro';
-import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
@@ -44,7 +43,6 @@ const photos = [t.before, t.after];
           </li>
         ))}
       </ul>
-      <p class="rework__note"><Note id="formers.rework" /></p>
       <button type="button" data-chat="rework" aria-haspopup="dialog" class="btn btn--primary">{t.button} <span class="arrow">→</span></button>
     </div>
 
@@ -73,7 +71,6 @@ const photos = [t.before, t.after];
 
   .rework__text {
     margin-block: 18px 22px;
-    max-width: 50ch;
     font-size: var(--text-body);
     color: var(--muted);
   }
@@ -113,8 +110,7 @@ const photos = [t.before, t.after];
 
   .rework__link:hover { text-decoration-thickness: 2px; }
 
-  .rework__note { margin-block: 18px 24px; }
-  .rework__note:empty { margin-bottom: 6px; }
+  .rework__copy .btn { margin-top: 24px; }
 
   .rework__photos {
     display: grid;
