@@ -118,7 +118,9 @@
   },
   "choices": {
     "eyebrow": "Options",
-    "title": "Explore customisation options",
+    "summary": "Customise the shape, length, finish and texture of your formers.",
+    "title": "View options",
+    "hide": "Hide options",
     "intro": "We can match a drawing or sample. Options depend on the type of former.",
     "items": [
       {

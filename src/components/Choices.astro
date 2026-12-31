@@ -8,10 +8,18 @@ const t = text.formers.choices;
 
 <div id="choices">
   <button type="button" aria-expanded="false" aria-controls="former-options">
-    {t.title}
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="m5 9 7 7 7-7" />
+    <svg class="sliders" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 7h10m6 0h4M2 17h4m6 0h10" />
+      <circle cx="15" cy="7" r="3" /><circle cx="9" cy="17" r="3" />
     </svg>
+    <span class="summary">{t.summary}</span>
+    <span class="action">
+      <span class="show">{t.title}</span>
+      <span class="hide">{t.hide}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 9 7 7 7-7" />
+      </svg>
+    </span>
   </button>
   <div id="former-options" inert>
     <div class="choices__body">
@@ -46,9 +54,13 @@ const t = text.formers.choices;
 <style>
   #choices { scroll-margin-top: 100px; margin-bottom: 20px; }
   button {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    width: 100%;
     align-items: center;
-    gap: 8px;
+    text-align: left;
+    gap: 5px 10px;
+    line-height: 1.5;
     border: 0;
     padding: 5px 0;
     background: transparent;
@@ -56,9 +68,13 @@ const t = text.formers.choices;
     font-size: var(--text-body);
     font-weight: 600;
   }
-  button:hover { text-decoration: underline; text-underline-offset: 4px; }
-  button svg { transition: transform 240ms ease; }
-  button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .summary { color: var(--ink); font-weight: 500; }
+  .action { display: inline-flex; align-items: center; gap: 5px; }
+  button[aria-expanded="false"] .hide,
+  button[aria-expanded="true"] .show { display: none; }
+  button:hover .action { text-decoration: underline; text-underline-offset: 4px; }
+  button .action svg { transition: transform 240ms ease; }
+  button[aria-expanded="true"] .action svg { transform: rotate(180deg); }
   #former-options {
     display: grid;
     grid-template-rows: 1fr;
@@ -68,7 +84,7 @@ const t = text.formers.choices;
   #former-options[inert] { grid-template-rows: 0fr; opacity: 0; }
   .choices__body { min-height: 0; overflow: hidden; }
   @media (prefers-reduced-motion: reduce) {
-    #former-options, button svg { transition: none; }
+    #former-options, button .action svg { transition: none; }
   }
   .choices__intro {
     margin-top: 12px;
@@ -109,6 +125,9 @@ const t = text.formers.choices;
   }
 
   @media (max-width: 720px) {
+    button { grid-template-columns: auto 1fr; }
+    .sliders { align-self: start; margin-top: 2px; }
+    .action { grid-column: 2; }
     .choices__grid { grid-template-columns: repeat(2, 1fr); }
   }
 
