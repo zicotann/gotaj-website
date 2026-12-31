@@ -4,19 +4,19 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import Cart from '../../components/Cart.astro';
 import { languagePaths, useI18n } from '../../i18n';
+import { countryNames } from '../../data/countries';
 import { contact } from '../../data/site';
 
 export function getStaticPaths() {
   return languagePaths();
 }
 
-const { text } = useI18n(Astro.url);
+const { text, language } = useI18n(Astro.url);
 const { rfq: t, form, team } = text.contact;
 const { basket } = text.common;
 const requests = [
   { id: 'samples', label: t.samples, icon: 'M12 2 2 7l10 5 10-5-10-5ZM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5' },
   { id: 'quote', label: t.quote, icon: 'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6' },
-  { id: 'custom', label: t.custom, icon: 'M15 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM10 8 3 21M14 8l7 13M5 11q7 9 14 0' },
 ];
 ---
 
@@ -37,8 +37,12 @@ const requests = [
         netlify-honeypot="website" data-rfq-form data-required={t.required}>
         <input type="hidden" name="form-name" value="rfq" />
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off" />
+        <ol class="steps">
+          <li aria-current="step"><span>1</span>{t.requestStep}</li>
+          <li><span>2</span>{t.identity}</li>
+        </ol>
         <fieldset>
-          <legend tabindex="-1"><span class="step mono-label">{t.firstStep}</span>{t.needs}</legend>
+          <legend tabindex="-1">{t.needs}</legend>
           <p class="instruction">{t.instruction}</p>
           <div class="options">
             {requests.map(({ id, label, icon }) => (
@@ -76,14 +80,18 @@ const requests = [
           </label>
         </fieldset>
         <fieldset class="identity">
-          <legend tabindex="-1"><span class="step mono-label">{t.secondStep}</span>{t.identity}</legend>
+          <legend tabindex="-1">{t.identity}</legend>
           <div class="fields">
             <label>{form.name}<input name="name" autocomplete="name" required /></label>
             <label>{t.company}<input name="company" autocomplete="organization" required /></label>
-            <label>{t.email}<input name="email" type="email" autocomplete="email" required /></label>
-            <label>{t.country}<input name="country" autocomplete="country-name" required /></label>
+            <label>{form.email}<input name="email" type="email" autocomplete="email" required /></label>
             <label>{t.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
-            <label>{t.industry}<input name="industry" /></label>
+            <label class="country">{t.country}
+              <select name="country" autocomplete="country-name" required>
+                <option value="" disabled selected>{t.chooseCountry}</option>
+                {countryNames(language).map(name => <option value={name}>{name}</option>)}
+              </select>
+            </label>
           </div>
         </fieldset>
         <div class="actions">
@@ -146,6 +154,7 @@ const requests = [
   }
   details.addEventListener('input', () => details.setCustomValidity(''));
   const [request, identity] = form.querySelectorAll('fieldset');
+  const steps = form.querySelector<HTMLOListElement>('.steps')!;
   const actions = form.querySelector<HTMLElement>('.actions')!;
   const back = actions.querySelector<HTMLButtonElement>('[data-back]')!;
   const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
@@ -155,6 +164,8 @@ const requests = [
   function showStep(step: HTMLFieldSetElement, focus = true) {
     const first = step === request;
     // Keep the request enabled so its fields and attachment are included in FormData.
+    steps.children[first ? 1 : 0].removeAttribute('aria-current');
+    steps.children[first ? 0 : 1].setAttribute('aria-current', 'step');
     request.hidden = !first;
     identity.hidden = identity.disabled = first;
     back.hidden = first;
@@ -195,7 +206,7 @@ const requests = [
       for (const fieldset of form.querySelectorAll('fieldset')) fieldset.hidden = true;
       success.hidden = false;
       success.scrollIntoView({ block: 'center' });
-      actions.hidden = true;
+      steps.hidden = actions.hidden = true;
     } catch {
       error.hidden = false;
       back.disabled = button.disabled = false;
@@ -234,7 +245,10 @@ const requests = [
   legend { padding: 0; font: 700 var(--heading-small)/1.15 var(--font-display); letter-spacing: -0.025em; }
   .instruction { color: var(--ink-soft); margin: 6px 0 14px; }
   .fields, .options { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .options { gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .options { gap: 12px; }
+  .selection + .fields { border-top: 1px solid var(--line); padding-top: 20px; }
+  .country { grid-column: 1 / -1; }
+  select { background: var(--paper); cursor: pointer; }
   label { display: block; font-weight: 500; min-width: 0; }
   .option {
     cursor: pointer;
@@ -260,7 +274,7 @@ const requests = [
   .product label { cursor: pointer; }
   .product .quantity:has(:disabled) { display: none; }
   .quantity input[type=number] { width: 102px; margin: 0; }
-  label input:not([type=checkbox]), textarea {
+  label input:not([type=checkbox]), select, textarea {
     display: block;
     margin-top: 5px;
     width: 100%;
@@ -273,24 +287,42 @@ const requests = [
   }
   textarea { resize: vertical; }
   label:has(> :required)::before { content: '*'; color: var(--orange-600); float: left; margin-right: 4px; }
-  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--orange-600); outline-offset: 2px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--orange-600); outline-offset: 2px; }
   fieldset > label, .identity .fields, [data-error] { margin-top: 20px; }
   .upload, .upload input[type=file] { font-size: var(--text-label); color: var(--ink-soft); }
   .upload input[type=file] { padding: 0; border: none; }
   input::file-selector-button { font: inherit; background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 12px; margin-right: 10px; cursor: pointer; }
   form { scroll-margin-top: 96px; }
   legend:focus { outline: none; }
-  .step { display: block; color: var(--orange-600); margin-bottom: 14px; }
-  .step::after {
-    content: '';
-    display: block;
-    height: 4px;
-    border-radius: var(--radius-pill);
-    margin-top: 10px;
-    background: linear-gradient(to right, var(--orange-fill) 50%, var(--sand) 50%);
+  .steps:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0;
+    margin: 0 0 24px;
+    list-style: none;
   }
-  legend { width: 100%; }
-  .identity .step::after { background: var(--orange-fill); }
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--line);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .steps span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--cream);
+    font-size: var(--text-label);
+  }
+  .steps [aria-current] { color: var(--orange-600); border-color: var(--orange-fill); }
+  .steps [aria-current] span { background: var(--orange-fill); color: var(--paper); }
   .actions:not([hidden]) { display: flex; gap: 12px; margin-top: 24px; }
   .btn--primary { flex: 1; }
   .btn[hidden] { display: none; }
@@ -313,6 +345,7 @@ const requests = [
     .product:not([hidden]) { flex-direction: column; align-items: start; }
   }
   @media (max-width: 480px) {
+    .steps li { font-size: var(--text-label); gap: 5px; }
     .fields { grid-template-columns: 1fr; }
     form { padding: 16px; }
     .actions .btn { padding-inline: 12px; }

@@ -76,7 +76,7 @@
   },
   "rfq": {
     "title": "Request a Quote",
-    "intro": "Choose what you need and share your specifications. Matthew will follow up on samples, pricing or custom tooling.",
+    "intro": "Choose what you need and share your specifications. Matthew will follow up on samples or pricing.",
     "qty": "Quantity",
     "details": "Product & specifications",
     "hint": "Product, finish, tolerances or delivery timeline",
@@ -88,23 +88,20 @@
     "success": "Thank you. We received your request.",
     "optional": "Optional",
     "question": "Have a quick question?",
-    "firstStep": "Step 1 of 2",
-    "secondStep": "Step 2 of 2",
+    "requestStep": "Your request",
     "continue": "Continue",
     "back": "Back",
     "needs": "What do you need?",
     "instruction": "Select one or more options.",
     "samples": "Request samples",
     "quote": "Request a quote",
-    "custom": "Custom development",
     "collapse": "Show selected only",
     "estimated": "Estimated quantity",
     "dimensions": "Size or dimensions",
     "specRequired": "Please describe the product and specifications.",
     "company": "Company",
-    "email": "Business email",
-    "country": "Destination country",
-    "phone": "Phone",
-    "industry": "Industry"
+    "country": "Country",
+    "chooseCountry": "Select a country",
+    "phone": "Phone"
   }
 }
