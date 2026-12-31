@@ -4,11 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import PageHero from '../../components/PageHero.astro';
 import Rich from '../../components/Rich.astro';
 import Range from '../../components/Range.astro';
-import Choices from '../../components/Choices.astro';
-import Approval from '../../components/Approval.astro';
 import Rework from '../../components/Rework.astro';
-import Sample from '../../components/Sample.astro';
-import CrossSell from '../../components/CrossSell.astro';
 import Footer from '../../components/Footer.astro';
 import Cart from '../../components/Cart.astro';
 import { languagePaths, useI18n } from '../../i18n';
@@ -29,25 +25,43 @@ const t = text.formers;
       <p class="formers-lede">
         {t.hero.intro}
       </p>
+      <p class="rework-prompt">
+        {t.hero.reworkPrompt}
+        <a class="rework-link" href="#rework">
+          {t.hero.rework}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v16m-6-6 6 6 6-6" />
+          </svg>
+        </a>
+      </p>
     </PageHero>
 
-    <Range bar={false} />
+    <Range />
     <Rework />
-    <Choices />
-    <Approval />
-
-    <Sample eyebrow={t.request.eyebrow} title={t.request.title} text={t.request.text} />
-
-    <CrossSell />
   </main>
   <Footer />
   <Cart />
 </BaseLayout>
 
 <style>
-  .formers-lede {
-    color: var(--ink-soft);
+  .formers-lede,
+  .rework-prompt {
     font-size: var(--text-lead);
-    max-width: 48ch;
+    color: var(--ink-soft);
   }
+
+  .rework-prompt { margin-top: 18px; }
+  .rework-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--orange-600);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .rework-link:hover { text-decoration-thickness: 2px; }
+
+  .formers-lede { max-width: 48ch; }
 </style>

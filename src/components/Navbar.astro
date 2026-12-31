@@ -8,6 +8,7 @@ const { actions, basket, brand, nav } = text.common;
 
 const links = [
   { label: nav.links.formers, page: '/formers' },
+  { label: nav.links.rework, page: '/formers#rework' },
   { label: nav.links.innovations, page: '/innovations' },
   { label: nav.links.results, page: '/results' },
   { label: nav.links.about, page: '/about' },
@@ -43,10 +44,9 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
     </nav>
 
     <div class="nav__cta">
-      <button type="button" class="nav__basket" aria-label={basket.buttonEmpty} aria-controls="cart" aria-haspopup="dialog" data-basket-button>
+      <button type="button" class="nav__basket" title={basket.name} aria-label={basket.buttonEmpty} aria-controls="cart" aria-haspopup="dialog" data-basket-button>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z" />
-          <path d="M9 10V6.5a3 3 0 0 1 6 0V10" />
+          <path d="m2 6 2 2 4-4M11 6h11M2 16l2 2 4-4M11 16h11" />
         </svg>
         <span class="nav__badge" data-basket-count hidden>0</span>
       </button>
@@ -77,13 +77,31 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
 
 <script>
   import { plural } from '../i18n/format';
-  import { subscribe, totalQty } from '../scripts/basket';
+  import { subscribe } from '../scripts/basket';
 
   const nav = document.querySelector<HTMLElement>('.nav')!;
   const labels = JSON.parse(nav.dataset.labels!);
   const toggle = nav.querySelector<HTMLButtonElement>('.nav__toggle')!;
   const menu = nav.querySelector<HTMLElement>('.menu')!;
   const behind = document.querySelectorAll<HTMLElement>('main, footer');
+
+  const rework = document.getElementById('rework');
+  if (rework) {
+    const formersLinks = nav.querySelectorAll('a[aria-current="page"]');
+    const reworkLinks = nav.querySelectorAll('a[href$="#rework"]');
+    // Highlight the section when it reaches the upper part of the viewport.
+    const observer = new IntersectionObserver(([entry]) => {
+      for (const link of formersLinks) {
+        if (entry.isIntersecting) link.removeAttribute('aria-current');
+        else link.setAttribute('aria-current', 'page');
+      }
+      for (const link of reworkLinks) {
+        if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin: '-80px 0px -65% 0px' });
+    observer.observe(rework);
+  }
 
   const setOpen = (open: boolean) => {
     nav.classList.toggle('is-open', open);
@@ -113,7 +131,7 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
     if (e.matches) setOpen(false);
   });
 
-  // quote basket: the button opens the slide-over and the badge shows the live count
+  // My selection: the button opens the slide-over and the badge shows the live count
   const basketButton = nav.querySelector<HTMLButtonElement>('[data-basket-button]')!;
   const basketCount = nav.querySelector<HTMLElement>('[data-basket-count]')!;
 
@@ -123,7 +141,7 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
   });
 
   subscribe((items) => {
-    const total = totalQty(items);
+    const total = items.length;
     basketCount.textContent = String(total);
     basketCount.hidden = total === 0;
     basketButton.setAttribute(
@@ -251,7 +269,10 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
 
   /* keeps the whole menu on one line down to the phone menu */
   @media (max-width: 1100px) {
-    .nav__links { gap: 20px; }
+    .nav__logo-sub { letter-spacing: 0.08em; }
+    .nav__inner { gap: 16px; }
+    .nav__links { gap: 20px; font-size: var(--text-small); }
+    .nav__cta { margin-left: 0; }
   }
 
   @media (max-width: 900px) {

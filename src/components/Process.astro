@@ -3,7 +3,7 @@ import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 import { fill } from '../i18n/format';
 
-const { text } = useI18n(Astro.url);
+const { path, text } = useI18n(Astro.url);
 const t = text.home.process;
 const { requestQuote } = text.common.actions;
 
@@ -33,7 +33,7 @@ const steps = [
         ))}
       </ol>
 
-      <a href="#request" class="btn btn--light">{requestQuote} <span class="arrow">→</span></a>
+      <a href={path('/rfq')} class="btn btn--light">{requestQuote} <span class="arrow">→</span></a>
     </aside>
 
     <div class="process__steps">
@@ -64,7 +64,7 @@ const steps = [
         <p class="process__foot-text">
           {t.photo.text}
         </p>
-        <a href="#request" class="btn btn--light btn--sm process__foot-cta">{requestQuote} <span class="arrow">→</span></a>
+        <a href={path('/rfq')} class="btn btn--light btn--sm process__foot-cta">{requestQuote} <span class="arrow">→</span></a>
       </div>
     </div>
   </div>

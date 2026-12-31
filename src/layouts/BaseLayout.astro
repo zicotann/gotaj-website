@@ -13,7 +13,10 @@ interface Props {
 const { title, description } = Astro.props;
 const { language, text } = useI18n(Astro.url);
 // Never include the staging editor's invisible markers in outgoing messages.
-const chat = JSON.stringify(text.common.chat, (_, value) =>
+const chat = JSON.stringify({
+  ...text.common.chat,
+  ...Object.fromEntries(Object.entries(text.formers.range.items).map(([id, item]) => ['former-' + id, item.name])),
+}, (_, value) =>
   editing && typeof value === 'string' ? plain(parse(value)) : value
 );
 ---

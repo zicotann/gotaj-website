@@ -1,51 +1,93 @@
 ---
 import Note from './Note.astro';
-import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
-const { path, text } = useI18n(Astro.url);
+const { text } = useI18n(Astro.url);
 const t = text.formers.choices;
 ---
 
-<section class="choices section" id="choices">
-  <div class="container">
-    <div class="choices__head">
-      <div>
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h2 class="h2"><Rich text={t.title} /></h2>
-      </div>
-      <p class="choices__intro">
-        {t.intro} <Note id="formers.options" />
-      </p>
+<div id="choices">
+  <button type="button" aria-expanded="false" aria-controls="former-options">
+    <svg class="sliders" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 7h10m6 0h4M2 17h4m6 0h10" />
+      <circle cx="15" cy="7" r="3" /><circle cx="9" cy="17" r="3" />
+    </svg>
+    <span class="summary">{t.summary}</span>
+    <span class="action">
+      <span class="show">{t.title}</span>
+      <span class="hide">{t.hide}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 9 7 7 7-7" />
+      </svg>
+    </span>
+  </button>
+  <div id="former-options" inert>
+    <div class="choices__body">
+      <p class="choices__intro">{t.intro} <Note id="formers.options" /></p>
+      <ul class="choices__grid">
+        {t.items.map((c) => (
+          <li class="choice">
+            <h3 class="choice__title">{c.title}</h3>
+            <p class="choice__text">{c.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
-
-    <ul class="choices__grid">
-      {t.items.map((c) => (
-        <li class="choice">
-          <h3 class="choice__title">{c.title}</h3>
-          <p class="choice__text">{c.text}</p>
-        </li>
-      ))}
-    </ul>
-
-    <p class="choices__note">
-      <Rich text={t.coating} tags={{ link: { href: path('/innovations#dipped-coating') } }} />
-    </p>
   </div>
-</section>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#choices button')!;
+  const panel = document.querySelector<HTMLElement>('#former-options')!;
+  function setExpanded(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+  }
+  toggle.addEventListener('click', () => setExpanded(panel.inert));
+  function expandLinkedOptions() {
+    if (location.hash === '#choices') setExpanded(true);
+  }
+  expandLinkedOptions();
+  window.addEventListener('hashchange', expandLinkedOptions);
+</script>
 
 <style>
-  .choices { background: var(--cream-2); }
-
-  .choices__head {
+  #choices { scroll-margin-top: 100px; margin-bottom: 20px; }
+  button {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 48px;
-    align-items: end;
+    grid-template-columns: auto 1fr auto;
+    width: 100%;
+    align-items: center;
+    text-align: left;
+    gap: 5px 10px;
+    line-height: 1.5;
+    border: 0;
+    padding: 5px 0;
+    background: transparent;
+    color: var(--orange-600);
+    font-size: var(--text-body);
+    font-weight: 600;
   }
-
-
+  .summary { color: var(--ink); font-weight: 500; }
+  .action { display: inline-flex; align-items: center; gap: 5px; }
+  button[aria-expanded="false"] .hide,
+  button[aria-expanded="true"] .show { display: none; }
+  button:hover .action { text-decoration: underline; text-underline-offset: 4px; }
+  button .action svg { transition: transform 240ms ease; }
+  button[aria-expanded="true"] .action svg { transform: rotate(180deg); }
+  #former-options {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 300ms ease, opacity 220ms ease;
+  }
+  #former-options[inert] { grid-template-rows: 0fr; opacity: 0; }
+  .choices__body { min-height: 0; overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    #former-options, button .action svg { transition: none; }
+  }
   .choices__intro {
+    margin-top: 12px;
     font-size: var(--text-body);
     color: var(--muted);
   }
@@ -53,7 +95,7 @@ const t = text.formers.choices;
   .choices__grid {
     list-style: none;
     padding: 0;
-    margin: 40px 0 0;
+    margin: 18px 0 6px;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 14px;
@@ -78,29 +120,14 @@ const t = text.formers.choices;
     color: var(--muted);
   }
 
-  .choices__note {
-    margin-top: 24px;
-    font-size: var(--text-body);
-    color: var(--ink-soft);
-  }
-
-  .choices__note :global(a) {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-  }
-
-  .choices__note :global(a:hover) { color: var(--orange-600); }
-
   @media (max-width: 1100px) {
     .choices__grid { grid-template-columns: repeat(3, 1fr); }
   }
 
   @media (max-width: 720px) {
-    .choices__head {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
+    button { grid-template-columns: auto 1fr; }
+    .sliders { align-self: start; margin-top: 2px; }
+    .action { grid-column: 2; }
     .choices__grid { grid-template-columns: repeat(2, 1fr); }
   }
 
