@@ -31,7 +31,7 @@
     },
     "add": "Select former",
     "added": "Selected",
-    "specifications": "View spec sheet",
+    "specifications": "View sample specifications",
     "items": {
       "examination": {
         "name": "Examination glove former",
@@ -108,7 +108,8 @@
         "C3": "Middle finger",
         "C4": "Ring finger",
         "C5": "Little finger"
-      }
+      },
+      "reference": "These specifications are for reference. Dimensions, finishes and textures can be tailored to your requirements."
     }
   },
   "custom": {
@@ -118,8 +119,8 @@
   },
   "choices": {
     "eyebrow": "Options",
-    "summary": "Customise the shape, length, finish and texture of your formers.",
-    "title": "View options",
+    "summary": "All formers can be made to your specifications.",
+    "title": "Explore customisation options",
     "hide": "Hide options",
     "intro": "We can match a drawing or sample. Options depend on the type of former.",
     "items": [
