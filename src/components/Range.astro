@@ -79,8 +79,8 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
                   ? <button type="button" class="card__link" aria-haspopup="dialog" data-specs={`specs-${id}`}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6" /></svg><span>{t.specifications}</span></button>
                   : null}
                 <div class="card__actions">
-                  <button type="button" class="btn btn--outline btn--sm card__add" data-select-former data-id={id} aria-pressed="false" aria-describedby={`name-${id}`}>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                  <button type="button" class="btn btn--sm card__add" data-select-former data-id={id} aria-pressed="false" aria-describedby={`name-${id}`}>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="plus" d="M12 5v14M5 12h14" /><path class="tick" d="m4 12 5 5L20 6" /></svg>
                     <span class="card__add-label"><span>{t.add}</span><span class="card__added">{t.added}</span></span>
                   </button>
                 </div>
@@ -93,7 +93,6 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
 
     {general.map((f) => hasSpecs(f.id) && <FormerSpecs id={f.id} name={t.items[f.id].name} />)}
 
-    <p class="approval">{t.approval}</p>
   </div>
 </section>
 
@@ -122,7 +121,6 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     const id = btn.dataset.id!;
     subscribe(items => {
       const selected = items.some(item => item.id === id);
-      btn.classList.toggle('is-added', selected);
       btn.setAttribute('aria-pressed', String(selected));
     });
     btn.addEventListener('click', () => {
@@ -394,18 +392,18 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     border-radius: 2px;
   }
 
-  .card__add { width: 100%; gap: 6px; }
-  .card__add.is-added { background: var(--ink); color: white; }
+  .card__add {
+    width: 100%;
+    gap: 6px;
+    color: var(--orange-600);
+    background: color-mix(in srgb, var(--orange) 12%, transparent);
+  }
+  .card__add:hover { background: var(--orange-050); }
+  .card__add[aria-pressed="true"] { background: var(--orange-fill); color: var(--paper); }
+  .card__add[aria-pressed="true"]:hover { background: var(--orange-600); }
   .card__desc + .card__actions { margin-top: auto; }
-  .approval { margin-top: 26px; color: var(--ink-soft); text-align: center; }
-
-  /* both labels share one spot, so the button keeps its width when it confirms */
-  .card__add-label { display: grid; }
-  .card__add-label > * { grid-area: 1 / 1; }
-  .card__added,
-  .is-added .card__add-label > :first-child,
-  .is-added svg { visibility: hidden; }
-  .is-added .card__added { visibility: visible; }
+  [aria-pressed="false"] :is(.tick, .card__added),
+  [aria-pressed="true"] :is(.plus, .card__add-label > :first-child) { display: none; }
 
   @media (max-width: 720px) {
     /* search moves above the tabs, which keep their line against the cards */

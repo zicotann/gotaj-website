@@ -25,7 +25,15 @@ const t = text.formers;
       <p class="formers-lede">
         {t.hero.intro}
       </p>
-      <a class="rework-link" href="#rework">{t.hero.rework} ↓</a>
+      <a class="rework-link" href="#rework">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-5v5h5M4 14a8.2 8.2 0 0 0 14 4l3-3m0 5v-5h-5" />
+        </svg>
+        {t.hero.rework}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v16m-6-6 6 6 6-6" />
+        </svg>
+      </a>
     </PageHero>
 
     <Range />
@@ -36,8 +44,22 @@ const t = text.formers;
 </BaseLayout>
 
 <style>
-  .rework-link { display: inline-block; margin-top: 14px; color: var(--orange-600); font-weight: 600; }
-  .rework-link:hover { text-decoration: underline; }
+  .rework-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 9px 15px;
+    color: var(--green-600);
+    background: var(--green-050);
+    border: 1px solid color-mix(in srgb, var(--green) 24%, transparent);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-small);
+    font-weight: 600;
+    transition: border-color 180ms ease;
+  }
+  .rework-link:hover { border-color: currentColor; }
+  .rework-link svg:last-child { margin-left: 4px; }
   .formers-lede {
     color: var(--ink-soft);
     font-size: var(--text-lead);
