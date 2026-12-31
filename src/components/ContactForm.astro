@@ -8,7 +8,7 @@ import { fill } from '../i18n/format';
 
 const { path, text } = useI18n(Astro.url);
 const { form, next, direct, visit } = text.contact;
-const { intentLabel, intents, gloveTypeLabel, gloveTypes } = text.common.request;
+const { intentLabel, intents } = text.common.request;
 ---
 
 <section class="contact section" id="request">
@@ -23,14 +23,12 @@ const { intentLabel, intents, gloveTypeLabel, gloveTypes } = text.common.request
         class="form"
         data-contact-form
         data-not-sent={fill(form.notSent, { email: contact.email })}
-        data-glove-type-label={gloveTypeLabel}
-        data-glove-types={JSON.stringify(gloveTypes)}
       >
         <fieldset class="form__intents">
           <legend class="form__label">{intentLabel}</legend>
           <div class="form__options">
             {/* the form sends the ids, which are the same in every language */}
-            {Object.entries(intents).filter(([id]) => id !== 'quote').map(([id, label], i) => (
+            {Object.entries(intents).map(([id, label], i) => (
               <label class="form__intent">
                 <input type="radio" name="intent" value={id} checked={i === 0} />
                 <span>{label}</span>
@@ -114,16 +112,6 @@ const { intentLabel, intents, gloveTypeLabel, gloveTypes } = text.common.request
   // Replace this handler when the form is connected.
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]')!;
   const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
-
-  // choices made in the short form on Home and Formers arrive in the address
-  const chosen = new URLSearchParams(location.search);
-  for (const radio of form.querySelectorAll<HTMLInputElement>('[name="intent"]')) {
-    if (radio.value === chosen.get('intent')) radio.checked = true;
-  }
-  const gloveTypes: Record<string, string> = JSON.parse(form.dataset.gloveTypes!);
-  const gloveType = gloveTypes[chosen.get('glove-type') ?? ''];
-  const message = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
-  if (gloveType && !message.value) message.value = `${form.dataset.gloveTypeLabel}: ${gloveType}\n`;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();

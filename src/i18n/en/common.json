@@ -132,26 +132,9 @@
     "intentLabel": "I would like to",
     "intents": {
       "samples": "Request samples",
-      "drawing": "Send a drawing",
-      "quote": "Get a quote"
+      "drawing": "Send a drawing"
     },
-    "eyebrow": "Start a request",
-    "title": "Send a drawing, a <br/>photo, <dark>or a <br/>sample.</dark>",
-    "text": "Tell us what you are making and what you need to improve. We will confirm the shape, finish, quantity and lead time before you commit.",
-    "formLabel": "Start a request",
-    "gloveTypeLabel": "Glove type",
-    "gloveTypes": {
-      "examination": "Examination",
-      "surgical": "Surgical",
-      "electrical": "Electrical",
-      "household": "Household",
-      "pvc": "PVC / vinyl",
-      "industrial": "Industrial / PPE",
-      "other": "Other"
-    },
-    "continue": "Continue",
-    "addFormers": "+ Add formers",
-    "chooseType": "Choose a type (optional)"
+    "question": "Have a quick question?"
   },
   "crossSell": {
     "eyebrow": "Beyond glove formers",

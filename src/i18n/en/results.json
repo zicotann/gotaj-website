@@ -67,27 +67,9 @@
       }
     }
   },
-  "trial": {
-    "eyebrow": "Your line",
-    "title": "Tell us about <accent>your challenges.</accent>",
-    "text": "Send a drawing, a photo or a sample former. Missing details are fine.",
-    "points": [
-      {
-        "lead": "Send what you have:",
-        "text": "drawing, photo or sample, with the glove type."
-      },
-      {
-        "lead": "We check the former and the cause:",
-        "text": "shape, finish, holder fit and coating."
-      },
-      {
-        "lead": "You approve the sample",
-        "text": "before mass production starts."
-      }
-    ],
-    "cardTitle": "A photo is enough to start",
-    "cardText": "Missing details are fine. We will tell you what we need next.",
-    "link": "Go to the Contact form"
+  "cta": {
+    "title": "Seeing a <accent>similar problem?</accent>",
+    "text": "Send a photo of the former and tell us what's going wrong. We'll check the shape, finish, holder fit and coating."
   },
   "cases": {
     "diluted-cleaning-agent": {

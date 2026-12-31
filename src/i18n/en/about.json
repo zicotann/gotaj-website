@@ -253,26 +253,8 @@
       }
     ]
   },
-  "trial": {
-    "eyebrow": "Contact",
+  "cta": {
     "title": "Talk to <accent>the factory.</accent>",
-    "text": "Ask about the factory and the checks, or tell us what you need to make.",
-    "points": [
-      {
-        "lead": "Send what you have:",
-        "text": "a drawing, a photo or a sample."
-      },
-      {
-        "lead": "We check the fit:",
-        "text": "shape, finish, quantity and lead time."
-      },
-      {
-        "lead": "You approve the sample",
-        "text": "before mass production."
-      }
-    ],
-    "cardTitle": "Start with the Contact form",
-    "cardText": "Missing details are fine. We will tell you what we need next.",
-    "link": "Email Gotaj"
+    "text": "Ask how we make and check our formers, or tell us what you need."
   }
 }

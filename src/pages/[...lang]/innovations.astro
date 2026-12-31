@@ -4,7 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import PageHero from '../../components/PageHero.astro';
 import Rich from '../../components/Rich.astro';
 import Innovations from '../../components/Innovations.astro';
-import Trial from '../../components/Trial.astro';
+import RequestCta from '../../components/RequestCta.astro';
 import CrossSell from '../../components/CrossSell.astro';
 import Footer from '../../components/Footer.astro';
 import Cart from '../../components/Cart.astro';
@@ -14,7 +14,7 @@ export function getStaticPaths() {
   return languagePaths();
 }
 
-const { path, text } = useI18n(Astro.url);
+const { text } = useI18n(Astro.url);
 const t = text.innovations;
 ---
 
@@ -29,7 +29,7 @@ const t = text.innovations;
     </PageHero>
 
     <Innovations />
-    <Trial text={t.trial} linkHref={path('/formers#product-lines')} />
+    <RequestCta text={t.cta} />
     <CrossSell />
   </main>
   <Footer />
