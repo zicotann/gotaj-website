@@ -1,9 +1,0 @@
----
-// "Tell us about your problem", shared by the Results list and every case study
-import Trial from './Trial.astro';
-import { useI18n } from '../i18n';
-
-const { path, text } = useI18n(Astro.url);
----
-
-<Trial text={text.results.trial} linkHref={path('/contact')} />

@@ -110,26 +110,8 @@
       "text": "The FIR Former is available now. <link>Ask about a trial</link> and we will check the result together on your line."
     }
   },
-  "trial": {
-    "eyebrow": "Start small",
-    "title": "Ask about <accent>a trial.</accent>",
-    "text": "Try one of our innovations on a single line first. A drawing, a photo or a sample former is enough to start.",
-    "points": [
-      {
-        "lead": "Send what you have:",
-        "text": "a drawing, a photo or a sample."
-      },
-      {
-        "lead": "You approve the sample",
-        "text": "before mass production."
-      },
-      {
-        "lead": "We confirm",
-        "text": "shape, finish, quantity and lead time before you commit."
-      }
-    ],
-    "cardTitle": "Start with the Contact form",
-    "cardText": "Tell us the glove type, the former you use now and what you want to improve. Missing details are fine.",
-    "link": "See the formers"
+  "cta": {
+    "title": "Try it on <accent>one line first.</accent>",
+    "text": "Tell us the former you use now and what you want to improve. You approve the sample before mass production."
   }
 }
