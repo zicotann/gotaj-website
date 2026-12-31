@@ -38,7 +38,7 @@
   --radius-lg: 14px;
   --radius-pill: 999px;
 
-  --container: 1440px; /* includes the gutters: 1376px of content */
+  --container: 1320px; /* includes the gutters: 1256px of content */
   --gutter: 32px;
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
