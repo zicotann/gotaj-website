@@ -28,9 +28,8 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
   <div class="container nav__inner">
     <a href={path('/')} class="nav__logo" aria-label={brand.homeLabel}>
       <span class="nav__logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="30" height="30">
-          <circle cx="16" cy="16" r="16" fill="var(--orange)" />
-          <path d="M11 22V13.5c0-.8.6-1.5 1.4-1.5s1.4.7 1.4 1.5V12c0-.8.6-1.5 1.4-1.5s1.4.7 1.4 1.5v.5c0-.8.6-1.5 1.4-1.5s1.4.7 1.4 1.5v1.5c0-.8.6-1.4 1.3-1.4s1.3.6 1.3 1.4V19c0 1.7-1 3-2.5 3H11z" fill="#fff" />
+        <svg viewBox="3.8 7.9 57.4 88.8" width="23" height="36" fill="var(--orange)">
+          <path d="M35.1 7.9Q36 7.9 36.7 8.2Q37.4 8.6 37.8 9.4Q38.3 10.2 38.8 11.6Q39.2 13 39.5 15.8Q39.9 18.6 40 20.7Q40.2 22.8 40.3 26Q40.4 29.3 40.4 34.4Q40.4 39.4 40.5 40.1Q40.6 40.8 40.9 41.5Q41.4 41.5 41.8 41.1Q42.1 40.7 42.4 39.4Q42.7 38.2 43.1 32.2Q43.4 26.1 43.5 21Q43.6 15.8 43.9 14.9Q44.2 14 44.9 13.2Q45.6 12.4 46.3 12.3Q47 12.1 47.7 12.3Q48.4 12.5 48.9 13Q49.4 13.5 49.6 14.3Q49.8 15.1 50 18.8Q50.1 22.5 49.7 32Q49.2 41.5 49.3 42.8Q49.4 44 49.8 45.2Q50.4 45.3 50.7 45Q51.1 44.7 51.7 43.3Q52.3 41.9 53 39.1Q53.7 36.3 54.4 32.3Q55.1 28.2 55.7 26.7Q56.3 25.1 57.3 24.4Q58.3 23.7 58.6 23.7Q59 23.6 59.3 23.7Q59.7 23.9 60 24.2Q60.4 24.5 60.6 24.9Q60.8 25.3 61 26.5Q61.2 27.7 61.1 30.2Q61 32.8 60.3 36.5Q59.7 40.1 58.6 45Q57.5 49.8 57 54.7Q56.6 59.6 56 62.4Q55.4 65.2 54.1 70.2Q52.8 75.2 52.3 77.5Q51.9 79.9 51.6 83Q51.4 86.2 51.4 90.6Q51.4 94.9 51.6 95.3Q52.7 95.4 53 96Q52.3 96.6 44.8 96.6Q37.2 96.7 30.8 96.7Q24.3 96.7 23.6 96.3L23.7 95.5Q25 95.2 25.1 95.1Q25.2 94.9 25.1 93.2Q25.1 91.4 24.7 88.3Q24.3 85.1 23.3 82.2Q22.2 79.2 20.3 75.2Q18.3 71.3 16.5 68.7Q14.7 66.1 12.4 62.1Q10.2 58.2 7.2 54Q4.3 49.9 4.1 49.1Q3.8 48.4 4 47.8Q4.1 47.3 4.8 47Q5.4 46.7 6.3 46.8Q7.3 46.9 8 47.3Q8.7 47.7 10.4 49Q12 50.4 14.4 53.1Q16.8 55.8 18.2 57.3Q19.7 58.8 21.1 59.6Q21.9 59.1 22.3 58.1Q22.6 57.1 22.7 55.7Q22.8 54.3 22.5 50.4Q22.2 46.4 21.5 42Q20.8 37.5 19.9 33Q19 28.4 18 23.9Q16.9 19.5 16.9 18.2Q16.9 16.8 17.3 16.1Q17.8 15.3 18.6 14.9Q19.4 14.5 20.3 14.6Q21.3 14.7 21.8 15Q22.4 15.3 22.7 15.7Q23.1 16.1 23.6 17.2Q24 18.3 24.9 21.3Q25.7 24.4 27.1 30.9Q28.5 37.3 29.2 38.9Q30 40.5 30.3 40.7Q30.6 41 31.1 41Q31.8 40.1 32 39.4Q32.2 38.7 32.4 37Q32.7 35.2 32.7 28.4Q32.8 21.6 32.6 16.1Q32.5 10.5 32.7 9.8Q32.9 9 33.5 8.5Q34.1 7.9 35.1 7.9z" />
         </svg>
       </span>
       <span class="nav__logo-text">
@@ -45,8 +44,9 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
 
     <div class="nav__cta">
       <button type="button" class="nav__basket" title={basket.name} aria-label={basket.buttonEmpty} aria-controls="cart" aria-haspopup="dialog" data-basket-button>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m2 6 2 2 4-4M11 6h11M2 16l2 2 4-4M11 16h11" />
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="nav__box" d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+          <path d="M12 22V12M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15" />
         </svg>
         <span class="nav__badge" data-basket-count hidden>0</span>
       </button>
@@ -236,20 +236,25 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
     width: 38px;
     height: 38px;
     padding: 0;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    color: var(--ink-soft);
+    border: 0;
+    background: none;
+    color: var(--orange);
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease;
   }
 
-  .nav__basket:hover { border-color: var(--ink); color: var(--ink); }
+  .nav__basket svg { transition: stroke 0.15s ease; }
+  .nav__box { transition: fill 0.15s ease; }
+
+  /* inverse on hover: filled box, light lines (touch screens would keep it stuck on) */
+  @media (hover: hover) {
+    .nav__basket:hover svg { stroke: var(--paper); }
+    .nav__basket:hover .nav__box { fill: var(--orange); }
+  }
 
   .nav__badge {
     position: absolute;
-    top: -4px;
-    right: -4px;
+    top: 0;
+    right: 0;
     min-width: 18px;
     height: 18px;
     padding: 0 4px;
@@ -280,6 +285,7 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
     .nav__logo-sub { white-space: nowrap; }
     .nav__cta { gap: 10px; margin-left: auto; }
     .nav__basket { width: 44px; height: 44px; }
+    .nav__badge { top: 3px; right: 3px; }
 
     .nav.is-open { background: var(--cream-2); }
 
