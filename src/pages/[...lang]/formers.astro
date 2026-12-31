@@ -30,13 +30,9 @@ const t = text.formers;
       <p class="formers-lede">
         {t.hero.intro}
       </p>
-      <div class="formers-actions">
-        <a href="#request" class="btn btn--primary">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
-        <a href="#product-lines" class="btn btn--outline">{t.hero.button}</a>
-      </div>
     </PageHero>
 
-    <Range tone="warm" bar={false} />
+    <Range bar={false} />
 
     <CustomCta />
     <Choices />
@@ -56,12 +52,5 @@ const t = text.formers;
     color: var(--ink-soft);
     font-size: var(--text-lead);
     max-width: 48ch;
-  }
-
-  .formers-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
   }
 </style>
