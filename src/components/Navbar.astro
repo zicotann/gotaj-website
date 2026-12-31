@@ -8,6 +8,7 @@ const { actions, basket, brand, nav } = text.common;
 
 const links = [
   { label: nav.links.formers, page: '/formers' },
+  { label: nav.links.rework, page: '/formers#rework' },
   { label: nav.links.innovations, page: '/innovations' },
   { label: nav.links.results, page: '/results' },
   { label: nav.links.about, page: '/about' },
@@ -83,6 +84,24 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
   const toggle = nav.querySelector<HTMLButtonElement>('.nav__toggle')!;
   const menu = nav.querySelector<HTMLElement>('.menu')!;
   const behind = document.querySelectorAll<HTMLElement>('main, footer');
+
+  const rework = document.getElementById('rework');
+  if (rework) {
+    const formersLinks = nav.querySelectorAll('a[aria-current="page"]');
+    const reworkLinks = nav.querySelectorAll('a[href$="#rework"]');
+    // Highlight the section when it reaches the upper part of the viewport.
+    const observer = new IntersectionObserver(([entry]) => {
+      for (const link of formersLinks) {
+        if (entry.isIntersecting) link.removeAttribute('aria-current');
+        else link.setAttribute('aria-current', 'page');
+      }
+      for (const link of reworkLinks) {
+        if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin: '-80px 0px -65% 0px' });
+    observer.observe(rework);
+  }
 
   const setOpen = (open: boolean) => {
     nav.classList.toggle('is-open', open);
@@ -250,7 +269,10 @@ const labels = { open: nav.openMenu, close: nav.closeMenu, basketEmpty: basket.b
 
   /* keeps the whole menu on one line down to the phone menu */
   @media (max-width: 1100px) {
-    .nav__links { gap: 20px; }
+    .nav__logo-sub { letter-spacing: 0.08em; }
+    .nav__inner { gap: 16px; }
+    .nav__links { gap: 20px; font-size: var(--text-small); }
+    .nav__cta { margin-left: 0; }
   }
 
   @media (max-width: 900px) {
