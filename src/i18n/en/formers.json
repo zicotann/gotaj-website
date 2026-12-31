@@ -166,20 +166,20 @@
   },
   "rework": {
     "eyebrow": "Rework",
-    "title": "Give your existing formers <green>a second life.</green>",
+    "title": "Give your existing formers <accent>a second life.</accent>",
     "text": "Formers can become porous with use. Send us any of your formers and we’ll recoat them with Gotaj Green Coating.",
     "points": [
       {
-        "lead": "Spot residue sooner.",
-        "text": "White residue stands out against the green coating, making it easier to spot during cleaning."
+        "lead": "See what white hides.",
+        "text": "Gotaj Green Coating makes white residue easier to spot during cleaning."
       },
       {
-        "lead": "Restore the original finish.",
-        "text": "We can restore glazed, matte glazed and unglazed surfaces."
+        "lead": "Fresh coating, familiar finish.",
+        "text": "We match the original surface of your formers, whether glazed, matte glazed or unglazed."
       },
       {
-        "lead": "Save on replacements.",
-        "text": "Recoating your existing formers costs less than buying new ones."
+        "lead": "More runs at a lower cost.",
+        "text": "Recoating extends the life of your formers for less than the cost of new ones."
       }
     ],
     "button": "Ask about reworking",
@@ -191,7 +191,7 @@
       "title": "After: recoated in green",
       "photo": "The same former after rework, recoated in green"
     },
-    "learnMore": "Learn more about our Green Coating"
+    "learnMore": "Learn more about our Green Coating"
   },
   "request": {
     "eyebrow": "Product enquiry",
