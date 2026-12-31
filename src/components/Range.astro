@@ -1,7 +1,6 @@
 ---
 import FormerImage from './FormerImage.astro';
 import FormerSpecs from './FormerSpecs.astro';
-import Rich from './Rich.astro';
 import { specs, type SpecId } from '../data/specs';
 import { useI18n } from '../i18n';
 import { fill } from '../i18n/format';
@@ -12,15 +11,11 @@ const t = text.formers.range;
 interface Props {
   /** summary bar under the grid */
   bar?: boolean;
-  tone?: 'light' | 'warm';
 }
 
-const { bar = true, tone = 'light' } = Astro.props;
+const { bar = true } = Astro.props;
 
 type Former = { id: keyof typeof t.items; img: string };
-/** sizes and height are only given where a spec sheet has them */
-type FormerText = { name: string; text: string; use: string; sizes?: string; height?: string };
-const formerText: Record<Former['id'], FormerText> = t.items;
 
 const general: Former[] = [
   { id: 'examination', img: 'former-examination.webp' },
@@ -40,35 +35,33 @@ const niche: Former[] = [
 const groups = [
   { key: 'general', items: general },
   { key: 'niche', items: niche },
-].map((g) => ({
-  ...g,
-  items: g.items.map((f) => {
-    const former = formerText[f.id];
-    const meta = [
-      [t.use, former.use],
-      [t.sizes, former.sizes],
-      [t.height, former.height],
-      // the same choices for every general former
-      [t.coating, g.key === 'general' && t.coatings, true],
-      [t.texture, g.key === 'general' && t.textures, true],
-    ].filter(([, value]) => value);
-    return { ...f, ...former, meta };
-  }),
-}));
+] as const;
 
 const hasSpecs = (id: string): id is SpecId => id in specs;
+
+/** the choice in the request form that covers a former */
+const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : 'other');
 ---
 
-<section class:list={['range section', { 'range--warm': tone === 'warm' }]} id="product-lines">
+<section class="range" id="product-lines">
   <div class="container">
-    <p class="eyebrow">{t.eyebrow}</p>
-    <div class="range__head">
-      <div>
-        <h2 class="h2">
-          <Rich text={t.title} />
-        </h2>
-        <p class="range__intro">{t.intro}</p>
+    <div class="range__controls">
+      <div class="range__tabs" role="tablist" aria-label={t.tabsLabel}>
+        <button class="range__tab is-active" role="tab" aria-selected="true" data-tab="general">
+          <span class="range__tab-title">{t.tabs.general.title}</span>
+          <span class="range__tab-sub">{fill(t.tabs.general.subtitle, { count: general.length })}</span>
+        </button>
+        <button class="range__tab" role="tab" aria-selected="false" data-tab="niche">
+          <span class="range__tab-title">{t.tabs.niche.title}</span>
+          <span class="range__tab-sub">{fill(t.tabs.niche.subtitle, { count: niche.length })}</span>
+        </button>
       </div>
+
+      <div class="range__result" data-range-result data-found={JSON.stringify(t.found)} data-none={t.noResults} hidden>
+        <p role="status" data-range-status></p>
+        <button type="button" class="range__clear" data-range-clear>{t.clearSearch}</button>
+      </div>
+
       <label class="range__search">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <span class="sr-only">{t.searchLabel}</span>
@@ -76,50 +69,44 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
       </label>
     </div>
 
-    <div class="range__result" data-range-result data-found={JSON.stringify(t.found)} data-none={t.noResults} hidden>
-      <p role="status" data-range-status></p>
-      <button type="button" class="range__clear" data-range-clear>{t.clearSearch}</button>
-    </div>
-
-    <div class="range__tabs" role="tablist" aria-label={t.tabsLabel}>
-      <button class="range__tab is-active" role="tab" aria-selected="true" data-tab="general">
-        <span class="range__tab-title">{t.tabs.general.title}</span>
-        <span class="range__tab-sub">{fill(t.tabs.general.subtitle, { count: general.length })}</span>
-      </button>
-      <button class="range__tab" role="tab" aria-selected="false" data-tab="niche">
-        <span class="range__tab-title">{t.tabs.niche.title}</span>
-        <span class="range__tab-sub">{fill(t.tabs.niche.subtitle, { count: niche.length })}</span>
-      </button>
+    <div class="range__custom">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8" /><circle cx="15" cy="8" r="2.6" /><circle cx="9" cy="16" r="2.6" /></svg>
+      <p><strong>{t.customise.title}</strong> {t.customise.text}</p>
     </div>
 
     {groups.map((group) => (
       <div class="range__grid" data-panel={group.key} hidden={group.key !== 'general'}>
-        {group.items.map((f) => (
-          <article class="card" id={`former-${f.id}`} data-name={`${f.name} ${f.text} ${f.use}`.toLowerCase()}>
-            <div class="card__img">
-              <FormerImage file={f.img} alt={f.name} fallbackClass="card__glove" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__name">{f.name}</h3>
-              <p class="card__desc">{f.text}</p>
-              <dl class="card__meta">
-                {f.meta.map(([label, value, shared]) => <div class:list={{ card__shared: shared }}><dt class="mono-label">{label}</dt><dd>{value}</dd></div>)}
-              </dl>
-              <div class="card__actions">
-                <button type="button" class="btn btn--primary btn--sm" data-add-to-basket data-id={f.id} data-added={t.added}>{t.add}</button>
-                {hasSpecs(f.id)
-                  ? <button type="button" class="btn btn--outline btn--sm" aria-haspopup="dialog" data-specs={`specs-${f.id}`}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6" /></svg>{t.specifications}</button>
-                  : <a href="#request" class="btn btn--outline btn--sm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" /></svg>{t.askSpecifications}</a>}
+        {group.items.map(({ id, img }) => {
+          const former = t.items[id];
+          return (
+            <article class="card" id={`former-${id}`} data-name={`${former.name} ${former.text} ${former.use}`.toLowerCase()}>
+              <div class="card__img">
+                <FormerImage file={img} alt={former.name} fallbackClass="card__glove" />
               </div>
-            </div>
-          </article>
-        ))}
+              <div class="card__body">
+                <h2 class="card__name">{former.name}</h2>
+                <p class="card__desc">{former.text}</p>
+                {hasSpecs(id)
+                  ? <button type="button" class="card__link" aria-haspopup="dialog" data-specs={`specs-${id}`}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6" /></svg><span>{t.specifications}</span></button>
+                  : <a href="#request" class="card__link" data-inquire={gloveType(id)}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" /></svg><span>{t.askSpecifications}</span></a>}
+                <div class="card__actions">
+                  <a href="#request" class="btn btn--sm card__inquire" data-inquire={gloveType(id)} aria-label={`${t.inquire}: ${former.name}`}>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /></svg>
+                    {t.inquire}
+                  </a>
+                  <button type="button" class="btn btn--outline btn--sm card__add" data-add-to-basket data-id={id}>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                    <span class="card__add-label"><span>{t.add}</span><span class="card__added">{t.added}</span></span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     ))}
 
     {general.map((f) => hasSpecs(f.id) && <FormerSpecs id={f.id} name={t.items[f.id].name} />)}
-
-    <p class="range__footnote">{t.footnote}</p>
 
     {bar && <div class="range__bar">
       <p>
@@ -156,16 +143,23 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
 
   document.querySelectorAll<HTMLButtonElement>('[data-add-to-basket]').forEach((btn) => {
     let timer: number | undefined;
-    const label = btn.textContent;
     btn.addEventListener('click', () => {
       addItem({ id: btn.dataset.id! });
       window.dispatchEvent(new CustomEvent('toast:show', { detail: btn.dataset.id }));
       // confirm briefly, then go back so the same former can be added again
-      btn.textContent = btn.dataset.added!;
+      btn.classList.add('is-added');
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => (btn.textContent = label), 1400);
+      timer = window.setTimeout(() => btn.classList.remove('is-added'), 1400);
     });
   });
+
+  // asking about a former fills in its glove type in the request form it leads to
+  const gloveTypeField = document.querySelector<HTMLSelectElement>('#request [name="glove-type"]');
+  document.querySelectorAll<HTMLElement>('[data-inquire]').forEach((link) =>
+    link.addEventListener('click', () => {
+      if (gloveTypeField) gloveTypeField.value = link.dataset.inquire!;
+    }),
+  );
 
   document.querySelectorAll<HTMLButtonElement>('[data-specs]').forEach((btn) => {
     const dialog = document.getElementById(btn.dataset.specs!) as HTMLDialogElement;
@@ -212,39 +206,37 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
 </script>
 
 <style>
+  /* the page title above has the same background, so its own bottom space is enough */
   .range {
     background: var(--cream-2);
+    padding-bottom: var(--section-space);
+    scroll-margin-top: 100px; /* sticky nav */
   }
 
-  .range--warm { background: var(--cream); }
-
-  .range__head {
+  /* tabs, or the search result in their place, on the left; search on the right */
+  .range__controls {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 32px;
-  }
-
-  .range__head :global(.tag-sample) { font-size: 11px; transform: translateY(-4px); }
-
-  .range__intro {
-    color: var(--muted);
-    margin-top: 18px;
-    max-width: 50ch;
+    gap: 16px 32px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
   }
 
   .range__search {
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 370px;
-    max-width: 100%;
+    flex: 0 1 370px;
+    margin-bottom: 14px;
     padding: 0 14px;
     height: 46px;
-    background: #fff;
-    border: 1px solid var(--line);
+    /* between the page and a white card, with a firmer outline than the lines around it */
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid #b9a898;
     border-radius: var(--radius-xs);
-    color: var(--muted);
+    color: var(--ink-soft);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
   }
 
   .range__search input {
@@ -258,14 +250,15 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     color: var(--ink);
   }
 
-  .range__search input::placeholder { font-size: var(--text-small); }
-  .range__search:focus-within { border-color: var(--orange); }
+  .range__search input:placeholder-shown { text-overflow: ellipsis; }
+  .range__search input::placeholder { font-size: var(--text-small); color: var(--ink-soft); opacity: 1; }
+  .range__search:hover { border-color: var(--muted); }
+  .range__search:focus-within { background: var(--paper); border-color: var(--orange); }
 
   .range__tabs {
     display: flex;
-    gap: 6px;
-    margin: 56px 0 24px;
-    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+    gap: 28px;
   }
 
   .range__tab {
@@ -275,7 +268,7 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
     gap: 4px;
     background: none;
     border: 0;
-    padding: 0 22px 14px 0;
+    padding: 0 0 14px;
     margin-bottom: -1px;
     border-bottom: 2px solid transparent;
     color: var(--muted);
@@ -297,10 +290,26 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
 
   .range__tab-sub { font-size: var(--text-small); }
 
+  /* said once for every former, instead of on each card */
+  .range__custom {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .range__custom svg { flex-shrink: 0; margin-top: 2px; color: var(--orange); }
+  .range__custom strong { font-weight: 600; color: var(--ink); }
+
+  /* as many as fit: four on laptops, down to one on phones. 286px is the least that
+     keeps both card buttons on one line. */
   .range__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 286px), 1fr));
+    gap: 16px;
   }
 
   .range__grid[hidden],
@@ -308,14 +317,16 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
   .range__result[hidden],
   .card[hidden] { display: none; }
 
-  .range__grid + .range__grid { margin-top: 14px; }
+  .range__grid + .range__grid { margin-top: 16px; }
 
   .range__result {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 6px 16px;
-    margin: 56px 0 24px;
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 14px;
     overflow-wrap: anywhere;
   }
 
@@ -332,7 +343,8 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
 
   .card {
     background: var(--paper);
-    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -349,7 +361,7 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
   .card__img {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
     /* blurred cement wall, as on the homepage; each card shows a different patch of it */
     background: #8c887d url('/images/cement-blur.webp') 0% 30% / 190% auto;
   }
@@ -369,7 +381,6 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
   }
 
   .card__body {
-    container-type: inline-size;
     padding: 18px 16px 16px;
     display: flex;
     flex-direction: column;
@@ -388,56 +399,61 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
   .card__desc {
     font-size: var(--text-body);
     color: var(--muted);
-    margin-top: 8px;
+    margin: 8px 0 12px;
     line-height: 1.55;
-    min-height: 47px; /* two lines */
-  }
-
-  .card__meta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: auto 0 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    margin-top: 16px;
-  }
-
-  /* the first entry has the row to itself, the rest pair up */
-  .card__meta > :first-child { grid-column: 1 / -1; }
-
-  .card__meta dt { font-size: var(--text-label); }
-
-  .card__meta dd {
-    margin: 4px 0 0;
-    font-size: var(--text-small);
-    font-weight: 600;
   }
 
   .card__actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
     padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
 
-  /* too narrow for two buttons side by side */
-  @container (max-width: 281px) {
-    .card__actions { grid-template-columns: 1fr; }
-  }
-
-  .card__actions .btn {
+  /* pushed down, so the link and buttons line up across a row */
+  .card__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
     gap: 7px;
-    padding: 9px 8px;
+    margin-top: auto;
+    padding: 8px 0;
+    border: 0;
+    background: none;
     font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    transition: color 0.18s ease;
   }
 
-  .range__footnote {
-    margin-top: 18px;
-    font-size: var(--text-small);
-    color: var(--muted);
+  .card__link svg { flex-shrink: 0; color: var(--muted); }
+  .card__link:hover { color: var(--orange-600); }
+  .card__link:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+  .card__link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
+
+  .card__inquire,
+  .card__add { gap: 6px; padding-inline: 14px; }
+
+  .card__inquire { background: var(--orange-050); color: var(--orange-600); }
+  .card__inquire:hover { border-color: currentColor; }
+  .card__add { background: var(--cream-2); }
+
+  /* both labels share one spot, so the button keeps its width when it confirms */
+  .card__add-label { display: grid; }
+  .card__add-label > * { grid-area: 1 / 1; }
+  .card__added,
+  .is-added .card__add-label > :first-child,
+  .is-added svg { visibility: hidden; }
+  .is-added .card__added { visibility: visible; }
 
   .range__bar {
     margin-top: 28px;
@@ -463,30 +479,17 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
   }
 
   @media (max-width: 720px) {
-    .range__head,
     .range__bar {
       flex-direction: column;
       align-items: flex-start;
     }
-    .range__grid { grid-template-columns: repeat(2, 1fr); }
-  }
 
-  @media (max-width: 480px) {
-    .range__grid { gap: 10px; }
-
-    /* General formers stay two in a row, so each card keeps to what sets it apart. The
-       description repeats "Use", and the finishes and textures are the same for all of
-       them and explained under "Choices for every former". */
-    .card__body { padding: 14px 12px 12px; }
-    .card__name { overflow-wrap: break-word; }
-    .card__meta { grid-template-columns: minmax(0, 1fr); margin-top: 12px; padding-top: 12px; }
-
-    [data-panel='general'] .card__desc,
-    [data-panel='general'] .card__shared { display: none; }
-
-    /* Niche formers need their description, so they stay one in a row, photo on the left */
-    [data-panel='niche'] { grid-template-columns: minmax(0, 1fr); }
-    [data-panel='niche'] .card { flex-direction: row; }
-    [data-panel='niche'] .card__img { flex: 0 0 36%; aspect-ratio: auto; background-size: cover; }
+    /* search moves above the tabs, which keep their line against the cards */
+    .range__controls {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+    .range__search { flex: none; margin-bottom: 4px; }
   }
 </style>
