@@ -6,7 +6,7 @@ import { contact } from '../data/site';
 import { useI18n } from '../i18n';
 import { fill } from '../i18n/format';
 
-const { text } = useI18n(Astro.url);
+const { path, text } = useI18n(Astro.url);
 const { form, next, direct, visit } = text.contact;
 const { intentLabel, intents, gloveTypeLabel, gloveTypes } = text.common.request;
 ---
@@ -30,12 +30,13 @@ const { intentLabel, intents, gloveTypeLabel, gloveTypes } = text.common.request
           <legend class="form__label">{intentLabel}</legend>
           <div class="form__options">
             {/* the form sends the ids, which are the same in every language */}
-            {Object.entries(intents).map(([id, label], i) => (
+            {Object.entries(intents).filter(([id]) => id !== 'quote').map(([id, label], i) => (
               <label class="form__intent">
                 <input type="radio" name="intent" value={id} checked={i === 0} />
                 <span>{label}</span>
               </label>
             ))}
+            <a class="btn btn--outline btn--sm" href={path('/rfq')}>{text.common.actions.requestQuote} →</a>
           </div>
         </fieldset>
 

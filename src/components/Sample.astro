@@ -63,7 +63,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
       </div>
 
       {/* the Contact form picks up both choices from the address */}
-      <form class="sample__form" action={path('/contact#request')} method="get" aria-label={t.formLabel}>
+      <form data-rfq={path('/rfq')} class="sample__form" action={path('/contact#request')} method="get" aria-label={t.formLabel}>
         <fieldset class="intent">
           <legend class="sample__form-title">{t.intentLabel}</legend>
           {intents.map(([id, label]) => (
@@ -77,6 +77,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
         <div class="field">
           <label for="glove-type">{t.gloveTypeLabel}</label>
           <select id="glove-type" name="glove-type">
+            <option value="">{t.chooseType}</option>
             {gloveTypes.map(([id, label]) => <option value={id}>{label}</option>)}
           </select>
         </div>
@@ -91,9 +92,17 @@ const gloveTypes = Object.entries(t.gloveTypes);
 
 <script>
   import { plural } from '../i18n/format';
-  import { subscribe, totalQty } from '../scripts/basket';
+  import { subscribe } from '../scripts/basket';
 
-  // shows what is in the quote basket
+  const starter = document.querySelector<HTMLFormElement>('.sample__form')!;
+  const contactAction = starter.action;
+  const updateAction = () => {
+    starter.action = new FormData(starter).get('intent') === 'quote' ? starter.dataset.rfq! : contactAction;
+  };
+  starter.addEventListener('submit', updateAction);
+  updateAction();
+
+  // shows what is in the selection
   const root = document.querySelector<HTMLElement>('[data-request-basket]')!;
   const labels = JSON.parse(root.dataset.labels!);
   const count = root.querySelector<HTMLElement>('[data-request-count]')!;
@@ -102,7 +111,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
 
   subscribe((saved) => {
     const items = saved.filter((i) => labels.names[i.id]);
-    count.textContent = plural(labels.count, totalQty(items), document.documentElement.lang);
+    count.textContent = plural(labels.count, items.length, document.documentElement.lang);
     empty.hidden = items.length > 0;
     list.hidden = items.length === 0;
     list.replaceChildren(
@@ -110,10 +119,7 @@ const gloveTypes = Object.entries(t.gloveTypes);
         const row = document.createElement('li');
         const name = document.createElement('span');
         name.textContent = labels.names[item.id];
-        const qty = document.createElement('span');
-        qty.className = 'basket__qty';
-        qty.textContent = `×${item.qty}`;
-        row.append(name, qty);
+        row.append(name);
         return row;
       }),
     );
@@ -209,14 +215,6 @@ const gloveTypes = Object.entries(t.gloveTypes);
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
-  }
-
-  .basket__list :global(.basket__qty) {
-    flex-shrink: 0;
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.18);
-    padding: 2px 7px;
-    border-radius: 3px;
   }
 
   .basket__add {

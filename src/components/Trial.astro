@@ -34,7 +34,7 @@ const { path, text } = useI18n(Astro.url);
       <h3 class="trial__card-title">{t.cardTitle}</h3>
       <p class="trial__text">{t.cardText}</p>
       <div class="trial__actions">
-        <a href={path('/contact#request')} class="btn btn--primary">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
+        <a href={path('/rfq')} class="btn btn--primary">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
         <a href={linkHref} class="btn btn--outline">{t.link}</a>
       </div>
     </div>

@@ -5,7 +5,9 @@
   },
   "hero": {
     "title": "Made to your <br/>specification.",
-    "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors."
+    "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors.",
+    "reworkPrompt": "Already have formers?",
+    "rework": "Learn about our rework service"
   },
   "range": {
     "searchLabel": "Search formers",
@@ -27,15 +29,9 @@
         "subtitle": "Uncommon & specialty · {count}"
       }
     },
-    "customise": {
-      "title": "Specs can be customised.",
-      "text": "Every former is made to your drawing or sample and confirmed at the sampling stage."
-    },
-    "add": "Add to quote",
-    "added": "Added ✓",
-    "inquire": "Enquire",
-    "specifications": "View spec sheet",
-    "askSpecifications": "Ask for specs",
+    "add": "Select former",
+    "added": "Selected",
+    "specifications": "View sample specifications",
     "items": {
       "examination": {
         "name": "Examination glove former",
@@ -112,11 +108,8 @@
         "C3": "Middle finger",
         "C4": "Ring finger",
         "C5": "Little finger"
-      }
-    },
-    "bar": {
-      "text": "General glove formers are glazed, matte glazed or unglazed, with sand blast, spray-on or pattern texture. Niche shapes are made to a drawing or sample.",
-      "basket": "View quote basket"
+      },
+      "reference": "These specifications are for reference. Dimensions, finishes and textures can be tailored to your requirements."
     }
   },
   "custom": {
@@ -126,8 +119,10 @@
   },
   "choices": {
     "eyebrow": "Options",
-    "title": "Choices for <accent>every former.</accent>",
-    "intro": "Each former needs these choices. Each term is explained below. The full option list is still to be confirmed.",
+    "summary": "All formers can be made to your specifications.",
+    "title": "Explore customisation options",
+    "hide": "Hide options",
+    "intro": "We can match a drawing or sample. Options depend on the type of former.",
     "items": [
       {
         "title": "Ambidextrous or hand-specific",
@@ -149,8 +144,7 @@
         "title": "Length",
         "text": "How long the former is, matched to the cuff length in your glove specification. Send the length you need, or a drawing that shows it."
       }
-    ],
-    "coating": "Ask about our dipped coating. <link>See how it compares</link>"
+    ]
   },
   "approval": {
     "title": "Approve the sample <br/><accent>before mass production.</accent>",
@@ -176,19 +170,23 @@
   },
   "rework": {
     "eyebrow": "Rework",
-    "title": "Whoever made your formers, <green>we can recoat them.</green>",
-    "text": "Formers can become porous with use. Send us yours, from any brand, and we recoat them in our green coating.",
+    "title": "Give your existing formers <accent>a second life.</accent>",
+    "text": "Formers can become porous with use. Send us any of your formers and we’ll recoat them with Gotaj Green Coating.",
     "points": [
       {
-        "lead": "Residue is easier to see:",
-        "text": "your existing formers gain the Green Former advantage, so white residue stands out during cleaning."
+        "lead": "See what white hides.",
+        "text": "Gotaj Green Coating makes white residue easier to spot during cleaning."
       },
       {
-        "lead": "Rough stays rough:",
-        "text": "we can recoat a rough former and keep a rough surface, not only a glossy one."
+        "lead": "Fresh coat, same finish.",
+        "text": "We match the original surface of your formers, whether glazed, matte glazed or unglazed."
+      },
+      {
+        "lead": "Renew your formers for less.",
+        "text": "Recoating your existing formers costs less than buying new ones."
       }
     ],
-    "button": "Ask about rework",
+    "button": "Ask about reworking",
     "before": {
       "title": "Before: porous former",
       "photo": "Porous white former before rework, with a close view of the worn surface"
@@ -196,7 +194,8 @@
     "after": {
       "title": "After: recoated in green",
       "photo": "The same former after rework, recoated in green"
-    }
+    },
+    "learnMore": "Learn more about our Green Coating"
   },
   "request": {
     "eyebrow": "Product enquiry",

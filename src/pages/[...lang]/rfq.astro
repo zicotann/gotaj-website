@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import PageHero from '../../components/PageHero.astro';
+import Footer from '../../components/Footer.astro';
+import Cart from '../../components/Cart.astro';
+import { languagePaths, useI18n } from '../../i18n';
+import { contact } from '../../data/site';
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const { text } = useI18n(Astro.url);
+const { rfq: t, form, next } = text.contact;
+const { basket } = text.common;
+---
+
+<BaseLayout title={t.title + ' — Gotaj'} description={t.intro}>
+  <Navbar />
+  <main>
+    <PageHero>
+      <Fragment slot="title">{t.title}</Fragment>
+      <p class="intro">{t.intro}</p>
+    </PageHero>
+    <div class="container section layout" id="request">
+      <form name="rfq" method="post" enctype="multipart/form-data" data-netlify="true"
+        netlify-honeypot="website" data-rfq-form data-required={t.required}>
+        <input type="hidden" name="form-name" value="rfq" />
+        <input type="text" name="website" hidden tabindex="-1" autocomplete="off" />
+        <fieldset>
+          <legend>{basket.name}</legend>
+          {Object.entries(text.formers.range.items).map(([id, item]) => (
+            <div class="product" data-product={id}>
+              <label><input type="checkbox" name={`former-${id}`} value={id} />{item.name}</label>
+              <label class="quantity">{t.qty}
+                <input type="number" name={`quantity-${id}`} min="1" step="1" inputmode="numeric"
+                  placeholder={t.optional} aria-label={`${item.name} — ${t.qty}`} />
+              </label>
+            </div>
+          ))}
+          <button type="button" class="more" hidden>{t.more} +</button>
+        </fieldset>
+        <fieldset>
+          <legend>{t.details}</legend>
+          <label for="requirements">{t.hint}</label>
+          <textarea id="requirements" rows="4" name="requirements"></textarea>
+          <label>{t.file}
+            <input type="file" name="drawing" accept=".jpg,.jpeg,.png,.pdf,.dwg,.step,.stp" />
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>{t.identity}</legend>
+          <div class="fields">
+            <label>{form.name}<input name="name" autocomplete="name" required /></label>
+            <label>{form.email}<input name="email" type="email" autocomplete="email" required /></label>
+          </div>
+          <label>{form.company}<input name="company" autocomplete="organization" /></label>
+        </fieldset>
+        <button class="btn btn--primary" type="submit">{t.submit} →</button>
+        <p role="status" hidden data-error>{t.failure} <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+        <p role="status" hidden data-success>{t.success}</p>
+      </form>
+      <aside>
+        <h2>{next.title}</h2>
+        <ol>
+          {next.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
+        </ol>
+      </aside>
+    </div>
+  </main>
+  <Footer />
+  <Cart />
+</BaseLayout>
+
+<script>
+  import { addItem, removeItem, subscribe, getItems } from '../../scripts/basket';
+
+  const form = document.querySelector<HTMLFormElement>('[data-rfq-form]')!;
+  const more = form.querySelector<HTMLButtonElement>('.more')!;
+  const details = form.querySelector<HTMLTextAreaElement>('textarea')!;
+  const rows = Array.from(form.querySelectorAll<HTMLElement>('[data-product]'), row => ({
+    row, id: row.dataset.product!,
+    check: row.querySelector<HTMLInputElement>('[type=checkbox]')!,
+    qty: row.querySelector<HTMLInputElement>('[type=number]')!,
+  }));
+  const type = new URLSearchParams(location.search).get('glove-type');
+  const initial = rows.find(r => r.id === type);
+  if (initial) addItem({ id: initial.id });
+  if (type !== null) history.replaceState(history.state, '', location.pathname + location.hash);
+
+  let expanded = !getItems().length;
+  for (const { check, id } of rows) {
+    check.addEventListener('change', () => check.checked ? addItem({ id }) : removeItem(id));
+  }
+  function render() {
+    const selected = getItems();
+    if (!selected.length) expanded = true;
+    details.setCustomValidity('');
+    more.hidden = expanded || selected.length === rows.length;
+    for (const { row, check, qty, id } of rows) {
+      check.checked = selected.some(item => item.id === id);
+      qty.disabled = !check.checked;
+      row.hidden = !expanded && !check.checked;
+    }
+  }
+  subscribe(render);
+  more.addEventListener('click', () => {
+    expanded = true;
+    render();
+    rows.find(r => !r.check.checked)?.check.focus();
+  });
+  details.addEventListener('input', () => details.setCustomValidity(''));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!rows.some(r => r.check.checked) && !details.value.trim()) {
+      details.setCustomValidity(form.dataset.required!);
+      details.reportValidity();
+      return;
+    }
+    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const success = form.querySelector<HTMLElement>('[data-success]')!;
+    error.hidden = true;
+    button.disabled = true;
+    try {
+      if (import.meta.env.DEV) throw new Error('Netlify Forms requires a deployment');
+      const response = await fetch('/', { method: 'POST', body: new FormData(form) });
+      if (!response.ok) throw new Error('Submission unavailable');
+      for (const fieldset of form.querySelectorAll('fieldset')) fieldset.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ block: 'center' });
+      button.hidden = true;
+    } catch {
+      error.hidden = false;
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .intro { color: var(--ink-soft); font-size: var(--text-lead); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
+  form, fieldset, label { display: grid; gap: 14px; min-width: 0; }
+  form { gap: 32px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend, h2 { font: 600 1.55rem/1.2 Archivo, sans-serif; margin-bottom: 18px; }
+  label { gap: 6px; }
+  input, textarea {
+    font: inherit; padding: 12px; width: 100%; min-width: 0; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  }
+  input[type=checkbox] { width: 19px; height: 19px; flex: none; accent-color: var(--orange); }
+  .product { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  .product:not([hidden]), .product label { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+  .product label { justify-content: start; cursor: pointer; font-weight: 600; }
+  .product .quantity { font-weight: 400; font-size: var(--text-small); }
+  .quantity input { width: 110px; font-size: 16px; }
+  .quantity:has(:disabled) { display: none; }
+  .more, a { background: none; border: none; color: var(--orange-600); justify-self: start; font-weight: 600; }
+  aside { background: var(--cream-2); border-radius: var(--radius); padding: clamp(20px, 3vw, 42px); }
+  ol { padding-left: 20px; }
+  li { padding-left: 6px; margin-top: 24px; }
+  li::marker { color: var(--orange-600); font-weight: 600; }
+  li p { color: var(--ink-soft); margin-top: 6px; }
+  fieldset[hidden], button[hidden] { display: none; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .product:not([hidden]) { flex-direction: column; align-items: start; } }
+</style>

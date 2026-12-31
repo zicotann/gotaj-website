@@ -38,7 +38,13 @@
     "copy": "Copy message",
     "copiedOk": "Copied",
     "inputPlaceholder": "Describe your requirements or inquiry...",
-    "copyId": "Copy WeChat ID"
+    "copyId": "Copy WeChat ID",
+    "selection": "Selected formers",
+    "selectionText": "Hi Matthew, could you tell me more about these formers?",
+    "rework": "Reworking",
+    "reworkText": "Hi Matthew, could you recoat my existing formers? What details do you need?",
+    "paste": "Copy your message and paste it into the app.",
+    "launch": "Open app"
   },
   "brand": {
     "name": "Gotaj",
@@ -55,6 +61,7 @@
     "closeMenu": "Close menu",
     "links": {
       "formers": "Formers",
+      "rework": "Rework",
       "innovations": "Innovations",
       "results": "Results",
       "about": "About",
@@ -99,29 +106,27 @@
     }
   },
   "basket": {
-    "name": "Quote basket",
-    "title": "Your formers",
-    "buttonEmpty": "Quote basket, empty",
+    "name": "My selection",
+    "title": "Selected formers",
+    "buttonEmpty": "My selection, empty",
     "button": {
-      "one": "Quote basket, {count} item",
-      "other": "Quote basket, {count} items"
+      "one": "My selection, {count} former",
+      "other": "My selection, {count} formers"
     },
     "count": {
-      "one": "{count} item",
-      "other": "{count} items"
+      "one": "{count} former selected",
+      "other": "{count} formers selected"
     },
-    "close": "Close basket",
-    "empty": "Your basket is empty.",
-    "emptyHint": "Add formers from the ceramic range to build your quote.",
+    "close": "Close selection",
+    "empty": "No formers selected yet.",
+    "emptyHint": "Select formers to discuss with us or include in a quote.",
     "browse": "Browse formers",
-    "clear": "Clear basket",
-    "clearConfirm": "Remove all formers from your quote basket?",
-    "decrease": "Decrease {name}",
-    "increase": "Increase {name}",
+    "clear": "Clear selection",
+    "clearConfirm": "Remove all selected formers?",
     "removeItem": "Remove {name}",
     "remove": "Remove",
-    "added": "{name} added to your quote",
-    "view": "View basket"
+    "view": "View selection",
+    "chat": "Chat with us"
   },
   "request": {
     "intentLabel": "I would like to",
@@ -145,7 +150,8 @@
       "other": "Other"
     },
     "continue": "Continue",
-    "addFormers": "+ Add formers"
+    "addFormers": "+ Add formers",
+    "chooseType": "Choose a type (optional)"
   },
   "crossSell": {
     "eyebrow": "Beyond glove formers",

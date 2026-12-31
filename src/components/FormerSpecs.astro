@@ -24,7 +24,7 @@ const groups = (sheet: SpecSheet) => [
 ];
 ---
 
-<dialog class="specs" id={`specs-${id}`} aria-labelledby={`specs-${id}-title`}>
+<dialog class="specs" id={`specs-${id}`} aria-labelledby={`specs-${id}-title`} aria-describedby={`specs-${id}-reference`}>
   <div class="specs__head">
     <div>
       <p class="mono-label">{t.eyebrow}</p>
@@ -44,6 +44,7 @@ const groups = (sheet: SpecSheet) => [
   </div>
 
   <div class="specs__body">
+    <p class="specs__reference" id={`specs-${id}-reference`}>{t.reference}</p>
     <div class="specs__drawings">
       {drawings.map((d) => <img {...d} alt={t.drawingAlt} loading="lazy" decoding="async" />)}
     </div>
@@ -165,6 +166,12 @@ const groups = (sheet: SpecSheet) => [
     gap: 28px;
     align-items: start;
     padding: 24px 28px 28px;
+  }
+
+  .specs__reference {
+    grid-column: 1 / -1;
+    font-size: var(--text-body);
+    color: var(--ink-soft);
   }
 
   .specs__drawings {

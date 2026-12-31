@@ -1,12 +1,12 @@
-// Shared quote basket. Every component imports this same module, so they all
+// Shared selection. Every component imports this same module, so they all
 // read and write one list. The list is kept in localStorage so it survives reloads.
 
-// Only the id and quantity are stored. Names come from the page, in its language.
+// Keep the old storage key so existing selections survive the change.
+// Quantities are collected only on the RFQ form.
 
 export type BasketItem = {
   /** key of formers.range.items in the i18n files */
   id: string;
-  qty: number;
 };
 
 const STORAGE_KEY = 'gotaj-quote-basket-v2';
@@ -19,7 +19,9 @@ function load(): BasketItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? (JSON.parse(raw) as BasketItem[]) : [];
-    return Array.isArray(parsed) ? parsed.filter((i) => i && i.id && i.qty > 0) : [];
+    if (!Array.isArray(parsed)) return [];
+    const ids = new Set(parsed.map(item => item?.id).filter(id => typeof id === 'string' && id));
+    return Array.from(ids, id => ({ id }));
   } catch {
     return [];
   }
@@ -40,24 +42,9 @@ export function getItems(): BasketItem[] {
   return items;
 }
 
-export function totalQty(list: BasketItem[] = items): number {
-  return list.reduce((sum, i) => sum + i.qty, 0);
-}
-
-/** Adds one of a former, or increases its quantity if it is already in the basket. */
-export function addItem(item: Omit<BasketItem, 'qty'>, qty = 1) {
-  const existing = items.find((i) => i.id === item.id);
-  if (existing) {
-    existing.qty += qty;
-  } else {
-    items = [...items, { ...item, qty }];
-  }
-  emit();
-}
-
-export function setQty(id: string, qty: number) {
-  if (qty < 1) return removeItem(id);
-  items = items.map((i) => (i.id === id ? { ...i, qty } : i));
+export function addItem(item: BasketItem) {
+  if (items.some(i => i.id === item.id)) return;
+  items = [...items, { id: item.id }];
   emit();
 }
 
@@ -76,4 +63,14 @@ export function subscribe(fn: Listener): () => void {
   listeners.add(fn);
   fn(items);
   return () => listeners.delete(fn);
+}
+
+// Back/forward navigation can restore a page with an older selection.
+if (typeof window !== 'undefined') {
+  const refresh = () => {
+    items = load();
+    listeners.forEach(fn => fn(items));
+  };
+  window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+  window.addEventListener('storage', e => { if (!e.key || e.key === STORAGE_KEY) refresh(); });
 }
