@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, ExternalLink, ChevronDown, Copy, Mail, MapPin, MessageCircleMore, Phone, X } from 'lucide-react';
 import { useSessionField } from './useSessionField';
 import { createRoot } from 'react-dom/client';
+import { contact } from '../../data/site';
+import { malaysiaTime, untilNextMinute } from '../../scripts/malaysiaTime';
 import { OmnichannelChatProvider, sales, useOmnichannelChat } from './OmnichannelChatContext';
 
 let copy: Record<string, string>;
@@ -48,14 +50,10 @@ function AppIcon({ app }: { app: 'whatsapp' | 'wechat' | 'telegram' | 'line' | '
   );
 }
 
-const malaysiaTime = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'Asia/Kuala_Lumpur', hour: 'numeric', minute: '2-digit', hour12: true,
-});
-
 export function MalaysiaClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const timer = window.setTimeout(() => setNow(new Date()), 60000 - Date.now() % 60000);
+    const timer = window.setTimeout(() => setNow(new Date()), untilNextMinute());
     return () => window.clearTimeout(timer);
   }, [now]);
   return (
@@ -66,7 +64,7 @@ export function MalaysiaClock() {
       </span>
       <span aria-hidden="true" className="sales-dot"/>
       <time dateTime={now.toISOString()} className="sales-time">
-        {malaysiaTime.format(now)}(GMT+8)
+        {malaysiaTime(now)}
       </time>
     </div>
   );
@@ -215,6 +213,15 @@ function OmnichannelChat() {
     };
   }, [inquiry]);
 
+  // Buttons elsewhere on the page open the chat with data-open-chat.
+  useEffect(() => {
+    const open = (event: MouseEvent) => {
+      if ((event.target as Element).closest('[data-open-chat]')) openInquiry();
+    };
+    document.addEventListener('click', open);
+    return () => document.removeEventListener('click', open);
+  }, []);
+
   function removeProduct() {
     setDrafts(prev => ({ ...prev, general: { ...prev.general, topic: 'general' } }));
     openInquiry();
@@ -258,7 +265,7 @@ function OmnichannelChat() {
             <div className="sales-person">
               <img src="/sales-placeholder.jpg" alt="" width={44} height={44} className="sales-photo"/>
               <div>
-                <h2 id="sales-title" className="sales-title">Matthew Tee</h2>
+                <h2 id="sales-title" className="sales-title">{contact.name}</h2>
                 <p className="sales-role">
                   {wechat ? 'WeChat' : label('salesRole')}
                 </p>
