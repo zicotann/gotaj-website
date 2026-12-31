@@ -60,7 +60,7 @@ export function useI18n(url: URL) {
     language,
     page,
     text: texts[language],
-    /** Link to a page in the current language: path('/formers#match') */
+    /** Link to a page in the current language: path('/formers#rework') */
     path: (href: string) => pageHref(href, prefix),
   };
 }

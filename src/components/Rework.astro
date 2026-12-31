@@ -1,0 +1,78 @@
+---
+import ImagePlaceholder from './ImagePlaceholder.astro';
+import Note from './Note.astro';
+import Rich from './Rich.astro';
+import Ticks from './Ticks.astro';
+import { useI18n } from '../i18n';
+
+const { text } = useI18n(Astro.url);
+const t = text.formers.rework;
+const photos = [t.before, t.after];
+---
+
+<section class="rework section" id="rework">
+  <div class="container rework__grid">
+    <div class="rework__copy">
+      <p class="eyebrow eyebrow--green">{t.eyebrow}</p>
+      <h2 class="h2"><Rich text={t.title} /></h2>
+      <p class="rework__text">{t.text}</p>
+      <Ticks items={t.points} />
+      <p class="rework__note"><Note id="formers.rework" /></p>
+      <a href="#request" class="btn btn--primary">{t.button} <span class="arrow">→</span></a>
+    </div>
+
+    <div class="rework__photos">
+      {photos.map((p) => (
+        <figure class="rework__photo">
+          <ImagePlaceholder note={p.photo} ratio="3 / 4" />
+          <figcaption>{p.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rework { background: var(--cream-2); }
+
+  .rework__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .rework .h2 { text-wrap: balance; }
+
+  .rework__text {
+    margin-block: 18px 22px;
+    max-width: 50ch;
+    font-size: var(--text-body);
+    color: var(--muted);
+  }
+
+  .rework__note { margin-block: 18px 24px; }
+  .rework__note:empty { margin-bottom: 6px; }
+
+  .rework__photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .rework__photo { margin: 0; }
+
+  .rework__photo figcaption {
+    margin-top: 10px;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .rework__grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+</style>

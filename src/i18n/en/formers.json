@@ -163,20 +163,6 @@
     ],
     "coating": "Ask about our dipped coating. <link>See how it compares</link>"
   },
-  "match": {
-    "eyebrow": "Match to line",
-    "title": "Match the former <accent>you <br/>use now.</accent>",
-    "text": "Send a drawing or a sample of what runs on your line today. Either way, we model the former to your spec before a sample is made.",
-    "steps": [
-      "Send a drawing as a PDF file, or a photo of your current former next to a ruler.",
-      "We model the former to your spec and holder.",
-      "We confirm the tolerances before a sample is made."
-    ],
-    "tolerance": {
-      "title": "Tolerance",
-      "text": "Tolerance is how far a size can vary, and it has to fit your holder. Tolerance range:"
-    }
-  },
   "approval": {
     "title": "Approve the sample <br/><accent>before mass production.</accent>",
     "intro": "No production starts until you sign off the sample.",
@@ -198,6 +184,30 @@
         "text": "The batch is checked against the approved sample."
       }
     ]
+  },
+  "rework": {
+    "eyebrow": "Rework",
+    "title": "Whoever made your formers, <green>we can recoat them.</green>",
+    "text": "Formers can become porous with use. Send us yours, from any brand, and we recoat them in our green coating.",
+    "points": [
+      {
+        "lead": "Residue is easier to see:",
+        "text": "your existing formers gain the Green Former advantage, so white residue stands out during cleaning."
+      },
+      {
+        "lead": "Rough stays rough:",
+        "text": "we can recoat a rough former and keep a rough surface, not only a glossy one."
+      }
+    ],
+    "button": "Ask about rework",
+    "before": {
+      "title": "Before: porous former",
+      "photo": "Porous white former before rework, with a close view of the worn surface"
+    },
+    "after": {
+      "title": "After: recoated in green",
+      "photo": "The same former after rework, recoated in green"
+    }
   },
   "request": {
     "eyebrow": "Product enquiry",

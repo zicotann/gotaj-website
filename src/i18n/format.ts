@@ -16,7 +16,7 @@ export const plural = (forms: Plural, count: number, language: string) =>
   fill(forms[new Intl.PluralRules(language).select(count)] ?? forms.other, { count });
 
 /**
- * Address of a page: '/formers#match' → '/formers/#match'. Without the slash Netlify answers
+ * Address of a page: '/formers#rework' → '/formers/#rework'. Without the slash Netlify answers
  * with a redirect first, which holds the old page on screen for an extra round trip.
  */
 export const pageHref = (href: string, prefix = '') => {
