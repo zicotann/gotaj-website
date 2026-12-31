@@ -502,7 +502,7 @@ button {
 }
 .sales-choose { font-size: var(--text-small); line-height: 20px; }
 .sales-external { color: var(--muted); }
-.sales-apps { display: grid; grid-template-columns: repeat(6, 1fr); margin-block: 8px; row-gap: 8px; }
+.sales-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); margin-block: 8px; row-gap: 8px; }
 .sales-channel {
   display: flex;
   flex-direction: column;

@@ -4,11 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import PageHero from '../../components/PageHero.astro';
 import Rich from '../../components/Rich.astro';
 import Range from '../../components/Range.astro';
-import Choices from '../../components/Choices.astro';
-import Approval from '../../components/Approval.astro';
 import Rework from '../../components/Rework.astro';
-import Sample from '../../components/Sample.astro';
-import CrossSell from '../../components/CrossSell.astro';
 import Footer from '../../components/Footer.astro';
 import Cart from '../../components/Cart.astro';
 import { languagePaths, useI18n } from '../../i18n';
@@ -29,22 +25,19 @@ const t = text.formers;
       <p class="formers-lede">
         {t.hero.intro}
       </p>
+      <a class="rework-link" href="#rework">{t.hero.rework} ↓</a>
     </PageHero>
 
-    <Range bar={false} />
+    <Range />
     <Rework />
-    <Choices />
-    <Approval />
-
-    <Sample eyebrow={t.request.eyebrow} title={t.request.title} text={t.request.text} />
-
-    <CrossSell />
   </main>
   <Footer />
   <Cart />
 </BaseLayout>
 
 <style>
+  .rework-link { display: inline-block; margin-top: 14px; color: var(--orange-600); font-weight: 600; }
+  .rework-link:hover { text-decoration: underline; }
   .formers-lede {
     color: var(--ink-soft);
     font-size: var(--text-lead);

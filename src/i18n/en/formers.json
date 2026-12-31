@@ -4,8 +4,9 @@
     "description": "Ceramic formers for surgical, examination, industrial, household and PVC / vinyl gloves, plus custom shapes made from a drawing or sample."
   },
   "hero": {
-    "title": "Made to your <br/>specification.",
-    "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors."
+    "title": "Ceramic formers.",
+    "intro": "Select one or more formers to ask a question or request a quote.",
+    "rework": "Already have formers? Explore reworking"
   },
   "range": {
     "searchLabel": "Search formers",
@@ -27,15 +28,9 @@
         "subtitle": "Uncommon & specialty · {count}"
       }
     },
-    "customise": {
-      "title": "Specs can be customised.",
-      "text": "Every former is made to your drawing or sample and confirmed at the sampling stage."
-    },
-    "add": "Add to quote",
-    "added": "Added ✓",
-    "inquire": "Enquire",
+    "add": "Select former",
+    "added": "✓ Selected",
     "specifications": "View spec sheet",
-    "askSpecifications": "Ask for specs",
     "items": {
       "examination": {
         "name": "Examination glove former",
@@ -114,10 +109,7 @@
         "C5": "Little finger"
       }
     },
-    "bar": {
-      "text": "General glove formers are glazed, matte glazed or unglazed, with sand blast, spray-on or pattern texture. Niche shapes are made to a drawing or sample.",
-      "basket": "View quote basket"
-    }
+    "approval": "We make samples for you to trial and approve before mass production."
   },
   "custom": {
     "title": "Need a custom <dark>product?</dark>",
@@ -126,8 +118,8 @@
   },
   "choices": {
     "eyebrow": "Options",
-    "title": "Choices for <accent>every former.</accent>",
-    "intro": "Each former needs these choices. Each term is explained below. The full option list is still to be confirmed.",
+    "title": "Explore customisation options",
+    "intro": "We can match a drawing or sample. Options depend on the type of former.",
     "items": [
       {
         "title": "Ambidextrous or hand-specific",
@@ -188,7 +180,7 @@
         "text": "we can recoat a rough former and keep a rough surface, not only a glossy one."
       }
     ],
-    "button": "Ask about rework",
+    "button": "Ask about reworking",
     "before": {
       "title": "Before: porous former",
       "photo": "Porous white former before rework, with a close view of the worn surface"

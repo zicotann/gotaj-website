@@ -8,20 +8,24 @@ const { path, text } = i18n;
 const { actions, basket } = text.common;
 
 // text the script below needs, including the name of every former that can be in the basket
-const { count, clearConfirm, decrease, increase, removeItem, remove, added } = basket;
+const { count, clearConfirm, removeItem, remove } = basket;
 const items = Object.fromEntries(
   Object.entries(text.formers.range.items).map(([id, { name, use }]) => [id, { name, use }]),
 );
-const labels = { count, clearConfirm, decrease, increase, removeItem, remove, added, items };
+const labels = { count, clearConfirm, removeItem, remove, items };
 ---
 
-<!-- Confirmation shown when a former is added to the quote basket ("toast:show" event). -->
-<div class="toast" data-toast role="status" aria-live="polite" hidden>
-  <p class="toast__text" data-toast-text></p>
-  <button type="button" class="toast__link" data-toast-view>{basket.view}</button>
-</div>
+{i18n.page === '/formers' && (
+  <div class="selection-bar" data-selection-bar hidden>
+    <button type="button" data-view-selection aria-haspopup="dialog">
+      <strong data-selected-count aria-live="polite"></strong>
+      <span>{basket.view} ↑</span>
+    </button>
+    <button type="button" class="btn btn--outline btn--sm" data-chat="selection">{basket.chat}</button>
+    <a href={quoteHref(i18n)} class="btn btn--primary btn--sm">{actions.requestQuote} →</a>
+  </div>
+)}
 
-<!-- Quote basket slide-over. Opens from the header basket (dispatches "cart:open"). -->
 <div class="cart" data-cart data-labels={JSON.stringify(labels)}>
   <div class="cart__scrim" data-cart-close></div>
 
@@ -47,6 +51,7 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
     </div>
 
     <footer class="cart__foot">
+      <button class="btn btn--outline" type="button" data-cart-close data-chat="selection">{basket.chat}</button>
       <a href={quoteHref(i18n)} class="btn btn--primary btn--block" data-cart-request>
         {actions.requestQuote} <span class="arrow">→</span>
       </a>
@@ -57,11 +62,12 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
 
 <script>
   import { fill, plural } from '../i18n/format';
-  import { getItems, setQty, removeItem, clearBasket, subscribe, totalQty, type BasketItem } from '../scripts/basket';
+  import { getItems, removeItem, clearBasket, subscribe, type BasketItem } from '../scripts/basket';
 
   const root = document.querySelector<HTMLElement>('[data-cart]')!;
   const labels = JSON.parse(root.dataset.labels!);
   const itemText = (id: string): { name: string; use: string } => labels.items[id];
+  const known = (id: string) => Object.hasOwn(labels.items, id);
   const panel = root.querySelector<HTMLElement>('[data-cart-panel]')!;
   const list = root.querySelector<HTMLUListElement>('[data-cart-list]')!;
   const empty = root.querySelector<HTMLElement>('[data-cart-empty]')!;
@@ -69,9 +75,10 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
   const clearBtn = root.querySelector<HTMLButtonElement>('[data-cart-clear]')!;
   const requestLink = root.querySelector<HTMLAnchorElement>('[data-cart-request]')!;
   // everything else on the page is made inert while the basket is open
-  const behind = document.querySelectorAll<HTMLElement>('.nav, main, footer');
+  const behind = document.querySelectorAll<HTMLElement>('.nav, main, body > footer, .selection-bar, #sales-chat');
   let lastFocus: HTMLElement | null = null;
 
+  const bar = document.querySelector<HTMLElement>('[data-selection-bar]');
   const isOpen = () => root.classList.contains('is-open');
 
   const open = () => {
@@ -116,12 +123,15 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
   };
 
   const render = (saved: BasketItem[]) => {
-    const items = saved.filter((i) => itemText(i.id));
-    const total = totalQty(items);
+    const items = saved.filter((i) => known(i.id));
+    const total = items.length;
     count.textContent = plural(labels.count, total, document.documentElement.lang);
     empty.hidden = items.length > 0;
-    clearBtn.hidden = items.length === 0;
-    requestLink.hidden = items.length === 0;
+    clearBtn.parentElement!.hidden = !total;
+    if (bar) {
+      bar.hidden = !total;
+      bar.querySelector('[data-selected-count]')!.textContent = count.textContent;
+    }
 
     list.replaceChildren(
       ...items.map((item) => {
@@ -141,20 +151,9 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
 
         const controls = document.createElement('div');
         controls.className = 'cart__controls';
-        const stepper = document.createElement('div');
-        stepper.className = 'cart__stepper';
-        const qty = document.createElement('span');
-        qty.className = 'cart__qty';
-        qty.textContent = String(item.qty);
-        qty.setAttribute('aria-live', 'polite');
-        stepper.append(
-          makeButton(fill(labels.decrease, text), '−', () => setQty(item.id, item.qty - 1)),
-          qty,
-          makeButton(fill(labels.increase, text), '+', () => setQty(item.id, item.qty + 1)),
-        );
         const remove = makeButton(fill(labels.removeItem, text), labels.remove, () => removeItem(item.id));
         remove.className = 'cart__remove';
-        controls.append(stepper, remove);
+        controls.append(remove);
 
         li.append(info, controls);
         return li;
@@ -163,33 +162,10 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
   };
 
   // a saved basket can hold a former that has since left the range
-  getItems().filter((i) => !itemText(i.id)).forEach((i) => removeItem(i.id));
+  getItems().filter((i) => !known(i.id)).forEach((i) => removeItem(i.id));
   subscribe(render);
 
-  // toast: confirms an add, then hides itself
-  const toast = document.querySelector<HTMLElement>('[data-toast]')!;
-  const toastText = toast.querySelector<HTMLElement>('[data-toast-text]')!;
-  let toastTimer: number | undefined;
-  const hideToast = () => {
-    toast.classList.remove('is-visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => (toast.hidden = true), 300);
-  };
-
-  window.addEventListener('toast:show', (e) => {
-    // the event carries the id of the former that was added
-    toastText.textContent = fill(labels.added, itemText((e as CustomEvent<string>).detail));
-    toast.hidden = false;
-    window.clearTimeout(toastTimer);
-    // next frame, so the fade-in transition runs after the element is shown
-    requestAnimationFrame(() => toast.classList.add('is-visible'));
-    toastTimer = window.setTimeout(hideToast, 3000);
-  });
-
-  toast.querySelector('[data-toast-view]')!.addEventListener('click', () => {
-    hideToast();
-    open();
-  });
+  bar?.querySelector('[data-view-selection]')?.addEventListener('click', open);
 </script>
 
 <!-- global: the list rows are built in the script, so scoped styles would not reach them -->
@@ -316,33 +292,6 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
     flex-shrink: 0;
   }
 
-  .cart__stepper {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    background: var(--paper);
-  }
-
-  .cart__stepper button {
-    width: 30px;
-    height: 30px;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1;
-  }
-
-  .cart__stepper button:hover { color: var(--orange); }
-
-  .cart__qty {
-    min-width: 28px;
-    text-align: center;
-    font-size: var(--text-body);
-    font-weight: 600;
-  }
-
   .cart__remove {
     border: 0;
     background: none;
@@ -392,66 +341,47 @@ const labels = { count, clearConfirm, decrease, increase, removeItem, remove, ad
   /* .btn and .cart__clear set display, which would beat the hidden attribute */
   .cart [hidden] { display: none !important; }
 
-  .toast {
+  .selection-bar:not([hidden]) {
     position: fixed;
+    z-index: 42;
+    bottom: 20px;
     left: 50%;
-    bottom: calc(24px + env(safe-area-inset-bottom));
-    z-index: 110;
+    transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px 16px 14px 20px;
-    border-radius: var(--radius-sm);
-    background: var(--ink);
-    color: var(--on-dark);
+    gap: 12px;
+    width: min(660px, 100% - 190px);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    border: 1px solid var(--line);
     box-shadow: var(--shadow-lg);
-    font-size: var(--text-body);
-    opacity: 0;
-    transform: translate(-50%, 12px);
-    transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
-    pointer-events: none;
-    width: max-content;
-    max-width: calc(100vw - 2 * var(--gutter));
   }
-
-  .toast.is-visible {
-    opacity: 1;
-    transform: translate(-50%, 0);
-    pointer-events: auto;
-  }
-
-  .toast[hidden] { display: none; }
-
-  .toast__text {
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .toast__link {
-    flex-shrink: 0;
-    border: 0;
+  [data-view-selection] {
+    display: grid;
+    text-align: left;
+    color: var(--ink);
+    border: none;
     background: none;
-    padding: 0;
-    font-size: var(--text-body);
-    font-weight: 700;
-    color: var(--orange-on-dark);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    margin-right: auto;
+    font-size: var(--text-small);
   }
-
-  @media (max-width: 480px) {
-    .toast__text { white-space: normal; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .toast { transition: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cart,
-    .cart__scrim,
-    .cart__panel { transition: none; }
+  [data-view-selection] span { color: var(--orange-600); }
+  html:has(.selection-bar:not([hidden])) { scroll-padding-bottom: 125px; }
+  body:has(.selection-bar:not([hidden])) { padding-bottom: 125px; }
+  body:has(.selection-bar:not([hidden])) .sales-greeting { display: none; }
+  @media (max-width: 720px) {
+    .selection-bar:not([hidden]) {
+      bottom: 0;
+      width: 100%;
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 8px;
+    }
+    [data-view-selection] { grid-column: 1 / -1; display: flex; justify-content: space-between; width: 100%; }
+    .selection-bar .btn { padding-inline: 6px; font-size: 14px; }
+    body:has(.selection-bar:not([hidden])) .sales-launcher { bottom: calc(114px + env(safe-area-inset-bottom)); }
   }
 </style>

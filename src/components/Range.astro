@@ -1,5 +1,5 @@
 ---
-import CustomCta from './CustomCta.astro';
+import Choices from './Choices.astro';
 import FormerImage from './FormerImage.astro';
 import FormerSpecs from './FormerSpecs.astro';
 import { specs, type SpecId } from '../data/specs';
@@ -8,13 +8,6 @@ import { fill } from '../i18n/format';
 
 const { text } = useI18n(Astro.url);
 const t = text.formers.range;
-
-interface Props {
-  /** summary bar under the grid */
-  bar?: boolean;
-}
-
-const { bar = true } = Astro.props;
 
 type Former = { id: keyof typeof t.items; img: string };
 
@@ -40,8 +33,6 @@ const groups = [
 
 const hasSpecs = (id: string): id is SpecId => id in specs;
 
-/** the choice in the request form that covers a former */
-const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : 'other');
 ---
 
 <section class="range" id="product-lines">
@@ -70,10 +61,7 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
       </label>
     </div>
 
-    <div class="range__custom">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8" /><circle cx="15" cy="8" r="2.6" /><circle cx="9" cy="16" r="2.6" /></svg>
-      <p><strong>{t.customise.title}</strong> {t.customise.text}</p>
-    </div>
+    <Choices />
 
     {groups.map((group) => (
       <div class="range__grid" data-panel={group.key} hidden={group.key !== 'general'}>
@@ -85,17 +73,13 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
                 <FormerImage file={img} alt={former.name} fallbackClass="card__glove" />
               </div>
               <div class="card__body">
-                <h2 class="card__name">{former.name}</h2>
+                <h2 id={`name-${id}`} class="card__name">{former.name}</h2>
                 <p class="card__desc">{former.text}</p>
                 {hasSpecs(id)
                   ? <button type="button" class="card__link" aria-haspopup="dialog" data-specs={`specs-${id}`}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6" /></svg><span>{t.specifications}</span></button>
-                  : <a href="#request" class="card__link" data-inquire={gloveType(id)}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" /></svg><span>{t.askSpecifications}</span></a>}
+                  : null}
                 <div class="card__actions">
-                  <a href="#request" class="btn btn--sm card__inquire" data-inquire={gloveType(id)} aria-label={`${t.inquire}: ${former.name}`}>
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z" /></svg>
-                    {t.inquire}
-                  </a>
-                  <button type="button" class="btn btn--outline btn--sm card__add" data-add-to-basket data-id={id}>
+                  <button type="button" class="btn btn--outline btn--sm card__add" data-select-former data-id={id} aria-pressed="false" aria-describedby={`name-${id}`}>
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                     <span class="card__add-label"><span>{t.add}</span><span class="card__added">{t.added}</span></span>
                   </button>
@@ -109,23 +93,13 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
 
     {general.map((f) => hasSpecs(f.id) && <FormerSpecs id={f.id} name={t.items[f.id].name} />)}
 
-    <CustomCta />
-
-    {bar && <div class="range__bar">
-      <p>
-        {t.bar.text}
-      </p>
-      <div class="range__bar-actions">
-        <a href="#request" class="btn btn--primary btn--sm">{text.common.actions.requestQuote} <span class="arrow">→</span></a>
-        <a href="#request" class="btn btn--outline btn--sm">{t.bar.basket}</a>
-      </div>
-    </div>}
+    <p class="approval">{t.approval}</p>
   </div>
 </section>
 
 <script>
   import { fill, plural } from '../i18n/format';
-  import { addItem } from '../scripts/basket';
+  import { addItem, removeItem, subscribe } from '../scripts/basket';
 
   const tabs = document.querySelectorAll<HTMLButtonElement>('.range__tab');
   const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
@@ -144,25 +118,18 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
     });
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-add-to-basket]').forEach((btn) => {
-    let timer: number | undefined;
+  document.querySelectorAll<HTMLButtonElement>('[data-select-former]').forEach((btn) => {
+    const id = btn.dataset.id!;
+    subscribe(items => {
+      const selected = items.some(item => item.id === id);
+      btn.classList.toggle('is-added', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
     btn.addEventListener('click', () => {
-      addItem({ id: btn.dataset.id! });
-      window.dispatchEvent(new CustomEvent('toast:show', { detail: btn.dataset.id }));
-      // confirm briefly, then go back so the same former can be added again
-      btn.classList.add('is-added');
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => btn.classList.remove('is-added'), 1400);
+      if (btn.getAttribute('aria-pressed') === 'true') removeItem(id);
+      else addItem({ id });
     });
   });
-
-  // asking about a former fills in its glove type in the request form it leads to
-  const gloveTypeField = document.querySelector<HTMLSelectElement>('#request [name="glove-type"]');
-  document.querySelectorAll<HTMLElement>('[data-inquire]').forEach((link) =>
-    link.addEventListener('click', () => {
-      if (gloveTypeField) gloveTypeField.value = link.dataset.inquire!;
-    }),
-  );
 
   document.querySelectorAll<HTMLButtonElement>('[data-specs]').forEach((btn) => {
     const dialog = document.getElementById(btn.dataset.specs!) as HTMLDialogElement;
@@ -293,22 +260,6 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
 
   .range__tab-sub { font-size: var(--text-small); }
 
-  /* said once for every former, instead of on each card */
-  .range__custom {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 24px;
-    font-size: var(--text-body);
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  .range__custom svg { flex-shrink: 0; margin-top: 2px; color: var(--orange); }
-  .range__custom strong { font-weight: 600; color: var(--ink); }
-
-  /* as many as fit: four on laptops, down to one on phones. 286px is the least that
-     keeps both card buttons on one line. */
   .range__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 286px), 1fr));
@@ -443,12 +394,10 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
     border-radius: 2px;
   }
 
-  .card__inquire,
-  .card__add { gap: 6px; padding-inline: 14px; }
-
-  .card__inquire { background: var(--orange-050); color: var(--orange-600); }
-  .card__inquire:hover { border-color: currentColor; }
-  .card__add { background: var(--cream-2); }
+  .card__add { width: 100%; gap: 6px; }
+  .card__add.is-added { background: var(--ink); color: white; }
+  .card__desc + .card__actions { margin-top: auto; }
+  .approval { margin-top: 26px; color: var(--ink-soft); text-align: center; }
 
   /* both labels share one spot, so the button keeps its width when it confirms */
   .card__add-label { display: grid; }
@@ -458,35 +407,7 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
   .is-added svg { visibility: hidden; }
   .is-added .card__added { visibility: visible; }
 
-  .range__bar {
-    margin-top: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    background: var(--sand);
-    border-radius: var(--radius);
-    padding: 24px 26px;
-  }
-
-  .range__bar p {
-    font-size: var(--text-body);
-    color: var(--ink-soft);
-    max-width: 58ch;
-  }
-
-  .range__bar-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
   @media (max-width: 720px) {
-    .range__bar {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     /* search moves above the tabs, which keep their line against the cards */
     .range__controls {
       flex-direction: column-reverse;

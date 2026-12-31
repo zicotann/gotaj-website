@@ -7,18 +7,9 @@ const { path, text } = useI18n(Astro.url);
 const t = text.formers.choices;
 ---
 
-<section class="choices section" id="choices">
-  <div class="container">
-    <div class="choices__head">
-      <div>
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h2 class="h2"><Rich text={t.title} /></h2>
-      </div>
-      <p class="choices__intro">
-        {t.intro} <Note id="formers.options" />
-      </p>
-    </div>
-
+<details id="choices">
+    <summary>{t.title}</summary>
+    <p class="choices__intro">{t.intro} <Note id="formers.options" /></p>
     <ul class="choices__grid">
       {t.items.map((c) => (
         <li class="choice">
@@ -31,20 +22,22 @@ const t = text.formers.choices;
     <p class="choices__note">
       <Rich text={t.coating} tags={{ link: { href: path('/innovations#dipped-coating') } }} />
     </p>
-  </div>
-</section>
+</details>
+
+<script>
+  const choices = document.querySelector<HTMLDetailsElement>('#choices')!;
+  function expandLinkedOptions() {
+    if (location.hash === '#choices') choices.open = true;
+  }
+  expandLinkedOptions();
+  window.addEventListener('hashchange', expandLinkedOptions);
+</script>
 
 <style>
-  .choices { background: var(--cream-2); }
-
-  .choices__head {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 48px;
-    align-items: end;
-  }
-
-
+  details { scroll-margin-top: 100px; margin-bottom: 24px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--orange-600); }
+  details[open] { background: var(--cream-2); padding: 20px; border-radius: var(--radius); }
+  summary + p { margin-top: 12px; }
   .choices__intro {
     font-size: var(--text-body);
     color: var(--muted);
@@ -53,7 +46,7 @@ const t = text.formers.choices;
   .choices__grid {
     list-style: none;
     padding: 0;
-    margin: 40px 0 0;
+    margin: 18px 0 0;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 14px;
@@ -97,10 +90,6 @@ const t = text.formers.choices;
   }
 
   @media (max-width: 720px) {
-    .choices__head {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
     .choices__grid { grid-template-columns: repeat(2, 1fr); }
   }
 

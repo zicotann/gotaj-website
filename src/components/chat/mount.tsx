@@ -4,6 +4,8 @@ import { useSessionField } from './useSessionField';
 import { createRoot } from 'react-dom/client';
 import { OmnichannelChatProvider, sales, useOmnichannelChat } from './OmnichannelChatContext';
 
+import { getItems } from '../../scripts/basket';
+
 let copy: Record<string, string>;
 const label = (key: string) => copy[key];
 
@@ -152,18 +154,34 @@ function OmnichannelChat() {
   const [attempted, setAttempted] = useState(false);
   const startY = useRef(0);
   const [greeting, setGreeting] = useState(false);
-  const [wechat, setWechat] = useState(false);
+  const [handoff, setHandoff] = useState<'wechat' | 'line' | 'viber' | null>(null);
+  const wechat = handoff === 'wechat';
   const [feedback, setFeedback] = useState('');
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
+  useEffect(() => {
+    function launch(event: MouseEvent) {
+      const source = (event.target as Element).closest<HTMLElement>('[data-chat]')?.dataset.chat;
+      if (source === 'selection' || source === 'rework') openInquiry(source);
+    }
+    document.addEventListener('click', launch);
+    return () => document.removeEventListener('click', launch);
+  }, [openInquiry]);
+
+  const selected = inquiry?.type === 'selection' ? getItems().map(i => label('former-' + i.id)).filter(Boolean) : [];
   const product = inquiry?.type === 'product' ? inquiry.product : undefined;
   const service = inquiry?.type === 'service' ? inquiry.service : undefined;
   const item = product?.title || service?.serviceName || (inquiry?.type === 'comparison' ? label('comparison') : '');
   const photo = product?.coverImage || service?.heroImage;
-  const key = product || service ? inquiry?.type + ':' + (product?.id ?? service?.id) : inquiry?.type ?? 'general';
-  const topics = service ? ['custom','quote','engineer'] : item ? ['sample','quote','spec'] : ['general','quote','spec'];
+  const key = selected.length ? JSON.stringify(selected) : product || service ? inquiry?.type + ':' + (product?.id ?? service?.id) : inquiry?.type ?? 'general';
+  const topics = selected.length ? ['selection','spec','sample','quote']
+    : inquiry?.type === 'rework' ? ['rework','quote','engineer']
+    : service ? ['custom','quote','engineer'] : item ? ['sample','quote','spec'] : ['general','quote','spec'];
   const draft = drafts[key] ?? { topic: topics[0] };
   const update = (change: Partial<Draft>) => setDrafts(prev => ({ ...prev, [key]: { ...draft, ...change } }));
-  const message = draft.edits?.[draft.topic] ?? label(draft.topic + 'Text');
+  const intro = label(draft.topic + 'Text');
+  const initial = selected.length ? [intro, ...selected.map(name => '• ' + name)].join('\n')
+    : inquiry?.type === 'rework' && draft.topic !== 'rework' ? label('rework') + ' — ' + intro : intro;
+  const message = draft.edits?.[draft.topic] ?? initial;
   const nameError = attempted && !name.trim();
   const messageError = attempted && !message.trim();
   const details = [item, product?.finish, product?.dimensions].filter(Boolean).join(' · ');
@@ -223,7 +241,7 @@ function OmnichannelChat() {
 
   function dismiss() {
     setFeedback('');
-    if (wechat) setWechat(false);
+    if (handoff) setHandoff(null);
     else close();
   }
 
@@ -260,24 +278,27 @@ function OmnichannelChat() {
               <div>
                 <h2 id="sales-title" className="sales-title">Matthew Tee</h2>
                 <p className="sales-role">
-                  {wechat ? 'WeChat' : label('salesRole')}
+                  {handoff ? { wechat: 'WeChat', line: 'LINE', viber: 'Viber' }[handoff] : label('salesRole')}
                 </p>
               </div>
             </div>
-            <button className={circle} aria-label={label(wechat ? 'back' : 'close')} onClick={dismiss}>
-              {wechat ? <ArrowLeft size={19}/> : <X size={19}/>}
+            <button className={circle} aria-label={label(handoff ? 'back' : 'close')} onClick={dismiss}>
+              {handoff ? <ArrowLeft size={19}/> : <X size={19}/>}
             </button>
           </div>
         </header>
-        <div className="sales-body" key={String(wechat)}>
-          {wechat ? <>
+        <div className="sales-body" key={String(handoff)}>
+          {handoff ? <>
+            {wechat ? <>
             <p className="sales-instructions">{label('search')}</p>
             <div className="sales-id">{sales.wechat}</div>
             <button className={secondary} onClick={() => copy(sales.wechat,'id')}><Copy size={16}/>{label(feedback === 'id' ? 'copiedOk' : 'copyId')}</button>
+            </> : <p>{label('paste')}</p>}
             {body && <>
               <p className="sales-draft">{body}</p>
               <button className={secondary} onClick={() => copy(body,'body')}><Copy size={16}/>{label(feedback === 'body' ? 'copiedOk' : 'copy')}</button>
             </>}
+            {handoff !== 'wechat' && <a className={secondary} href={sales[handoff]} target="_blank" rel="noopener noreferrer">{label('launch')}</a>}
             <div role="status" className="sales-feedback">{feedback === 'manual' ? label('manual') : feedback && label('copiedOk')}</div>
           </> : <>
             {item && (
@@ -325,7 +346,7 @@ function OmnichannelChat() {
               </div>
               <textarea ref={messageInput} required aria-invalid={messageError}
                 aria-describedby={messageError ? 'sales-message-error' : undefined}
-                id="sales-message" aria-label={label('compose')} placeholder={label('inputPlaceholder')} rows={3} className="sales-message"
+                id="sales-message" aria-label={label('compose')} placeholder={label('inputPlaceholder')} rows={Math.min(7, 3 + selected.length)} className="sales-message"
                 value={message} onChange={e => update({ edits: { ...draft.edits, [draft.topic]: e.target.value } })}/>
             </div>
             {(nameError || messageError) && (
@@ -353,16 +374,15 @@ function OmnichannelChat() {
               </h3>
               <div className="sales-apps">
                 <a data-channel="whatsapp" className={channelAction} href={'https://wa.me/' + sales.whatsapp + query} target="_blank" rel="noopener noreferrer"><AppIcon app="whatsapp"/>WhatsApp</a>
-                <button data-channel="wechat" className={channelAction} onClick={() => { setWechat(true); dialog.current?.querySelector<HTMLButtonElement>('header button')?.focus(); }}><AppIcon app="wechat"/>WeChat</button>
+                <button data-channel="wechat" className={channelAction} onClick={() => { setHandoff('wechat'); dialog.current?.querySelector<HTMLButtonElement>('header button')?.focus(); }}><AppIcon app="wechat"/>WeChat</button>
                 <a data-channel="telegram" className={channelAction} href={'https://t.me/' + sales.telegram + query} target="_blank" rel="noopener noreferrer"><AppIcon app="telegram"/>Telegram</a>
                 {(['line', 'viber'] as const).map(app => {
                   const name = app === 'line' ? 'LINE' : 'Viber';
                   const content = <><AppIcon app={app}/>{name}</>;
                   return sales[app] ? (
-                    <a key={app} data-channel={app} href={sales[app]} target="_blank" rel="noopener noreferrer" className={channelAction}>{content}</a>
-                  ) : (
-                    <button key={app} data-channel={app} type="button" className={channelAction}>{content}</button>
-                  );
+                    <button key={app} data-channel={app} type="button" className={channelAction}
+                      onClick={() => setHandoff(app)}>{content}</button>
+                  ) : null;
                 })}
                 <a data-channel="email" className={channelAction} href={'mailto:' + sales.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)}><AppIcon app="email"/>{label('email')}</a>
               </div>

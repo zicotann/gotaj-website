@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Contact Gotaj — request a quote for ceramic formers",
+    "title": "Contact Gotaj Ceramics",
     "description": "Tell us the glove type, what you need and what you want to improve. Send a drawing, a photo or a sample former."
   },
   "hero": {
@@ -8,7 +8,7 @@
     "intro": "We reply with what fits your line and what is still missing."
   },
   "form": {
-    "title": "Request <accent>a quote.</accent>",
+    "title": "Contact <accent>our team.</accent>",
     "intro": "Tell us the glove type, what you need and what you want to improve. Attach a drawing, a photo or both. Missing details are fine.",
     "name": "Name",
     "email": "Email",
@@ -67,5 +67,20 @@
         "answer": "It depends on the former. We confirm the cost before a sample is made."
       }
     }
+  },
+  "rfq": {
+    "title": "Request a quote",
+    "intro": "Choose your formers and share the quantities and specifications you know. For a custom shape, describe it below or attach a drawing.",
+    "qty": "Quantity",
+    "more": "Choose more formers",
+    "details": "Specifications and delivery",
+    "hint": "Include any sizes, finishes, textures, delivery location or target dates. For a custom order, describe the shape and quantity.",
+    "submit": "Send quote request",
+    "required": "Select a former or describe your requirements.",
+    "file": "Drawing or photo (optional)",
+    "identity": "Contact details",
+    "failure": "Your request could not be confirmed. Please try again or email us at",
+    "success": "Thank you. We received your quote request.",
+    "optional": "Optional"
   }
 }
