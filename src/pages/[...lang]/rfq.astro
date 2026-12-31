@@ -1,72 +1,106 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
-import PageHero from '../../components/PageHero.astro';
 import Footer from '../../components/Footer.astro';
 import Cart from '../../components/Cart.astro';
 import { languagePaths, useI18n } from '../../i18n';
+import { countryNames } from '../../data/countries';
 import { contact } from '../../data/site';
 
 export function getStaticPaths() {
   return languagePaths();
 }
 
-const { text } = useI18n(Astro.url);
-const { rfq: t, form, next } = text.contact;
+const { text, language } = useI18n(Astro.url);
+const { rfq: t, form, team } = text.contact;
 const { basket } = text.common;
+const requests = [
+  { id: 'samples', label: t.samples, icon: 'M12 2 2 7l10 5 10-5-10-5ZM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5' },
+  { id: 'quote', label: t.quote, icon: 'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6' },
+];
 ---
 
 <BaseLayout title={t.title + ' — Gotaj'} description={t.intro}>
   <Navbar />
   <main>
-    <PageHero>
-      <Fragment slot="title">{t.title}</Fragment>
-      <p class="intro">{t.intro}</p>
-    </PageHero>
-    <div class="container section layout" id="request">
+    <div class="container layout" id="request">
+      <header>
+        <h1>{t.title}</h1>
+        <p>{t.intro}</p>
+        <div class="photo" aria-hidden="true"></div>
+        <button type="button" class="chat" data-open-chat aria-haspopup="dialog">
+          <span class="avatar" aria-hidden="true"></span>
+          <span><small>{t.question}</small>{team.chat} <span aria-hidden="true">↗</span></span>
+        </button>
+      </header>
       <form name="rfq" method="post" enctype="multipart/form-data" data-netlify="true"
         netlify-honeypot="website" data-rfq-form data-required={t.required}>
         <input type="hidden" name="form-name" value="rfq" />
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off" />
+        <ol class="steps">
+          <li><button type="button" aria-current="step"><span>1</span>{t.requestStep}</button></li>
+          <li><button type="button"><span>2</span>{t.identity}</button></li>
+        </ol>
         <fieldset>
-          <legend>{basket.name}</legend>
-          {Object.entries(text.formers.range.items).map(([id, item]) => (
-            <div class="product" data-product={id}>
-              <label><input type="checkbox" name={`former-${id}`} value={id} />{item.name}</label>
-              <label class="quantity">{t.qty}
-                <input type="number" name={`quantity-${id}`} min="1" step="1" inputmode="numeric"
-                  placeholder={t.optional} aria-label={`${item.name} — ${t.qty}`} />
+          <legend tabindex="-1">{t.needs}</legend>
+          <p class="instruction">{t.instruction}</p>
+          <div class="options">
+            {requests.map(({ id, label, icon }) => (
+              <label class="option">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icon} /></svg>
+                <input type="checkbox" name={`request-${id}`} value={id} />
+                <span>{label}</span>
               </label>
+            ))}
+          </div>
+          <div class="selection">
+            <strong aria-live="polite">{basket.name} (<span data-count>0</span>)</strong>
+            <button type="button" class="more" hidden data-browse={basket.browse} data-collapse={t.collapse}></button>
+            <div class="products">
+              {Object.entries(text.formers.range.items).map(([id, item]) => (
+                <div class="product" data-product={id}>
+                  <label><input type="checkbox" name={`former-${id}`} value={id} />{item.name}</label>
+                  <label class="quantity">{t.qty}
+                    <input type="number" name={`quantity-${id}`} min="1" step="1" inputmode="numeric"
+                      placeholder={t.optional} aria-label={`${item.name} — ${t.qty}`} />
+                  </label>
+                </div>
+              ))}
             </div>
-          ))}
-          <button type="button" class="more" hidden>{t.more} +</button>
-        </fieldset>
-        <fieldset>
-          <legend>{t.details}</legend>
-          <label for="requirements">{t.hint}</label>
-          <textarea id="requirements" rows="4" name="requirements"></textarea>
-          <label>{t.file}
+          </div>
+          <div class="fields">
+            <label>{t.estimated}<input name="estimated-quantity" /></label>
+            <label>{t.dimensions}<input name="dimensions" /></label>
+          </div>
+          <label>{t.details}
+            <textarea rows="3" name="requirements" required placeholder={t.hint} data-required={t.specRequired}></textarea>
+          </label>
+          <label class="upload">{t.file}
             <input type="file" name="drawing" accept=".jpg,.jpeg,.png,.pdf,.dwg,.step,.stp" />
           </label>
         </fieldset>
-        <fieldset>
-          <legend>{t.identity}</legend>
+        <fieldset class="identity">
+          <legend tabindex="-1">{t.identity}</legend>
           <div class="fields">
             <label>{form.name}<input name="name" autocomplete="name" required /></label>
+            <label>{t.company}<input name="company" autocomplete="organization" required /></label>
             <label>{form.email}<input name="email" type="email" autocomplete="email" required /></label>
+            <label>{t.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
+            <label class="country">{t.country}
+              <select name="country" autocomplete="country-name" required>
+                <option value="" disabled selected>{t.chooseCountry}</option>
+                {countryNames(language).map(name => <option value={name}>{name}</option>)}
+              </select>
+            </label>
           </div>
-          <label>{form.company}<input name="company" autocomplete="organization" /></label>
         </fieldset>
-        <button class="btn btn--primary" type="submit">{t.submit} →</button>
+        <div class="actions">
+          <button class="btn btn--outline" type="button" data-back hidden>← {t.back}</button>
+          <button class="btn btn--primary" type="submit" data-next={t.continue} data-send={t.submit}>{t.submit} →</button>
+        </div>
         <p role="status" hidden data-error>{t.failure} <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
         <p role="status" hidden data-success>{t.success}</p>
       </form>
-      <aside>
-        <h2>{next.title}</h2>
-        <ol>
-          {next.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
-        </ol>
-      </aside>
     </div>
   </main>
   <Footer />
@@ -84,43 +118,90 @@ const { basket } = text.common;
     check: row.querySelector<HTMLInputElement>('[type=checkbox]')!,
     qty: row.querySelector<HTMLInputElement>('[type=number]')!,
   }));
-  const type = new URLSearchParams(location.search).get('glove-type');
+  const options = Array.from(form.querySelectorAll<HTMLInputElement>('.option input'));
+  const count = form.querySelector<HTMLElement>('[data-count]')!;
+  const params = new URLSearchParams(location.search);
+  const type = params.get('glove-type');
+  if (params.get('intent') === 'quote') form.querySelector<HTMLInputElement>('[name=request-quote]')!.checked = true;
   const initial = rows.find(r => r.id === type);
   if (initial) addItem({ id: initial.id });
   if (type !== null) history.replaceState(history.state, '', location.pathname + location.hash);
 
-  let expanded = !getItems().length;
+  let expanded = false;
   for (const { check, id } of rows) {
     check.addEventListener('change', () => check.checked ? addItem({ id }) : removeItem(id));
   }
   function render() {
-    const selected = getItems();
-    if (!selected.length) expanded = true;
-    details.setCustomValidity('');
-    more.hidden = expanded || selected.length === rows.length;
+    const selected = new Set(getItems().map(item => item.id));
+    count.textContent = String(rows.filter(r => selected.has(r.id)).length);
+    more.hidden = false;
+    more.textContent = expanded ? '− ' + more.dataset.collapse : '+ ' + more.dataset.browse;
+    more.setAttribute('aria-expanded', String(expanded));
     for (const { row, check, qty, id } of rows) {
-      check.checked = selected.some(item => item.id === id);
+      check.checked = selected.has(id);
       qty.disabled = !check.checked;
       row.hidden = !expanded && !check.checked;
     }
   }
   subscribe(render);
   more.addEventListener('click', () => {
-    expanded = true;
+    expanded = !expanded;
     render();
-    rows.find(r => !r.check.checked)?.check.focus();
+    if (expanded) rows.find(r => !r.check.checked)?.check.focus();
   });
+  for (const option of options) {
+    option.addEventListener('change', () => options[0].setCustomValidity(''));
+  }
   details.addEventListener('input', () => details.setCustomValidity(''));
+  const [request, identity] = form.querySelectorAll('fieldset');
+  const steps = form.querySelector<HTMLOListElement>('.steps')!;
+  const [requestStep, detailsStep] = steps.querySelectorAll('button');
+  const actions = form.querySelector<HTMLElement>('.actions')!;
+  const back = actions.querySelector<HTMLButtonElement>('[data-back]')!;
+  const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const success = form.querySelector<HTMLElement>('[data-success]')!;
+
+  function showStep(step: HTMLFieldSetElement, focus = true) {
+    const first = step === request;
+    // Keep the request enabled so its fields and attachment are included in FormData.
+    requestStep.disabled = first;
+    detailsStep.disabled = !first;
+    (first ? detailsStep : requestStep).removeAttribute('aria-current');
+    (first ? requestStep : detailsStep).setAttribute('aria-current', 'step');
+    request.hidden = !first;
+    identity.hidden = identity.disabled = first;
+    back.hidden = first;
+    button.textContent = (first ? button.dataset.next : button.dataset.send) + ' →';
+    error.hidden = true;
+    if (focus) {
+      step.querySelector('legend')!.focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'start' });
+    }
+  }
+  showStep(request, false);
+  back.addEventListener('click', () => showStep(request));
+  requestStep.addEventListener('click', () => showStep(request));
+  detailsStep.addEventListener('click', () => form.requestSubmit(button));
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!rows.some(r => r.check.checked) && !details.value.trim()) {
-      details.setCustomValidity(form.dataset.required!);
+    if (button.disabled) return;
+    if (!options.some(option => option.checked)) {
+      options[0].setCustomValidity(form.dataset.required!);
+      options[0].reportValidity();
+      return;
+    }
+    if (!details.value.trim()) {
+      details.setCustomValidity(details.dataset.required!);
       details.reportValidity();
       return;
     }
-    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
-    const error = form.querySelector<HTMLElement>('[data-error]')!;
-    const success = form.querySelector<HTMLElement>('[data-success]')!;
+    if (identity.hidden) {
+      showStep(identity);
+      return;
+    }
+    requestStep.disabled = back.disabled = true;
     error.hidden = true;
     button.disabled = true;
     try {
@@ -130,40 +211,155 @@ const { basket } = text.common;
       for (const fieldset of form.querySelectorAll('fieldset')) fieldset.hidden = true;
       success.hidden = false;
       success.scrollIntoView({ block: 'center' });
-      button.hidden = true;
+      steps.hidden = actions.hidden = true;
     } catch {
       error.hidden = false;
-      button.disabled = false;
+      requestStep.disabled = back.disabled = button.disabled = false;
     }
   });
 </script>
 
 <style>
-  .intro { color: var(--ink-soft); font-size: var(--text-lead); }
-  .layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
-  form, fieldset, label { display: grid; gap: 14px; min-width: 0; }
-  form { gap: 32px; }
-  fieldset { border: 0; padding: 0; margin: 0; }
-  legend, h2 { font: 600 1.55rem/1.2 Archivo, sans-serif; margin-bottom: 18px; }
-  label { gap: 6px; }
-  input, textarea {
-    font: inherit; padding: 12px; width: 100%; min-width: 0; color: var(--ink);
-    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 72px);
+    padding-block: var(--section-space-compact) var(--section-space);
+    scroll-margin-top: 76px;
   }
-  input[type=checkbox] { width: 19px; height: 19px; flex: none; accent-color: var(--orange); }
-  .product { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-  .product:not([hidden]), .product label { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
-  .product label { justify-content: start; cursor: pointer; font-weight: 600; }
-  .product .quantity { font-weight: 400; font-size: var(--text-small); }
-  .quantity input { width: 110px; font-size: 16px; }
-  .quantity:has(:disabled) { display: none; }
-  .more, a { background: none; border: none; color: var(--orange-600); justify-self: start; font-weight: 600; }
-  aside { background: var(--cream-2); border-radius: var(--radius); padding: clamp(20px, 3vw, 42px); }
-  ol { padding-left: 20px; }
-  li { padding-left: 6px; margin-top: 24px; }
-  li::marker { color: var(--orange-600); font-weight: 600; }
-  li p { color: var(--ink-soft); margin-top: 6px; }
-  fieldset[hidden], button[hidden] { display: none; }
-  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-  @media (max-width: 720px) { .product:not([hidden]) { flex-direction: column; align-items: start; } }
+  h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+  header p { margin-block: 22px; color: var(--ink-soft); font-size: var(--text-lead); }
+  .photo, .avatar { background: #d9d9d9; }
+  .photo { aspect-ratio: 7 / 5; border-radius: var(--radius-lg); }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; }
+  .chat, .more { background: none; border: none; padding: 0; font: inherit; font-weight: 600; }
+  .chat { display: flex; align-items: center; gap: 12px; margin-top: 24px; text-align: left; color: var(--ink); font-size: var(--text-body); }
+  small { display: block; font-size: var(--text-label); color: var(--muted); font-weight: 400; }
+  .chat:hover, .more { color: var(--orange-600); }
+  form, .selection, .option { border: 1px solid var(--line); border-radius: var(--radius); }
+  form {
+    min-width: 0;
+    padding: clamp(20px, 2.5vw, 36px);
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    font-size: var(--text-small);
+  }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; font: 700 var(--heading-small)/1.15 var(--font-display); letter-spacing: -0.025em; }
+  .instruction { color: var(--ink-soft); margin: 6px 0 14px; }
+  .fields, .options { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .options { gap: 12px; }
+  .selection + .fields { border-top: 1px solid var(--line); padding-top: 20px; }
+  .country { grid-column: 1 / -1; }
+  select { background: var(--paper); cursor: pointer; }
+  label { display: block; font-weight: 500; min-width: 0; }
+  .option {
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: space-between;
+    gap: 22px;
+    min-height: 110px;
+    padding: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .option span { grid-column: 1 / -1; align-self: end; }
+  .option svg { color: var(--orange-600); }
+  .option:hover, .option:has(:checked) { border-color: var(--orange); }
+  .option:has(:checked) { background: var(--orange-050); }
+  input[type=checkbox] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--orange-600); cursor: pointer; }
+  .selection { margin-block: 20px; background: var(--cream-2); padding: 14px 16px; }
+  .more:not([hidden]) { display: block; margin-top: 4px; }
+  .more:hover { text-decoration: underline; }
+  .product:not([hidden]), .product label { display: flex; align-items: center; gap: 10px; }
+  .product:not([hidden]) { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; justify-content: space-between; }
+  .product label { cursor: pointer; }
+  .product .quantity:has(:disabled) { display: none; }
+  .quantity input[type=number] { width: 102px; margin: 0; }
+  label input:not([type=checkbox]), select, textarea {
+    display: block;
+    margin-top: 5px;
+    width: 100%;
+    min-width: 0;
+    color: var(--ink);
+    font: 400 var(--text-base)/1.4 var(--font-sans);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+  }
+  textarea { resize: vertical; }
+  label:has(> :required)::before { content: '*'; color: var(--orange-600); float: left; margin-right: 4px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--orange-600); outline-offset: 2px; }
+  fieldset > label, .identity .fields, [data-error] { margin-top: 20px; }
+  .upload, .upload input[type=file] { font-size: var(--text-label); color: var(--ink-soft); }
+  .upload input[type=file] { padding: 0; border: none; }
+  input::file-selector-button { font: inherit; background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 12px; margin-right: 10px; cursor: pointer; }
+  form { scroll-margin-top: 96px; }
+  legend:focus { outline: none; }
+  .steps:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0;
+    margin: 0 0 24px;
+    list-style: none;
+  }
+  .steps button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 0 12px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid var(--line);
+    font: inherit;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .steps button:disabled { cursor: default; }
+  .steps button:enabled:hover { color: var(--orange-600); border-color: var(--orange); }
+  .steps button:focus-visible { outline: 2px solid var(--orange-600); outline-offset: 3px; }
+  .steps span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--cream);
+    font-size: var(--text-label);
+  }
+  .steps [aria-current] { color: var(--orange-600); border-color: var(--orange-fill); }
+  .steps [aria-current] span { background: var(--orange-fill); color: var(--paper); }
+  .actions:not([hidden]) { display: flex; gap: 12px; margin-top: 24px; }
+  .btn--primary { flex: 1; }
+  .btn[hidden] { display: none; }
+  .btn:disabled { opacity: .65; cursor: wait; }
+  [data-error] a { color: var(--orange-600); overflow-wrap: anywhere; }
+  [data-success] { font-size: var(--text-lead); color: var(--green-600); }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 32px; }
+    .option { padding: 12px; }
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .photo { display: none; }
+    .chat { margin-top: 16px; }
+  }
+  @media (max-width: 720px) {
+    .options { grid-template-columns: 1fr; gap: 8px; }
+    .option { min-height: 0; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+    .option span { grid-area: 1 / 2; align-self: center; }
+    .product:not([hidden]) { flex-direction: column; align-items: start; }
+  }
+  @media (max-width: 480px) {
+    .steps button { font-size: var(--text-label); gap: 5px; }
+    .fields { grid-template-columns: 1fr; }
+    form { padding: 16px; }
+    .actions .btn { padding-inline: 12px; }
+  }
 </style>
