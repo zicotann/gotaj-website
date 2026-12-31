@@ -140,8 +140,7 @@
         "title": "Length",
         "text": "How long the former is, matched to the cuff length in your glove specification. Send the length you need, or a drawing that shows it."
       }
-    ],
-    "approval": "You approve a sample before we start production."
+    ]
   },
   "approval": {
     "title": "Approve the sample <br/><accent>before mass production.</accent>",
