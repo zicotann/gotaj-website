@@ -38,7 +38,7 @@ const requests = [
         <input type="hidden" name="form-name" value="rfq" />
         <input type="text" name="website" hidden tabindex="-1" autocomplete="off" />
         <fieldset>
-          <legend>{t.needs}</legend>
+          <legend tabindex="-1"><span class="step mono-label">{t.firstStep}</span>{t.needs}</legend>
           <p class="instruction">{t.instruction}</p>
           <div class="options">
             {requests.map(({ id, label, icon }) => (
@@ -76,7 +76,7 @@ const requests = [
           </label>
         </fieldset>
         <fieldset class="identity">
-          <legend>{t.identity}</legend>
+          <legend tabindex="-1"><span class="step mono-label">{t.secondStep}</span>{t.identity}</legend>
           <div class="fields">
             <label>{form.name}<input name="name" autocomplete="name" required /></label>
             <label>{t.company}<input name="company" autocomplete="organization" required /></label>
@@ -86,7 +86,10 @@ const requests = [
             <label>{t.industry}<input name="industry" /></label>
           </div>
         </fieldset>
-        <button class="btn btn--primary" type="submit">{t.submit} →</button>
+        <div class="actions">
+          <button class="btn btn--outline" type="button" data-back hidden>← {t.back}</button>
+          <button class="btn btn--primary" type="submit" data-next={t.continue} data-send={t.submit}>{t.submit} →</button>
+        </div>
         <p role="status" hidden data-error>{t.failure} <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
         <p role="status" hidden data-success>{t.success}</p>
       </form>
@@ -142,8 +145,32 @@ const requests = [
     option.addEventListener('change', () => options[0].setCustomValidity(''));
   }
   details.addEventListener('input', () => details.setCustomValidity(''));
+  const [request, identity] = form.querySelectorAll('fieldset');
+  const actions = form.querySelector<HTMLElement>('.actions')!;
+  const back = actions.querySelector<HTMLButtonElement>('[data-back]')!;
+  const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const success = form.querySelector<HTMLElement>('[data-success]')!;
+
+  function showStep(step: HTMLFieldSetElement, focus = true) {
+    const first = step === request;
+    // Keep the request enabled so its fields and attachment are included in FormData.
+    request.hidden = !first;
+    identity.hidden = identity.disabled = first;
+    back.hidden = first;
+    button.textContent = (first ? button.dataset.next : button.dataset.send) + ' →';
+    error.hidden = true;
+    if (focus) {
+      step.querySelector('legend')!.focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'start' });
+    }
+  }
+  showStep(request, false);
+  back.addEventListener('click', () => showStep(request));
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (button.disabled) return;
     if (!options.some(option => option.checked)) {
       options[0].setCustomValidity(form.dataset.required!);
       options[0].reportValidity();
@@ -154,9 +181,11 @@ const requests = [
       details.reportValidity();
       return;
     }
-    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
-    const error = form.querySelector<HTMLElement>('[data-error]')!;
-    const success = form.querySelector<HTMLElement>('[data-success]')!;
+    if (identity.hidden) {
+      showStep(identity);
+      return;
+    }
+    back.disabled = true;
     error.hidden = true;
     button.disabled = true;
     try {
@@ -166,10 +195,10 @@ const requests = [
       for (const fieldset of form.querySelectorAll('fieldset')) fieldset.hidden = true;
       success.hidden = false;
       success.scrollIntoView({ block: 'center' });
-      button.hidden = true;
+      actions.hidden = true;
     } catch {
       error.hidden = false;
-      button.disabled = false;
+      back.disabled = button.disabled = false;
     }
   });
 </script>
@@ -245,13 +274,25 @@ const requests = [
   textarea { resize: vertical; }
   label:has(> :required)::before { content: '*'; color: var(--orange-600); float: left; margin-right: 4px; }
   input:focus-visible, textarea:focus-visible { outline: 2px solid var(--orange-600); outline-offset: 2px; }
-  fieldset > label, .identity .fields, .btn, [data-error] { margin-top: 20px; }
+  fieldset > label, .identity .fields, [data-error] { margin-top: 20px; }
   .upload, .upload input[type=file] { font-size: var(--text-label); color: var(--ink-soft); }
   .upload input[type=file] { padding: 0; border: none; }
   input::file-selector-button { font: inherit; background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 12px; margin-right: 10px; cursor: pointer; }
-  .identity legend { width: 100%; border-top: 1px solid var(--line); padding-top: 24px; }
-  .identity { margin-top: 24px; }
-  .btn { width: 100%; }
+  form { scroll-margin-top: 96px; }
+  legend:focus { outline: none; }
+  .step { display: block; color: var(--orange-600); margin-bottom: 14px; }
+  .step::after {
+    content: '';
+    display: block;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    margin-top: 10px;
+    background: linear-gradient(to right, var(--orange-fill) 50%, var(--sand) 50%);
+  }
+  legend { width: 100%; }
+  .identity .step::after { background: var(--orange-fill); }
+  .actions:not([hidden]) { display: flex; gap: 12px; margin-top: 24px; }
+  .btn--primary { flex: 1; }
   .btn[hidden] { display: none; }
   .btn:disabled { opacity: .65; cursor: wait; }
   [data-error] a { color: var(--orange-600); overflow-wrap: anywhere; }
@@ -274,5 +315,6 @@ const requests = [
   @media (max-width: 480px) {
     .fields { grid-template-columns: 1fr; }
     form { padding: 16px; }
+    .actions .btn { padding-inline: 12px; }
   }
 </style>
