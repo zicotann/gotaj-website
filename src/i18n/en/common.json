@@ -65,8 +65,7 @@
     "label": "Sitemap",
     "formers": {
       "title": "Formers",
-      "range": "Product range",
-      "match": "Match your former"
+      "range": "Product range"
     },
     "innovations": {
       "title": "Innovations",

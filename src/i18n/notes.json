@@ -76,8 +76,8 @@
   },
   "formers": {
     "options": "gap",
-    "tolerance": "gap: confirm tolerance",
-    "approvalSheet": "gap: confirm the approval sheet"
+    "approvalSheet": "gap: confirm the approval sheet",
+    "rework": "gap: photos, textures, size change, minimum quantity"
   },
   "innovations": {
     "coatingReport": "gap: measured coating report",

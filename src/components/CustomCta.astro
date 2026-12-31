@@ -6,31 +6,23 @@ const { text } = useI18n(Astro.url);
 const t = text.formers.custom;
 ---
 
-<section class="custom">
-  <div class="container">
-    <div class="custom__card">
-      <div>
-        <h2 class="h2 custom__title"><Rich text={t.title} tags={{ dark: { class: 'custom__dark' } }} /></h2>
-        <p class="custom__text">
-          {t.text}
-        </p>
-      </div>
-      <a href="#request" class="btn btn--light">{t.button} <span class="arrow">→</span></a>
-    </div>
+<div class="custom__card">
+  <div>
+    <h2 class="h2 custom__title"><Rich text={t.title} tags={{ dark: { class: 'custom__dark' } }} /></h2>
+    <p class="custom__text">
+      {t.text}
+    </p>
   </div>
-</section>
+  <a href="#request" class="btn btn--light">{t.button} <span class="arrow">→</span></a>
+</div>
 
 <style>
-  .custom {
-    background: var(--cream-2);
-    padding-block: var(--section-space-compact);
-  }
-
   .custom__card {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 32px;
+    margin-top: 40px;
     padding: 48px 44px;
     border-radius: var(--radius);
     background: var(--orange-fill);

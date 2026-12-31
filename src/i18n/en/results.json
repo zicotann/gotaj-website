@@ -54,7 +54,7 @@
     "related": {
       "eyebrow": "Related",
       "title": "Green Formers and dipped coating",
-      "text": "Start with Green Formers for cleaning checks, then the coating and the former match.",
+      "text": "Start with Green Formers for cleaning checks, then the coating.",
       "links": {
         "greenFormers": {
           "label": "Green Formers",
@@ -63,10 +63,6 @@
         "dippedCoating": {
           "label": "Dipped coating",
           "text": "one even layer, so colour can be read across the former."
-        },
-        "match": {
-          "label": "Match the former you use now",
-          "text": "same shape and holder fit, checked before a sample is made."
         }
       }
     }

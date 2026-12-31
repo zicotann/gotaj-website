@@ -1,4 +1,5 @@
 ---
+import CustomCta from './CustomCta.astro';
 import FormerImage from './FormerImage.astro';
 import FormerSpecs from './FormerSpecs.astro';
 import { specs, type SpecId } from '../data/specs';
@@ -107,6 +108,8 @@ const gloveType = (id: string) => (id in text.common.request.gloveTypes ? id : '
     ))}
 
     {general.map((f) => hasSpecs(f.id) && <FormerSpecs id={f.id} name={t.items[f.id].name} />)}
+
+    <CustomCta />
 
     {bar && <div class="range__bar">
       <p>

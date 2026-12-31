@@ -4,10 +4,9 @@ import Navbar from '../../components/Navbar.astro';
 import PageHero from '../../components/PageHero.astro';
 import Rich from '../../components/Rich.astro';
 import Range from '../../components/Range.astro';
-import CustomCta from '../../components/CustomCta.astro';
 import Choices from '../../components/Choices.astro';
-import MatchFormer from '../../components/MatchFormer.astro';
 import Approval from '../../components/Approval.astro';
+import Rework from '../../components/Rework.astro';
 import Sample from '../../components/Sample.astro';
 import CrossSell from '../../components/CrossSell.astro';
 import Footer from '../../components/Footer.astro';
@@ -33,10 +32,8 @@ const t = text.formers;
     </PageHero>
 
     <Range bar={false} />
-
-    <CustomCta />
+    <Rework />
     <Choices />
-    <MatchFormer />
     <Approval />
 
     <Sample eyebrow={t.request.eyebrow} title={t.request.title} text={t.request.text} />
