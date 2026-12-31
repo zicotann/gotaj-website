@@ -11,10 +11,11 @@ const { items } = Astro.props;
 ---
 
 <ul class="ticks">
-  {items.map((i) => (
+  {items.map((i, index) => (
     <li>
       <strong>{i.lead}</strong> {i.text}
       {i.notes?.map((id) => <Note id={id} />)}
+      {index === 0 && <slot name="after-first" />}
     </li>
   ))}
 </ul>

@@ -5,7 +5,7 @@ import Rich from './Rich.astro';
 import Ticks from './Ticks.astro';
 import { useI18n } from '../i18n';
 
-const { text } = useI18n(Astro.url);
+const { text, path } = useI18n(Astro.url);
 const t = text.formers.rework;
 const photos = [t.before, t.after];
 ---
@@ -16,7 +16,14 @@ const photos = [t.before, t.after];
       <p class="eyebrow eyebrow--green">{t.eyebrow}</p>
       <h2 class="h2"><Rich text={t.title} /></h2>
       <p class="rework__text">{t.text}</p>
-      <Ticks items={t.points} />
+      <Ticks items={t.points}>
+        <a slot="after-first" class="rework__link" href={path('/innovations#green-formers')}>
+          {t.learnMore}
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+        </a>
+      </Ticks>
       <p class="rework__note"><Note id="formers.rework" /></p>
       <button type="button" data-chat="rework" aria-haspopup="dialog" class="btn btn--primary">{t.button} <span class="arrow">→</span></button>
     </div>
@@ -50,6 +57,20 @@ const photos = [t.before, t.after];
     font-size: var(--text-body);
     color: var(--muted);
   }
+
+  .rework__link {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--green-600);
+  }
+
+  .rework__link svg { flex-shrink: 0; }
+  .rework__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .rework__note { margin-block: 18px 24px; }
   .rework__note:empty { margin-bottom: 6px; }
