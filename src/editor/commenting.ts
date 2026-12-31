@@ -20,7 +20,7 @@ const pageName = (path: string) =>
     .split('/')
     .filter(Boolean)
     .map((part) => part.replace(/-/g, ' '))
-    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .map((part) => (part === 'rfq' ? 'RFQ' : part[0].toUpperCase() + part.slice(1)))
     .join(' › ') || text.home;
 
 /** Numbers are never used again. The C keeps them apart from other numbered lists. */
