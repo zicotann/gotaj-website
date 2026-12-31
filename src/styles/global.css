@@ -371,3 +371,186 @@ button {
 @media (max-width: 900px) {
   html { scroll-padding-top: 28px; }
 }
+
+/* Sales chat */
+.site-editing #sales-chat { display: none; }
+:where(#sales-chat) :where(button,input,textarea,dialog) {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+#sales-chat { font-size: var(--text-small); line-height: 20px; }
+#sales-chat :focus-visible { outline: 2px solid var(--orange-600); outline-offset: 2px; }
+.sales-launcher, .sales-person, .sales-topic, .sales-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sales-launcher {
+  position: fixed;
+  z-index: 40;
+  right: 24px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+}
+.sales-trigger, .sales-circle, .sales-remove, .sales-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+}
+.sales-trigger {
+  width: 56px;
+  height: 56px;
+  background: var(--orange-fill);
+  color: var(--paper);
+  box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in srgb, var(--paper) 40%, transparent);
+}
+.sales-trigger:hover { background: var(--orange-600); }
+.sales-greeting {
+  display: flex;
+  padding-left: 16px;
+  background: var(--paper);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+}
+.sales-circle { width: 40px; height: 40px; }
+.sales-head .sales-circle, .sales-remove:hover { background: var(--cream); }
+.sales-circle:hover { background: var(--sand); }
+.sales-panel {
+  position: fixed;
+  inset: auto 24px 0 auto;
+  margin-bottom: 24px;
+  max-height: var(--available, 100dvh);
+  width: 376px;
+  max-width: none;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--cream-2);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.sales-panel::backdrop { background: color-mix(in srgb, var(--ink) 23%, transparent); }
+.sales-column { display: flex; flex-direction: column; max-height: calc(var(--available) - 32px); }
+.sales-head { flex: none; padding: 20px 20px 16px; }
+.sales-grip { display: none; }
+.sales-row, .sales-footer, .sales-options [role=option] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sales-photo { border-radius: 50%; object-fit: cover; }
+.sales-title { font-size: var(--title); line-height: 25px; }
+.sales-role, .sales-caption, .sales-errors, .sales-footer { font-size: 12px; line-height: 16px; }
+.sales-role { margin-top: 2px; color: var(--ink-soft); }
+.sales-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 20px calc(20px + env(safe-area-inset-bottom));
+}
+.sales-body > * + * { margin-top: 16px; }
+.sales-item, .sales-secondary, .sales-id, .sales-composer {
+  background: var(--paper);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.sales-item { position: relative; padding: 10px; }
+.sales-thumb { width: 64px; height: 64px; flex: none; object-fit: cover; border-radius: var(--radius-sm); }
+.sales-kind { color: var(--orange-600); padding-right: 28px; font: 500 10px/15px var(--font-mono); text-transform: uppercase; letter-spacing: .1em; }
+.sales-product { margin-top: 4px; font-weight: 600; }
+.sales-remove { position: absolute; right: 4px; top: 2px; width: 32px; height: 32px; color: var(--muted); }
+.sales-composer:focus-within { border-color: var(--orange-600); box-shadow: 0 0 0 1px var(--orange-600); }
+#sales-chat .sales-composer :focus-visible { outline: none; }
+.sales-topic {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--cream);
+  font-weight: 600;
+}
+.sales-topic:hover, .sales-active, .sales-secondary:hover { background: var(--orange-050); }
+.sales-caption { margin-right: auto; font-weight: 500; color: var(--ink-soft); }
+.sales-arrow, .sales-accent, .sales-required, .sales-phone { color: var(--orange-600); }
+.sales-topic[aria-expanded=true] .sales-arrow { transform: rotate(180deg); }
+.sales-menu { display: grid; grid-template-rows: 0fr; opacity: 0; }
+.sales-menu[aria-hidden=false] { grid-template-rows: 1fr; opacity: 1; }
+.sales-clip { min-height: 0; overflow: hidden; }
+.sales-options { border-bottom: 1px solid var(--line); padding: 6px; }
+.sales-options [role=option] { min-height: 40px; padding: 0 12px; border-radius: var(--radius-sm); cursor: pointer; }
+.sales-options [aria-selected=true] { color: var(--orange-600); font-weight: 600; }
+.sales-identity { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.sales-field { position: relative; min-width: 0; }
+.sales-field:focus-within { background: var(--cream-2); }
+.sales-field + .sales-field { border-left: 1px solid var(--line); }
+.sales-input { width: 100%; height: 48px; padding: 16px 12px 0; }
+.sales-floating { position: absolute; pointer-events: none; left: 12px; top: 4px; font-size: 10px; line-height: 16px; color: var(--ink-soft); }
+.sales-input:placeholder-shown:not(:focus) + span { top: 16px; font-size: 12px; color: var(--muted); }
+.sales-input:focus + span { color: var(--orange-600); }
+.sales-message { display: block; width: 100%; padding: 12px; border-radius: 0 0 var(--radius) var(--radius); resize: vertical; }
+.sales-composer [aria-invalid=true] { background: #fef2f2; box-shadow: inset 0 0 0 1px #dc2626; }
+.sales-errors { margin-top: 8px; padding-inline: 4px; font-weight: 500; color: #b91c1c; }
+.sales-errors p + p { margin-top: 4px; }
+.sales-choose, .sales-call, .sales-location, .sales-clock, .sales-secondary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.sales-choose { font-size: var(--text-small); line-height: 20px; }
+.sales-external { color: var(--muted); }
+.sales-apps { display: grid; grid-template-columns: repeat(6, 1fr); margin-block: 8px; row-gap: 8px; }
+.sales-channel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 15px;
+  color: var(--ink-soft);
+}
+.sales-channel:hover { color: var(--ink); }
+.sales-icon { width: 36px; height: 36px; }
+[data-channel=whatsapp] .sales-icon { color: #13865b; }
+[data-channel=wechat] .sales-icon { color: #09a752; }
+[data-channel=telegram] .sales-icon { color: #209ed9; }
+[data-channel=line] .sales-icon { color: #06b951; }
+[data-channel=viber] .sales-icon { color: #7360f2; }
+[data-channel=email] .sales-icon, .sales-call { color: var(--orange-600); }
+.sales-footer { border-top: 1px solid var(--line); padding-top: 4px; gap: 8px; }
+.sales-clock { flex-wrap: wrap; gap: 0 8px; font-weight: 400; }
+.sales-location { gap: 4px; }
+.sales-dot { width: 2px; height: 2px; border-radius: 50%; background: var(--muted); }
+.sales-time { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.sales-call { min-height: 44px; flex: none; }
+.sales-call:hover { text-decoration: underline; }
+.sales-secondary { width: 100%; min-height: 48px; gap: 10px; padding-inline: 12px; }
+.sales-id, .sales-draft { user-select: all; overflow-wrap: anywhere; white-space: pre-wrap; }
+.sales-id { padding: 12px; border: 0; font: var(--text-base)/24px var(--font-mono); }
+
+@media (max-width: 480px) {
+  .sales-launcher { right: 16px; }
+  body:has(.ed-open) .sales-greeting { position: absolute; bottom: 68px; right: 0; white-space: nowrap; }
+  .sales-panel { right: 0; margin: 0; width: 100%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; container-type: inline-size; }
+  .sales-head { padding-top: 8px; }
+  .sales-grip { display: block; width: 40px; height: 4px; margin: 0 auto 12px; border-radius: var(--radius-pill); background: var(--line); }
+  .sales-input, .sales-message { font-size: var(--text-base); line-height: 24px; }
+  /* Six labels fit once the sheet has 340px inside its padding. */
+  @container (width < 380px) {
+    .sales-apps { grid-template-columns: repeat(3, 1fr); }
+    .sales-channel { font-size: 11px; line-height: 16.5px; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sales-panel[open] { animation: sales-enter .22s ease-out; }
+  @keyframes sales-enter { from { opacity: 0; transform: translateY(32px); } }
+  .sales-trigger, .sales-icon, .sales-arrow { transition: transform .15s, background-color .15s; }
+  .sales-trigger:hover, .sales-channel:hover .sales-icon { transform: translateY(-4px); }
+  .sales-menu { transition: grid-template-rows .3s ease-out, opacity .3s ease-out; }
+  .sales-floating { transition: top .15s, font-size .15s; }
+}
