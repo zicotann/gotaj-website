@@ -6,7 +6,8 @@
   "hero": {
     "title": "Made to your <br/>specification.",
     "intro": "Explore our diverse lineup of ceramic formers and moulds, made to your specification from top-tier materials to meet the demanding standards of the glove industry and specialised sectors.",
-    "rework": "Rework existing formers"
+    "reworkPrompt": "Already have formers?",
+    "rework": "Explore our recoating service"
   },
   "range": {
     "searchLabel": "Search formers",

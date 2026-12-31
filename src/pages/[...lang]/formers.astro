@@ -29,7 +29,10 @@ const t = text.formers;
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-5v5h5M4 14a8.2 8.2 0 0 0 14 4l3-3m0 5v-5h-5" />
         </svg>
-        {t.hero.rework}
+        <span class="rework-link__copy">
+          <span>{t.hero.reworkPrompt}</span>
+          <strong>{t.hero.rework}</strong>
+        </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4v16m-6-6 6 6 6-6" />
         </svg>
@@ -55,9 +58,11 @@ const t = text.formers;
     border: 1px solid color-mix(in srgb, var(--green) 24%, transparent);
     border-radius: var(--radius-pill);
     font-size: var(--text-small);
-    font-weight: 600;
+    font-weight: 500;
     transition: border-color 180ms ease;
   }
+  .rework-link__copy { display: flex; flex-wrap: wrap; gap: 0 0.3em; line-height: 1.4; }
+  .rework-link svg { flex-shrink: 0; }
   .rework-link:hover { border-color: currentColor; }
   .rework-link svg:last-child { margin-left: 4px; }
   .formers-lede {
