@@ -3,258 +3,96 @@
     "title": "About Gotaj — ceramic former maker in Malaysia",
     "description": "Gotaj makes ceramic formers and moulds to specification in Selangor, Malaysia, for the glove industry and specialised industrial applications."
   },
-  "hero": {
-    "title": "Setting the global standard in ceramic formers.",
-    "intro": "Proudly rooted in Malaysia and serving manufacturers worldwide, Gotaj specialises in ceramic formers, made to specification, and moulds engineered for the glove industry and specialised industrial applications."
-  },
   "glance": {
-    "eyebrow": "At a glance",
-    "title": "Who we <accent>are.</accent>",
-    "facts": {
-      "make": {
-        "lead": "What we make:",
-        "text": "ceramic formers for surgical, examination, industrial, household and PVC / vinyl gloves, plus custom shapes."
+    "title": "Curiosity shapes <accent>everything we make.</accent>",
+    "intro": "At Gotaj, we’ve made ceramic glove formers in Selangor, Malaysia, since 2001. We still ask the same question with every design. What else could this former do?",
+    "principles": [
+      {
+        "lead": "Think differently.",
+        "text": "We ask glove makers which part of their daily routine they’d change and why."
       },
-      "where": {
-        "lead": "Where we are:",
-        "text": "Selangor, Malaysia."
+      {
+        "lead": "Experiment with purpose.",
+        "text": "We try different shapes, materials and finishes, then make a sample to test on the line."
       },
-      "started": {
-        "lead": "When we started:",
-        "text": "2000."
-      },
-      "how": {
-        "lead": "How we work:",
-        "text": "from a drawing or the former you use now, with a sample approved before mass production."
+      {
+        "lead": "Refine continuously.",
+        "text": "Glove makers tell us what changed during the trial. We use their feedback to refine the next sample."
       }
-    },
-    "note": "Company facts are <note id=\"about.companyFacts\"/> until confirmed.",
-    "photo": "Gotaj factory or team, Selangor"
+    ],
+    "alt": "Illustration of a technician inspecting a ceramic glove former"
+  },
+  "team": {
+    "eyebrow": "Our team",
+    "title": "Meet the people <accent>behind Gotaj.</accent>",
+    "intro": "At Gotaj, we draw on more than 25 years of ceramic manufacturing experience. Our design and production teams work together to tailor the shape, texture and coating of each custom former to the glove maker’s requirements.",
+    "placeholder": "Placeholder",
+    "members": [
+      {
+        "name": "Gary Goh",
+        "role": "Managing and Manufacturing Director",
+        "text": "A pioneer in Malaysia’s ceramic glove former industry, Gary brings 30 years of experience to Gotaj. He leads manufacturing and helps the team decide when to draw on a familiar technique and when to try a new one."
+      },
+      {
+        "name": "Matthew Tee",
+        "role": "Sales and Marketing",
+        "text": "Matthew works with glove makers from the first conversation through sample trials. He shares their trial results with our manufacturing team so they can refine the design together."
+      }
+    ]
+  },
+  "journey": {
+    "eyebrow": "Our journey",
+    "title": "How Gotaj <accent>keeps growing.</accent>",
+    "stops": [
+      {
+        "date": "2000–2001",
+        "text": "Gotaj Ceramics Sdn. Bhd. formed on 10 August 2000. We began operations in June 2001."
+      },
+      {
+        "date": "2010–2011",
+        "text": "We moved into a new factory in Klang, Selangor, in 2010. In 2011, we expanded overseas to markets including Algeria, India and Brazil."
+      },
+      {
+        "date": "2017–2020",
+        "text": "We developed the Birkin pattern for better grip in 2017 and launched coloured formers in 2019. In July 2020, we established a second plant in Kapar."
+      }
+    ],
+    "today": {
+      "title": "Today",
+      "text": "We work with glove makers to test new designs on their lines. Our far-infrared former tackles a familiar challenge — latex and nitrile slipping during dipping.",
+      "link": "Explore the FIR Former"
+    }
   },
   "network": {
-    "eyebrow": "Where we supply",
-    "title": "Global <accent>footprint.</accent>",
-    "intro": "From our plants in Klang and Kapar to glove makers in {count} countries. Drag the globe to look around, or pick a market to see what we supply there.",
+    "eyebrow": "Global footprint",
+    "title": "From Malaysia <accent>to the world.</accent>",
+    "intro": "Alongside our customers in Malaysia, we’ve supplied glove makers in {count} overseas markets. Select a country or turn the globe to explore.",
     "globeLabel": "Globe showing supply routes from Malaysia to each market in the list. Use the arrow keys to turn it.",
     "listLabel": {
       "one": "{count} market",
       "other": "{count} markets"
     },
-    "note": "Markets, figures and quotes are <note id=\"about.network\"/> until confirmed. No client is named.",
     "hub": {
-      "name": "Malaysia",
-      "city": "Klang / Kapar, Selangor"
+      "name": "Malaysia"
     },
     "countries": {
-      "us": "United States",
-      "mexico": "Mexico",
-      "brazil": "Brazil",
-      "ukraine": "Ukraine",
-      "turkiye": "Türkiye",
-      "poland": "Poland",
       "algeria": "Algeria",
-      "ethiopia": "Ethiopia",
-      "iraq": "Iraq",
-      "pakistan": "Pakistan",
-      "kazakhstan": "Kazakhstan",
-      "thailand": "Thailand",
+      "brazil": "Brazil",
+      "egypt": "Egypt",
+      "guatemala": "Guatemala",
+      "india": "India",
+      "iran": "Iran",
+      "mexico": "Mexico",
+      "saudi-arabia": "Saudi Arabia",
+      "uganda": "Uganda",
+      "ukraine": "Ukraine",
+      "united-states": "United States",
+      "uzbekistan": "Uzbekistan",
       "vietnam": "Vietnam"
-    },
-    "markets": {
-      "us-ohio": {
-        "delivered": "Crackle-texture porcelain formers, Class 3 tolerance",
-        "metric": {
-          "value": "1.4M",
-          "label": "formers shipped / year"
-        },
-        "testimonial": {
-          "quote": "“Colour-coded formers cut our visual inspection downtime by a third.”",
-          "author": "Line manager, Ohio dipping plant"
-        }
-      },
-      "us-texas": {
-        "delivered": "Latex and nitrile former sets",
-        "metric": {
-          "value": "26",
-          "label": "dipping lines supplied"
-        }
-      },
-      "mexico": {
-        "delivered": "Green coloured formers for residue checks",
-        "metric": {
-          "value": "18%",
-          "label": "shorter cleaning cycles"
-        },
-        "testimonial": {
-          "quote": "“Spotting residue on the green formers is night and day versus white.”",
-          "author": "Plant engineer, Monterrey"
-        }
-      },
-      "brazil": {
-        "delivered": "High-gloss surgical glove formers",
-        "metric": {
-          "value": "9 yrs",
-          "label": "continuous supply"
-        }
-      },
-      "ukraine": {
-        "delivered": "Industrial casting moulds and former sets",
-        "metric": {
-          "value": "310",
-          "label": "mould cavities in service"
-        },
-        "testimonial": {
-          "quote": "“Batch-to-batch tolerance consistency is what kept us with Gotaj.”",
-          "author": "Procurement lead, Kyiv"
-        }
-      },
-      "turkiye": {
-        "delivered": "Nitrile line former sets",
-        "metric": {
-          "value": "640K",
-          "label": "units delivered FY24"
-        }
-      },
-      "poland": {
-        "delivered": "Green coloured former trial sets",
-        "metric": {
-          "value": "2 wks",
-          "label": "trial to line approval"
-        }
-      },
-      "algeria": {
-        "delivered": "Latex dipping formers",
-        "metric": {
-          "value": "45",
-          "label": "kiln-firing batches / year"
-        }
-      },
-      "ethiopia": {
-        "delivered": "Vitrified ceramic formers and moulds",
-        "metric": {
-          "value": "1,280°C",
-          "label": "vitrification spec"
-        },
-        "testimonial": {
-          "quote": "“Zero pigment migration after two years in service.”",
-          "author": "Technical director, Addis Ababa"
-        }
-      },
-      "iraq": {
-        "delivered": "Glove line consumables and spares",
-        "metric": {
-          "value": "12",
-          "label": "line refits completed"
-        }
-      },
-      "pakistan": {
-        "delivered": "Surgical glove formers",
-        "metric": {
-          "value": "98.7%",
-          "label": "first-pass yield"
-        },
-        "testimonial": {
-          "quote": "“The formers hold tolerance through the whole acid bath cycle.”",
-          "author": "Operations head, Karachi"
-        }
-      },
-      "kazakhstan": {
-        "delivered": "Industrial casting moulds",
-        "metric": {
-          "value": "24",
-          "label": "presses tooled"
-        }
-      },
-      "thailand": {
-        "delivered": "Mixed SKU former replenishment",
-        "metric": {
-          "value": "5 days",
-          "label": "avg. regional dispatch"
-        }
-      },
-      "vietnam": {
-        "delivered": "Glove former supply programme",
-        "metric": {
-          "value": "3",
-          "label": "plants on contract"
-        }
-      }
     }
   },
-  "factory": {
-    "eyebrow": "In the factory",
-    "title": "How we <accent>do it.</accent>",
-    "intro": "Formers are made, coated and checked before packing. The exact checks, photos and site details are still to be confirmed.",
-    "steps": {
-      "forming": {
-        "title": "Forming",
-        "text": "Each former is shaped to the drawing or to the former the buyer uses now.",
-        "photo": "Former being formed"
-      },
-      "coating": {
-        "title": "Coating",
-        "text": "The former is dipped to build one even coating layer.",
-        "photo": "Former being dipped, coating evenness"
-      },
-      "checking": {
-        "title": "Checking",
-        "text": "Formers are inspected before packing.",
-        "photo": "Former being checked"
-      },
-      "packing": {
-        "title": "Packing",
-        "text": "Approved formers are packed for export.",
-        "photo": "Formers packed for export"
-      }
-    },
-    "note": "Factory photos, site details and the full quality-check list"
-  },
-  "founder": {
-    "eyebrow": "Founder",
-    "title": "The person <accent>behind Gotaj.</accent>",
-    "text": "In their own words, with the experience that shapes how formers are made and checked.",
-    "name": "Founder name",
-    "role": "Placeholder for the founder's role and experience in ceramic formers and glove production.",
-    "history": "The founder's history and why they started Gotaj will be added here.",
-    "photo": "Founder photo"
-  },
-  "journey": {
-    "eyebrow": "Dedicated to sustainable growth",
-    "title": "Our <accent>journey.</accent>",
-    "intro": "Over the years, we have grown and remain committed to achieving sustained success in our market alongside our clients. Our goal is to become a market leader by driving innovation and fostering growth.",
-    "stops": [
-      {
-        "date": "10 August 2000",
-        "text": "Gotaj Ceramics Sdn. Bhd. was formed."
-      },
-      {
-        "date": "June 2001",
-        "text": "Operations commenced."
-      },
-      {
-        "date": "2010",
-        "text": "Shifted into new factory at Klang, Selangor."
-      },
-      {
-        "date": "2011",
-        "text": "Expanded into international markets."
-      },
-      {
-        "date": "2017",
-        "text": "Developed a new patterned former, the Crackle texture, for better grip."
-      },
-      {
-        "date": "2019",
-        "text": "Officially launched coloured formers / moulds to improve efficiency and vastly reduce cost of rework and replacement of formers."
-      },
-      {
-        "date": "July 2020",
-        "text": "Gotaj Ceramics (Kapar) Sdn. Bhd. (Plant 2) was established to fulfil our esteemed clients’ demand."
-      }
-    ]
-  },
   "cta": {
-    "title": "Talk to <accent>the factory.</accent>",
-    "text": "Ask how we make and check our formers, or tell us what you need."
+    "title": "Talk to <accent>our team.</accent>",
+    "text": "What would you change about the former you use today? Send us a drawing, photo or sample so we can review the shape and finish with you."
   }
 }

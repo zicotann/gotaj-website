@@ -1,273 +1,237 @@
 ---
 import GlobalNetwork from './GlobalNetwork.astro';
-import ImagePlaceholder from './ImagePlaceholder.astro';
-import Note from './Note.astro';
 import Rich from './Rich.astro';
-import Ticks from './Ticks.astro';
 import { useI18n } from '../i18n';
-import { isAnswered } from '../i18n/notes';
 
-const { text } = useI18n(Astro.url);
-const { glance, factory, founder, journey } = text.about;
-
-const facts = [
-  glance.facts.make,
-  { ...glance.facts.where, notes: ['about.addresses'] },
-  { ...glance.facts.started, notes: ['about.year'] },
-  glance.facts.how,
-];
-
-const steps = [
-  { ...factory.steps.forming, note: 'about.forming' },
-  { ...factory.steps.coating, note: 'about.coating' },
-  { ...factory.steps.checking, note: 'about.checks' },
-  { ...factory.steps.packing, note: 'about.packing' },
-];
+const { text, path } = useI18n(Astro.url);
+const { glance, team, journey } = text.about;
+const portraits = ['/images/about/portrait-placeholder-1.webp', '/images/about/portrait-placeholder-2.webp'];
 ---
 
-<section class="ab section">
-  <div class="container ab__split">
-    <div class="ab__copy">
-      <p class="eyebrow">{glance.eyebrow}</p>
-      <h2 class="h2"><Rich text={glance.title} /></h2>
-      <div class="ab__body"><Ticks items={facts} /></div>
-      {!isAnswered('about.companyFacts') && <p class="ab__note"><Rich text={glance.note} /></p>}
+<section class="section story" id="how-we-do-it">
+  <div class="container">
+    <div class="split opening">
+      <div>
+        <h1><Rich text={glance.title} /></h1>
+        <p class="copy">{glance.intro}</p>
+      </div>
+      <div class="scene">
+        <img class="workshop" src="/images/about/workshop.webp" alt={glance.alt} width="1280" height="635" fetchpriority="high" />
+        <img class="detail" src="/images/about/finishing.webp" alt="" width="416" height="635" />
+      </div>
     </div>
-    <ImagePlaceholder note={glance.photo} />
+    <ol class="principles">
+      {glance.principles.map(({ lead, text }) => (
+        <li><strong>{lead}</strong> {text}</li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section team">
+  <div class="container team-layout">
+    <div class="team-intro">
+      <p class="eyebrow">{team.eyebrow}</p>
+      <h2 class="h2"><Rich text={team.title} /></h2>
+      <p class="copy">{team.intro}</p>
+    </div>
+    <div class="profiles">
+      {team.members.map(({ name, role, text }, index) => (
+        <article>
+          <figure>
+            <img src={portraits[index]} width="476" height="574" alt="" loading="lazy" />
+            <figcaption>{team.placeholder}</figcaption>
+          </figure>
+          <div class="identity">
+            <h3>{name}</h3>
+            <p class="eyebrow role">{role}</p>
+          </div>
+          <p class="copy">{text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section story" id="journey">
+  <div class="container">
+    <p class="eyebrow">{journey.eyebrow}</p>
+    <h2 class="h2"><Rich text={journey.title} /></h2>
+    <ol class="history">
+      {journey.stops.map(({ date, text }) => (
+        <li><h3>{date}</h3><p class="copy">{text}</p></li>
+      ))}
+      <li class="today">
+        <h3>{journey.today.title}</h3>
+        <p class="copy">{journey.today.text}</p>
+        <a href={path('/innovations#fir-former')}>{journey.today.link} <span aria-hidden="true">→</span></a>
+      </li>
+    </ol>
   </div>
 </section>
 
 <GlobalNetwork />
 
-<section class="ab section" id="how-we-do-it">
-  <div class="container">
-    <div class="ab__head">
-      <div>
-        <p class="eyebrow">{factory.eyebrow}</p>
-        <h2 class="h2"><Rich text={factory.title} /></h2>
-      </div>
-      <p class="ab__intro">
-        {factory.intro}
-      </p>
-    </div>
-
-    <ol class="ab__steps">
-      {steps.map((s) => (
-        <li class="make">
-          <ImagePlaceholder note={s.photo} ratio="16 / 8" />
-          <h3 class="make__title">{s.title}</h3>
-          <p class="make__text">{s.text} <Note id={s.note} /></p>
-        </li>
-      ))}
-    </ol>
-    <p class="ab__note">
-      {factory.note} <Note id="about.factory" />
-    </p>
-  </div>
-</section>
-
-<section class="ab ab--light section">
-  <div class="container ab__split">
-    <ImagePlaceholder note={founder.photo} />
-    <div class="ab__copy">
-      <p class="eyebrow">{founder.eyebrow}</p>
-      <h2 class="h2"><Rich text={founder.title} /></h2>
-      <p class="ab__text">{founder.text}</p>
-      <h3 class="ab__name">{founder.name} <Note id="about.founderName" /></h3>
-      <p class="ab__small">{founder.role}</p>
-      <p class="ab__small">
-        {founder.history} <Note id="about.founder" />
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="journey section" id="journey">
-  <div class="container">
-    <div class="ab__head">
-      <div>
-        <p class="eyebrow eyebrow--light">{journey.eyebrow}</p>
-        <h2 class="h2 journey__title"><Rich text={journey.title} /></h2>
-      </div>
-      <p class="ab__intro journey__intro">
-        {journey.intro}
-      </p>
-    </div>
-
-    <ol class="journey__line">
-      {journey.stops.map((j) => (
-        <li class="stop">
-          <h3 class="stop__date">{j.date}</h3>
-          <p class="stop__text">{j.text}</p>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
-
 <style>
-  .ab { background: var(--cream); padding-block: var(--section-space); }
-  .ab--light { background: var(--cream-2); }
-
-  .ab__split {
+  .story { background: var(--cream); }
+  .team { background: var(--cream-2); }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .copy, .principles { color: var(--ink-soft); font-size: var(--text-body); line-height: 1.6; }
+  #how-we-do-it {
+    padding-block: clamp(40px, 4vw, 64px);
+    background: radial-gradient(ellipse at 85% 26%, var(--sand-2), transparent 55%), var(--cream);
+  }
+  h1 { font-size: var(--page-title); text-wrap: balance; }
+  h1 + .copy { margin-top: 22px; font-size: var(--text-lead); max-width: 50ch; }
+  h3 { font-size: var(--title); }
+  ol, figure { padding: 0; margin: 0; }
+  ol { list-style: none; }
+  .principles {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
-    align-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 48px);
+    margin-top: clamp(40px, 4vw, 64px);
   }
-
-  .ab__head {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 48px;
-    align-items: end;
+  .principles li { border-top: 1px solid #d9c9ba; padding-top: 16px; }
+  .principles li::before {
+    content: counter(list-item, decimal-leading-zero);
+    color: var(--orange-600);
+    font-family: var(--font-mono);
+    margin-right: 10px;
   }
-
-  .ab__intro {
-    font-size: var(--text-body);
-    color: var(--muted);
-  }
-
-  .ab__body { margin-top: 26px; }
-
-  .ab__text {
-    margin-top: 16px;
-    max-width: 54ch;
-    color: var(--ink-soft);
-  }
-
-  .ab__small {
-    margin-top: 8px;
-    max-width: 58ch;
-    font-size: var(--text-body);
-    color: var(--muted);
-  }
-
-  .ab__note {
-    margin-top: 20px;
-    font-size: var(--text-small);
-    color: var(--muted);
-  }
-
-  .ab__name {
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    font-size: var(--title);
-    font-variation-settings: 'wdth' 110;
-  }
-
-  .ab__steps {
-    list-style: none;
-    margin: 44px 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
-  .make {
-    padding: 14px 14px 22px;
-    background: var(--paper);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .make__title {
-    margin: 18px 6px 0;
-    font-size: var(--title);
-    font-variation-settings: 'wdth' 110;
-  }
-
-  .make__text {
-    margin: 8px 6px 0;
-    font-size: var(--text-body);
-    color: var(--muted);
-  }
-
-  /* Timeline */
-  .journey { background: var(--dark); }
-  .journey__title { color: var(--on-dark); }
-  .journey__intro { color: var(--on-dark-soft); }
-
-  .journey__line {
-    list-style: none;
-    margin: 56px 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-  }
-
-  .stop {
-    position: relative;
-    padding: 30px 18px 0 0;
-  }
-
-  /* line to the next stop, then the dot on top of it */
-  .stop::before {
-    content: '';
+  strong { color: var(--ink); }
+  strong::after { content: ''; display: block; margin-bottom: 6px; }
+  img { display: block; width: 100%; object-fit: cover; }
+  .scene { position: relative; }
+  .workshop { height: auto; aspect-ratio: 1.35; object-position: 91% center; border-radius: 38% var(--radius-lg) var(--radius-lg); }
+  .detail {
     position: absolute;
-    top: 6px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: rgba(243, 233, 223, 0.28);
-  }
-
-  .stop:last-child::before { display: none; }
-
-  .stop::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 13px;
-    height: 13px;
-    border: 1.5px solid var(--on-dark-soft);
+    left: -6%;
+    bottom: -5%;
+    width: 29%;
+    height: auto;
+    aspect-ratio: 1;
+    border: 7px solid var(--cream);
     border-radius: 50%;
-    background: var(--dark);
   }
-
-  .stop:last-child::after {
-    border-color: var(--orange);
+  .team-layout {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: clamp(36px, 6vw, 96px);
+  }
+  .team-intro h2 { max-width: 16ch; text-wrap: balance; }
+  .team-intro .copy {
+    margin: clamp(48px, 7vw, 104px) 0 0 12%;
+    font-size: var(--text-lead);
+    max-width: 34ch;
+  }
+  .profiles { display: grid; gap: 36px; }
+  .profiles article {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 12px clamp(20px, 2.5vw, 40px);
+    align-content: center;
+  }
+  .identity { align-self: end; }
+  .identity h3 { font-size: clamp(24px, 2.15vw, 32px); }
+  .role { display: block; margin: 10px 0 0; }
+  figure {
+    grid-row: span 2;
+    align-self: center;
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  figure::before {
+    content: '';
+    position: absolute;
+    inset: 17% 0 0;
+    z-index: -1;
+    border-radius: var(--radius);
+    background: #e4a183;
+  }
+  figure img { height: auto; }
+  figcaption {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    background: rgb(35 26 21 / 82%);
+    color: white;
+    font: 11px/1.5 var(--font-mono);
+  }
+  @media (max-width: 1100px) {
+    .team-layout { grid-template-columns: 1fr; }
+    .team-intro .copy { margin: 20px 0 0; max-width: 55ch; }
+    .team-intro h2 { max-width: none; }
+    .profiles article { grid-template-columns: min(26%, 180px) 1fr; }
+  }
+  @media (max-width: 480px) {
+    .profiles article { grid-template-columns: 36% 1fr; column-gap: 16px; }
+    .profiles .copy { grid-column: 1 / -1; }
+    .identity { align-self: center; }
+    figure { grid-row: auto; }
+    .role { letter-spacing: .04em; }
+  }
+  .history { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 48px; }
+  .history .today { padding-right: 0; border-color: var(--orange); }
+  .today::before { box-shadow: 0 0 0 5px var(--orange-050); }
+  @media (prefers-reduced-motion: no-preference) {
+    .today::before {
+      z-index: 1;
+      animation: today-pulse 3.2s ease-out infinite;
+    }
+    .today::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 40%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--orange), #ffa579, transparent);
+      filter: drop-shadow(0 0 4px var(--orange));
+      pointer-events: none;
+      animation: today-sweep 3.2s ease-in-out infinite;
+    }
+  }
+  @keyframes today-pulse {
+    0%, 65%, 100% { box-shadow: 0 0 0 5px var(--orange-050), 0 0 0 0 transparent; }
+    15% { box-shadow: 0 0 0 5px var(--orange-050), 0 0 6px 5px rgb(196 89 58 / 42%); }
+    60% { box-shadow: 0 0 0 5px var(--orange-050), 0 0 8px 15px transparent; }
+  }
+  @keyframes today-sweep {
+    0%, 12% { transform: translateX(0); opacity: 0; }
+    25%, 55% { opacity: 1; }
+    76%, 100% { transform: translateX(150%); opacity: 0; }
+  }
+  .today h3, .today a { color: var(--orange-600); }
+  .today a { display: inline-block; margin-top: 12px; font-size: var(--text-body); font-weight: 600; }
+  .today a:hover { text-decoration: underline; }
+  .history li { position: relative; border-top: 1px solid var(--line); padding: 24px 24px 0 0; }
+  .history li::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
     background: var(--orange);
   }
-
-  .stop__date {
-    font-size: var(--title-small);
-    line-height: 1.25;
-    font-variation-settings: 'wdth' 108;
-    color: var(--on-dark);
-  }
-
-  .stop__text {
-    margin-top: 8px;
-    font-size: var(--text-body);
-    color: var(--on-dark-soft);
-  }
-
-  @media (max-width: 1100px) {
-    .journey__line { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
-
-    .stop { padding: 0 0 28px 32px; }
-    .stop:last-child { padding-bottom: 0; }
-
-    .stop::before {
-      top: 3px;
-      left: 6px;
-      width: 1px;
-      height: 100%;
-    }
-
-    .stop::after { top: 3px; }
-  }
-
+  .history .copy { margin-top: 10px; }
   @media (max-width: 900px) {
-    .ab__split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .ab__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .split { grid-template-columns: 1fr; gap: 24px; }
+    .workshop { aspect-ratio: 2; }
+    .detail { width: 20%; left: -2%; }
+    .opening { gap: 32px; }
   }
-
-  @media (max-width: 480px) {
-    .ab__steps { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 720px) {
+    .principles { grid-template-columns: 1fr; gap: 14px; }
+    .detail { width: 26%; border-width: 4px; }
+    .history { grid-auto-flow: row; grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+    .history li { padding: 20px 0 0; }
+    .workshop { aspect-ratio: 1.35; }
   }
 </style>

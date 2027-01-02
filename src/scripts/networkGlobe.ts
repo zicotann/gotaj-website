@@ -223,16 +223,10 @@ export function initNetworkGlobe(root: HTMLElement) {
   const select = (country: string | null) => {
     selected = country;
     for (const button of buttons) {
-      const open = button.dataset.netMarket === country;
-      button.setAttribute('aria-expanded', String(open));
-      const row = button.parentElement!;
-      row.querySelector<HTMLElement>('.net__details')!.hidden = !open;
-      // moves only as far as needed to show the row, in the list and on the page
-      if (open) row.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+      button.setAttribute('aria-pressed', String(button.dataset.netMarket === country));
     }
-    const nodes = PARTNERS.filter((n) => n.country === country);
-    const middle = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
-    glideTo(nodes.length ? focusRotation(middle(nodes.map((n) => n.lon)), middle(nodes.map((n) => n.lat))) : HOME);
+    const node = PARTNERS.find((n) => n.country === country);
+    glideTo(node ? focusRotation(node.lon, node.lat) : HOME);
   };
 
   const hover = (id: string | null) => {
