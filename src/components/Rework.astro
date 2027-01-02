@@ -1,11 +1,13 @@
 ---
-import ImagePlaceholder from './ImagePlaceholder.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
 const { text, path } = useI18n(Astro.url);
 const t = text.formers.rework;
-const photos = [t.before, t.after];
+const photos = [
+  { ...t.before, src: '/images/rework/before-porous.webp', width: 500, height: 667 },
+  { ...t.after, src: '/images/rework/after-green.webp', width: 420, height: 560 },
+];
 ---
 
 <section class="rework section" id="rework">
@@ -49,7 +51,7 @@ const photos = [t.before, t.after];
     <div class="rework__photos">
       {photos.map((p) => (
         <figure class="rework__photo">
-          <ImagePlaceholder note={p.photo} ratio="3 / 4" />
+          <img src={p.src} alt={p.photo} width={p.width} height={p.height} loading="lazy" decoding="async" />
           <figcaption>{p.title}</figcaption>
         </figure>
       ))}
@@ -119,6 +121,15 @@ const photos = [t.before, t.after];
   }
 
   .rework__photo { margin: 0; }
+
+  .rework__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
 
   .rework__photo figcaption {
     margin-top: 10px;

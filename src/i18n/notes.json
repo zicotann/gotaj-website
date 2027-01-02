@@ -76,7 +76,7 @@
   "formers": {
     "options": "gap",
     "approvalSheet": "gap: confirm the approval sheet",
-    "rework": "gap: photos, textures, size change, minimum quantity"
+    "rework": "gap: textures, size change, minimum quantity"
   },
   "innovations": {
     "coatingReport": "gap: measured coating report",
