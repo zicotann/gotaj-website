@@ -442,7 +442,12 @@ button {
   align-items: center;
   justify-content: space-between;
 }
-.sales-photo { border-radius: 50%; object-fit: cover; }
+.sales-photo {
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 45%;
+  background: radial-gradient(circle at 40% 30%, #f8e5cf, #d8b29a);
+}
 .sales-title { font-size: var(--title); line-height: 25px; }
 .sales-role, .sales-caption, .sales-errors, .sales-footer { font-size: 12px; line-height: 16px; }
 .sales-role { margin-top: 2px; color: var(--ink-soft); }

@@ -1,6 +1,7 @@
 ---
 // The request section that ends Home, Innovations, Results, every case study and About.
 // Only the heading and sentence change: `cta` in the page's i18n file.
+import matthew from '../assets/about/matthew.webp';
 import Rich from './Rich.astro';
 import { quoteHref } from '../data/site';
 import { useI18n } from '../i18n';
@@ -22,7 +23,7 @@ const { common, contact } = i18n.text;
       <a href={quoteHref(i18n)} class="btn btn--primary request__button">{common.actions.requestQuote} <span class="arrow">→</span></a>
 
       <div class="request__chat">
-        <img src="/sales-placeholder.jpg" alt="" width="48" height="48" loading="lazy" />
+        <img class="sales-photo" src={matthew.src} alt="" width="48" height="48" loading="lazy" />
         <div>
           <p class="request__question">{common.request.question}</p>
           {/* the chat listens for clicks on data-open-chat, see chat/mount.tsx */}
@@ -78,8 +79,6 @@ const { common, contact } = i18n.text;
   .request__chat img {
     width: 48px;
     height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
   }
 
   .request__question {

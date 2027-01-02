@@ -1,3 +1,4 @@
+import matthew from '../../assets/about/matthew.webp';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, ExternalLink, ChevronDown, Copy, Mail, MapPin, MessageCircleMore, Phone, X } from 'lucide-react';
 import { useSessionField } from './useSessionField';
@@ -304,7 +305,7 @@ function OmnichannelChat() {
           <div className="sales-grip"/>
           <div className="sales-row">
             <div className="sales-person">
-              <img src="/sales-placeholder.jpg" alt="" width={44} height={44} className="sales-photo"/>
+              <img src={matthew.src} alt="" width={44} height={44} className="sales-photo"/>
               <div>
                 <h2 id="sales-title" className="sales-title">{contact.name}</h2>
                 <p className="sales-role">

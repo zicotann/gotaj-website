@@ -1,25 +1,22 @@
 ---
+import { Image } from 'astro:assets';
+import formers from '../assets/about/formers.jpg';
+import gary from '../assets/about/gary.webp';
+import matthew from '../assets/about/matthew.webp';
 import GlobalNetwork from './GlobalNetwork.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
 const { text, path } = useI18n(Astro.url);
 const { glance, team, journey } = text.about;
-const portraits = ['/images/about/portrait-placeholder-1.webp', '/images/about/portrait-placeholder-2.webp'];
 ---
 
-<section class="section story" id="how-we-do-it">
+<section class="section opening" id="how-we-do-it">
+  <Image class="workshop" src={formers} alt={glance.alt} width={2200}
+    widths={[640, 960, 1440, 1920, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
   <div class="container">
-    <div class="split opening">
-      <div>
-        <h1><Rich text={glance.title} /></h1>
-        <p class="copy">{glance.intro}</p>
-      </div>
-      <div class="scene">
-        <img class="workshop" src="/images/about/workshop.webp" alt={glance.alt} width="1280" height="635" fetchpriority="high" />
-        <img class="detail" src="/images/about/finishing.webp" alt="" width="416" height="635" />
-      </div>
-    </div>
+    <h1><Rich text={glance.title} /></h1>
+    <p class="copy">{glance.intro}</p>
     <ol class="principles">
       {glance.principles.map(({ lead, text }) => (
         <li><strong>{lead}</strong> {text}</li>
@@ -39,8 +36,7 @@ const portraits = ['/images/about/portrait-placeholder-1.webp', '/images/about/p
       {team.members.map(({ name, role, text }, index) => (
         <article>
           <figure>
-            <img src={portraits[index]} width="476" height="574" alt="" loading="lazy" />
-            <figcaption>{team.placeholder}</figcaption>
+            <Image src={index === 0 ? gary : matthew} alt={name} loading="lazy" />
           </figure>
           <div class="identity">
             <h3>{name}</h3>
@@ -74,56 +70,89 @@ const portraits = ['/images/about/portrait-placeholder-1.webp', '/images/about/p
 
 <style>
   .story { background: var(--cream); }
-  .team { background: var(--cream-2); }
-  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .copy, .principles { color: var(--ink-soft); font-size: var(--text-body); line-height: 1.6; }
-  #how-we-do-it {
-    padding-block: clamp(40px, 4vw, 64px);
-    background: radial-gradient(ellipse at 85% 26%, var(--sand-2), transparent 55%), var(--cream);
+  .section.team { background: var(--cream-2); padding-top: clamp(28px, 3vw, 48px); }
+  .opening::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: calc(var(--fade) + 60px);
+    pointer-events: none;
+    background: linear-gradient(#d9ab85, var(--cream-2) 94%);
+    mask-image: linear-gradient(to bottom, transparent, #0000000a 15%, #00000030 30%,
+      #00000080 50%, #000000cf 70%, #000000f5 85%, black 98%);
   }
-  h1 { font-size: var(--page-title); text-wrap: balance; }
-  h1 + .copy { margin-top: 22px; font-size: var(--text-lead); max-width: 50ch; }
+  .copy, .principles { color: var(--ink-soft); font-size: var(--text-body); line-height: 1.6; }
+  .section.opening {
+    position: relative;
+    isolation: isolate;
+    --fade: clamp(145px, 13vw, 230px);
+    background: #211a19;
+    padding-block: clamp(84px, 9vw, 155px) calc(var(--fade) + 24px);
+    color: var(--cream);
+  }
+  .workshop, .opening::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  }
+  .opening::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(0deg, #af805a99, #50382dd9 23%, #493127b8 35%, transparent 60%),
+      linear-gradient(100deg, #241914ed 0%, #36251edb 32%, #38271f99 56%, transparent 85%),
+      linear-gradient(20deg, #b2412070, transparent 66%);
+  }
+  h1 { color: inherit; font-size: var(--page-title); max-width: 16ch; text-wrap: balance; }
+  h1 :global(.accent) { color: #ff9968; }
+  h1 + .copy { color: var(--cream); margin-top: 22px; font-size: var(--text-lead); max-width: 50ch; }
   h3 { font-size: var(--title); }
   ol, figure { padding: 0; margin: 0; }
   ol { list-style: none; }
   .principles {
+    color: var(--cream);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(20px, 3vw, 48px);
-    margin-top: clamp(40px, 4vw, 64px);
+    margin-top: clamp(68px, 8vw, 120px);
   }
-  .principles li { border-top: 1px solid #d9c9ba; padding-top: 16px; }
+  .principles li { border-top: 1px solid #ffffff59; padding-top: 16px; }
   .principles li::before {
     content: counter(list-item, decimal-leading-zero);
-    color: var(--orange-600);
+    color: #ff9968;
     font-family: var(--font-mono);
     margin-right: 10px;
   }
-  strong { color: var(--ink); }
+  strong { color: white; }
   strong::after { content: ''; display: block; margin-bottom: 6px; }
   img { display: block; width: 100%; object-fit: cover; }
-  .scene { position: relative; }
-  .workshop { height: auto; aspect-ratio: 1.35; object-position: 91% center; border-radius: 38% var(--radius-lg) var(--radius-lg); }
-  .detail {
-    position: absolute;
-    left: -6%;
-    bottom: -5%;
-    width: 29%;
-    height: auto;
-    aspect-ratio: 1;
-    border: 7px solid var(--cream);
-    border-radius: 50%;
-  }
   .team-layout {
     display: grid;
     grid-template-columns: 2fr 3fr;
     gap: clamp(36px, 6vw, 96px);
   }
+  @media (min-width: 1101px) {
+    .team-intro { display: flex; flex-direction: column; align-items: flex-start; }
+    .team-intro::after {
+      content: '';
+      width: 100%;
+      flex: 1;
+      margin-top: 24px;
+      background: repeating-radial-gradient(ellipse 65% 95% at 25% 130%, #bc582a78 0 1.25px, transparent 2px 13px);
+      background-size: 130% 100%;
+      mask-image: radial-gradient(ellipse, black 30%, transparent 74%);
+    }
+  }
+  @media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+    .team-intro::after { animation: contour-drift 9s ease-in-out infinite alternate; }
+    @keyframes contour-drift { to { background-position: 65% 0; } }
+  }
   .team-intro h2 { max-width: 16ch; text-wrap: balance; }
   .team-intro .copy {
-    margin: clamp(48px, 7vw, 104px) 0 0 12%;
+    margin: 22px 0 0;
     font-size: var(--text-lead);
-    max-width: 34ch;
+    max-width: 40ch;
   }
   .profiles { display: grid; gap: 36px; }
   .profiles article {
@@ -139,29 +168,12 @@ const portraits = ['/images/about/portrait-placeholder-1.webp', '/images/about/p
     grid-row: span 2;
     align-self: center;
     position: relative;
-    isolation: isolate;
+    aspect-ratio: 4 / 5;
     border-radius: var(--radius);
     overflow: hidden;
   }
-  figure::before {
-    content: '';
-    position: absolute;
-    inset: 17% 0 0;
-    z-index: -1;
-    border-radius: var(--radius);
-    background: #e4a183;
-  }
-  figure img { height: auto; }
-  figcaption {
-    position: absolute;
-    bottom: 6px;
-    left: 6px;
-    padding: 2px 6px;
-    border-radius: var(--radius-xs);
-    background: rgb(35 26 21 / 82%);
-    color: white;
-    font: 11px/1.5 var(--font-mono);
-  }
+  figure { background: radial-gradient(circle at 40% 30%, #f8e5cf, #d8b29a); }
+  figure img { height: auto; transform: scale(1.16); transform-origin: 50% 35%; }
   @media (max-width: 1100px) {
     .team-layout { grid-template-columns: 1fr; }
     .team-intro .copy { margin: 20px 0 0; max-width: 55ch; }
@@ -222,16 +234,13 @@ const portraits = ['/images/about/portrait-placeholder-1.webp', '/images/about/p
   }
   .history .copy { margin-top: 10px; }
   @media (max-width: 900px) {
-    .split { grid-template-columns: 1fr; gap: 24px; }
-    .workshop { aspect-ratio: 2; }
-    .detail { width: 20%; left: -2%; }
-    .opening { gap: 32px; }
+    .section.opening { padding-top: 74px; }
+    .opening::before { background: linear-gradient(0deg, #a67a5caa, #483127dc 19%, #38251db3 45%, transparent 72%), linear-gradient(155deg, #191212f5, #271712cf 60%, #80371b38); }
   }
   @media (max-width: 720px) {
-    .principles { grid-template-columns: 1fr; gap: 14px; }
-    .detail { width: 26%; border-width: 4px; }
+    .principles { grid-template-columns: 1fr; gap: 14px; padding-right: 64px; }
     .history { grid-auto-flow: row; grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
     .history li { padding: 20px 0 0; }
-    .workshop { aspect-ratio: 1.35; }
+
   }
 </style>
