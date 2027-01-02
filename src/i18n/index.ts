@@ -1,6 +1,6 @@
 // Text for the page being built. In a component:
 //   const { text, path } = useI18n(Astro.url);
-//   text.contact.form.email   path('/formers')
+//   text.contact.faq.button   path('/formers')
 // Strings with tags such as <accent> are rendered with Rich.astro.
 import { mark } from '../editor/marks';
 import { defaultLanguage, editing, languages, type Language } from './config';

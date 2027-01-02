@@ -3,7 +3,7 @@ import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
-const { text } = useI18n(Astro.url);
+const { path, text } = useI18n(Astro.url);
 const t = text.contact.faq;
 
 const questions = [
@@ -29,10 +29,9 @@ const questions = [
       ))}
     </div>
 
-    {/* after the questions, because the form is the next section */}
     <div class="faq__ready">
       <p>{t.ready}</p>
-      <a href="#request" class="btn btn--primary">{t.button} <span class="arrow">→</span></a>
+      <a href={path('/rfq')} class="btn btn--primary">{t.button} <span class="arrow">→</span></a>
     </div>
   </div>
 </section>

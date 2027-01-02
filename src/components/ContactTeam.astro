@@ -4,7 +4,7 @@ import { contact } from '../data/site';
 import { useI18n } from '../i18n';
 
 const { text } = useI18n(Astro.url);
-const { team: t, visit } = text.contact;
+const t = text.contact.team;
 const { salesRole, malaysia } = text.common.chat;
 ---
 
@@ -41,7 +41,7 @@ const { salesRole, malaysia } = text.common.chat;
         <figcaption class="team__place">
           <p class="eyebrow team__label">{t.locationLabel}</p>
           <p class="team__town">{t.location}</p>
-          <p class="team__address">{visit.address}</p>
+          <p class="team__address">{t.address}</p>
           <p class="team__clock">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
             <strong>{malaysia}</strong>

@@ -65,10 +65,6 @@
     }
   },
   "contact": {
-    "form": "gap: form not connected, nothing is sent",
-    "replyTime": "gap: confirm reply time",
-    "numbers": "gap: numbers",
-    "hours": "gap: working hours and time zone",
     "leadTime": "gap: typical lead time",
     "minimumOrder": "gap: minimum order quantity",
     "sampleCost": "gap: sample cost and terms"

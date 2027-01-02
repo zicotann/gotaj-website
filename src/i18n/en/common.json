@@ -130,11 +130,6 @@
     "orChat": "or chat with us"
   },
   "request": {
-    "intentLabel": "I would like to",
-    "intents": {
-      "samples": "Request samples",
-      "drawing": "Send a drawing"
-    },
     "question": "Have a quick question?"
   },
   "crossSell": {

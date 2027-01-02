@@ -50,13 +50,13 @@ test('text rules', () => {
 test('changes text, answers a gap, confirms a sample', () => {
   const result = applyChanges(load(), 'en', [
     { key: TITLE, from: originalTitle, to: 'Who <accent>we are.</accent>' },
-    { key: 'note:contact.replyTime', from: null, to: 'Within 2 days ' },
+    { key: 'note:contact.leadTime', from: null, to: 'Within 2 days ' },
     { key: 'note:about.forming', from: null, to: true },
   ]);
   assert.ok(result.ok);
   assert.equal(result.count, 3);
   assert.equal(JSON.parse(result.changed[textPath('en', 'about')]).glance.title, 'Who <accent>we are.</accent>');
-  assert.deepEqual(JSON.parse(result.changed[ANSWERS]), { 'contact.replyTime': { en: 'Within 2 days' }, 'about.forming': true });
+  assert.deepEqual(JSON.parse(result.changed[ANSWERS]), { 'contact.leadTime': { en: 'Within 2 days' }, 'about.forming': true });
 });
 
 test('refuses a text somebody else changed, and unknown or unsafe keys', () => {
@@ -122,7 +122,7 @@ test('reads the text', async () => {
   const body = await (await ask()).json();
   assert.equal(body.commit, 'head1');
   assert.equal(body.texts[TITLE], edit.from);
-  assert.deepEqual(body.notes['contact.replyTime'], { note: 'gap: confirm reply time', answer: null });
+  assert.deepEqual(body.notes['contact.leadTime'], { note: 'gap: typical lead time', answer: null });
 });
 
 test('saves one commit, only to staging and never by force', async () => {
