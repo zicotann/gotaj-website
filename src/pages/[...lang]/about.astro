@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
-import PageHero from '../../components/PageHero.astro';
 import About from '../../components/About.astro';
 import RequestCta from '../../components/RequestCta.astro';
 import CrossSell from '../../components/CrossSell.astro';
@@ -20,13 +19,6 @@ const t = text.about;
 <BaseLayout title={t.meta.title} description={t.meta.description}>
   <Navbar />
   <main>
-    <PageHero>
-      <Fragment slot="title">{t.hero.title}</Fragment>
-      <p class="about-lede">
-        {t.hero.intro}
-      </p>
-    </PageHero>
-
     <About />
 
     <RequestCta text={t.cta} />
@@ -35,11 +27,3 @@ const t = text.about;
   <Footer />
   <Cart />
 </BaseLayout>
-
-<style>
-  .about-lede {
-    color: var(--ink-soft);
-    font-size: var(--text-lead);
-    max-width: 52ch;
-  }
-</style>

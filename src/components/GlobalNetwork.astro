@@ -1,27 +1,13 @@
 ---
-import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { HUB, PARTNERS } from '../data/exportNetwork';
 import { useI18n } from '../i18n';
 import { fill, plural } from '../i18n/format';
-import { isAnswered } from '../i18n/notes';
 
 const { language, text } = useI18n(Astro.url);
 const t = text.about.network;
 
-type MarketText = {
-  delivered: string;
-  metric: { value: string; label: string };
-  /** Only some markets have a quote on file. */
-  testimonial?: { quote: string; author: string };
-};
-
-// One entry for each country. A country with two pins on the globe lists what both receive.
-const countries = [...new Set(PARTNERS.map((n) => n.country))].map((id) => ({
-  id,
-  name: t.countries[id],
-  markets: PARTNERS.filter((n) => n.country === id).map((n) => ({ id: n.id, ...(t.markets[n.id] as MarketText) })),
-}));
+const countries = PARTNERS.map(({ country }) => ({ id: country, name: t.countries[country] }));
 const labels = { [HUB.id]: t.hub.name, ...t.countries };
 
 // Star field: placed once at build time from a fixed seed, so it never shifts between
@@ -85,14 +71,6 @@ const stars = Array.from({ length: STARS }, (_, i) => {
   </svg>
 
   <div class="container net__inner">
-    <div class="net__head">
-      <p class="eyebrow eyebrow--light">{t.eyebrow}</p>
-      <h2 class="h2 net__title"><Rich text={t.title} /></h2>
-      <p class="net__intro">
-        {fill(t.intro, { count: countries.length })}
-      </p>
-    </div>
-
     <div class="net__grid">
       <div>
         <div class="net__globe">
@@ -105,42 +83,27 @@ const stars = Array.from({ length: STARS }, (_, i) => {
             aria-label={t.globeLabel}
           ></canvas>
         </div>
-
       </div>
 
       <div class="net__panel">
-        <div class="net__hub">
-          <span class="net__dot net__dot--hub" aria-hidden="true"></span>
-          <p><strong>{t.hub.name}</strong><span>{t.hub.city}</span></p>
+        <div class="net__head">
+          <p class="eyebrow eyebrow--light">{t.eyebrow}</p>
+          <h2 class="h2 net__title"><Rich text={t.title} /></h2>
+          <p class="net__intro">
+            {fill(t.intro, { count: countries.length })}
+          </p>
         </div>
 
         <ul class="net__list" aria-label={plural(t.listLabel, countries.length, language)}>
           {countries.map((c) => (
             <li>
-              <button type="button" class="net__market" aria-expanded="false" aria-controls={`net-${c.id}`} data-net-market={c.id}>
+              <button type="button" class="net__market" aria-pressed="false" data-net-market={c.id}>
                 <span class="net__dot" aria-hidden="true"></span>
                 <strong>{c.name}</strong>
-                <svg class="net__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
               </button>
-              <div class="net__details" id={`net-${c.id}`} hidden>
-                {c.markets.map((n) => (
-                  <div class="net__detail">
-                    <p>{n.delivered}</p>
-                    <p class="net__metric"><strong>{n.metric.value}</strong> {n.metric.label} <Note id={`about.markets.${n.id}.figure`} /></p>
-                    {n.testimonial && (
-                      <figure class="net__quote">
-                        <blockquote>{n.testimonial.quote}</blockquote>
-                        <figcaption>{n.testimonial.author} <Note id={`about.markets.${n.id}.quote`} /></figcaption>
-                      </figure>
-                    )}
-                  </div>
-                ))}
-              </div>
             </li>
           ))}
         </ul>
-
-        {!isAnswered('about.network') && <p class="net__note"><Rich text={t.note} /></p>}
       </div>
     </div>
   </div>
@@ -154,7 +117,7 @@ const stars = Array.from({ length: STARS }, (_, i) => {
 
 <style>
   .net {
-    --net-green: #94c784;
+
     --net-pin: #eda483;
     position: relative;
     /* faint warm haze, like dust between the stars */
@@ -186,10 +149,9 @@ const stars = Array.from({ length: STARS }, (_, i) => {
 
   .net__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 48px;
     align-items: center;
-    margin-top: 32px;
   }
 
   /* Globe */
@@ -229,30 +191,6 @@ const stars = Array.from({ length: STARS }, (_, i) => {
   }
 
   /* Market list */
-  .net__panel {
-    padding: 20px;
-    border: 1px solid var(--dark-line);
-    border-radius: var(--radius-lg);
-    background: var(--dark);
-  }
-
-  .net__hub {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    background: rgba(148, 199, 132, 0.14);
-    font-size: var(--text-base);
-    line-height: 1.4;
-  }
-
-  .net__hub span:not(.net__dot) {
-    display: block;
-    font-size: var(--text-small);
-    color: var(--on-dark-soft);
-  }
-
   .net__dot {
     flex-shrink: 0;
     width: 9px;
@@ -261,96 +199,37 @@ const stars = Array.from({ length: STARS }, (_, i) => {
     background: var(--net-pin);
   }
 
-  .net__dot--hub { background: var(--net-green); }
-
   .net__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     list-style: none;
-    margin: 10px 0 0;
-    padding: 2px;
-    max-height: 460px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(243, 233, 223, 0.25) transparent;
+    margin: 24px 0 0;
+    padding: 0;
+    column-gap: 12px;
   }
+
+  .net__list li { border-bottom: 1px solid var(--dark-line); }
 
   .net__market {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 8px;
     width: 100%;
-    padding: 10px 12px;
+    padding: 10px 4px;
+    min-height: 44px;
     border: 0;
     border-radius: var(--radius-sm);
     background: none;
     color: var(--on-dark);
-    font-size: var(--text-body);
+    font-size: var(--text-small);
     line-height: 1.4;
     text-align: left;
     transition: background-color 0.15s ease;
   }
 
   .net__market:hover { background: rgba(243, 233, 223, 0.06); }
-  .net__market[aria-expanded='true'] { background: rgba(196, 89, 58, 0.34); }
-  .net__market[aria-expanded='true'] .net__dot { background: #fff; }
-
-  .net__chevron {
-    margin-left: auto;
-    color: var(--on-dark-soft);
-    transition: transform 0.2s ease;
-  }
-
-  .net__market[aria-expanded='true'] .net__chevron {
-    color: var(--on-dark);
-    transform: rotate(180deg);
-  }
-
-  /* what the country receives, lined up with its name */
-  .net__details {
-    display: grid;
-    gap: 16px;
-    padding: 10px 12px 16px 35px;
-    font-size: var(--text-body);
-    line-height: 1.5;
-    color: var(--on-dark-soft);
-  }
-
-  .net__details[hidden] { display: none; }
-
-  .net__detail + .net__detail {
-    padding-top: 16px;
-    border-top: 1px solid var(--dark-line);
-  }
-
-  .net__metric { margin-top: 6px; }
-
-  .net__metric strong {
-    margin-right: 4px;
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-variation-settings: 'wdth' 112;
-    color: var(--net-green);
-  }
-
-  .net__quote {
-    margin: 10px 0 0;
-    color: var(--on-dark);
-  }
-
-  .net__quote blockquote { margin: 0; }
-
-  .net__quote figcaption {
-    margin-top: 4px;
-    font-size: var(--text-small);
-    color: var(--on-dark-soft);
-  }
-
-  .net__note {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--dark-line);
-    font-size: var(--text-small);
-    color: var(--on-dark-soft);
-  }
+  .net__market[aria-pressed='true'] { background: rgba(196, 89, 58, 0.34); }
+  .net__market[aria-pressed='true'] .net__dot { background: #fff; }
 
   @media (max-width: 900px) {
     .star--behind-text { display: none; }
