@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 
 const { text, language } = useI18n(Astro.url);
-const { rfq: t, form, team } = text.contact;
+const { rfq: t, team } = text.contact;
 const { basket } = text.common;
 const requests = [
   { id: 'samples', label: t.samples, icon: 'M12 2 2 7l10 5 10-5-10-5ZM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5' },
@@ -82,9 +82,9 @@ const requests = [
         <fieldset class="identity">
           <legend tabindex="-1">{t.identity}</legend>
           <div class="fields">
-            <label>{form.name}<input name="name" autocomplete="name" required /></label>
+            <label>{t.name}<input name="name" autocomplete="name" required /></label>
             <label>{t.company}<input name="company" autocomplete="organization" required /></label>
-            <label>{form.email}<input name="email" type="email" autocomplete="email" required /></label>
+            <label>{t.email}<input name="email" type="email" autocomplete="email" required /></label>
             <label>{t.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
             <label class="country">{t.country}
               <select name="country" autocomplete="country-name" required>

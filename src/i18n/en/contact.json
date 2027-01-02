@@ -10,49 +10,8 @@
   "team": {
     "chat": "Chat with Matthew",
     "locationLabel": "Our location",
-    "location": "Kapar, Selangor, Malaysia"
-  },
-  "form": {
-    "title": "Contact <accent>our team.</accent>",
-    "intro": "Tell us the glove type, what you need and what you want to improve. Attach a drawing, a photo or both. Missing details are fine.",
-    "name": "Name",
-    "email": "Email",
-    "company": "Company (optional)",
-    "message": "What are you making, and what do you need?",
-    "files": "Attach a drawing or a photo (JPG, PNG, PDF, DWG or STEP)",
-    "submit": "Send request",
-    "notSent": "Your request was not sent, because this form is not connected yet. Please email {email} instead.",
-    "policies": "Read our <privacy>Privacy policy</privacy> and <terms>Terms and conditions</terms>."
-  },
-  "next": {
-    "title": "What happens next",
-    "steps": [
-      {
-        "title": "Send what you have",
-        "text": "A drawing, photo, sample or short message arrives with the glove type and the problem you want to solve."
-      },
-      {
-        "title": "We check the fit",
-        "text": "We check the shape, finish, quantity and lead time against your line, and tell you what is still missing."
-      },
-      {
-        "title": "You confirm before production",
-        "text": "Shape, finish, quantity and lead time are confirmed before you commit. Samples are approved before mass production."
-      }
-    ],
-    "replyTime": "Reply time"
-  },
-  "direct": {
-    "title": "Talk to us directly",
-    "email": "Email",
-    "call": "Call",
-    "chat": "WhatsApp and Viber"
-  },
-  "visit": {
-    "title": "Visit and hours",
-    "address": "Lot 4813, Batu 15 1/2, Jalan Kapar, 42200 Kapar, Selangor, Malaysia",
-    "hours": "Working hours",
-    "photo": "Gotaj Ceramics factory and entrance sign"
+    "location": "Kapar, Selangor, Malaysia",
+    "address": "Lot 4813, Batu 15 1/2, Jalan Kapar, 42200 Kapar, Selangor, Malaysia"
   },
   "faq": {
     "eyebrow": "Before you ask",
@@ -99,6 +58,8 @@
     "estimated": "Estimated quantity",
     "dimensions": "Size or dimensions",
     "specRequired": "Please describe the product and specifications.",
+    "name": "Name",
+    "email": "Email",
     "company": "Company",
     "country": "Country",
     "chooseCountry": "Select a country",
