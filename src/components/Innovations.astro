@@ -54,27 +54,33 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
         </div>
         <p class="panel__note">{greenFormers.pairNote}</p>
 
+        <div class="why">
+          <h3 class="panel__h3">{greenFormers.why.title}</h3>
+          <p class="panel__text why__text">{greenFormers.why.text}</p>
+          <ul class="why__points">
+            {[greenFormers.why.contrast, greenFormers.why.check, greenFormers.why.clue].map((p) => (
+              <li>
+                <h4 class="why__title">{p.title}</h4>
+                <p class="panel__text">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div class="panel__film">
           <figure class="film">
             <video class="photo" src="/videos/green-former-line.mp4" poster="/images/innovations/line-poster.webp" width="368" height="654" aria-label={greenFormers.video.label} controls muted playsinline preload="none"></video>
             <figcaption class="panel__note">{greenFormers.video.caption}</figcaption>
           </figure>
           <div class="panel__stack">
-            <div>
-              <h3 class="panel__h3">{greenFormers.why.title}</h3>
-              <p class="panel__text">{greenFormers.why.text}</p>
-            </div>
             <div class="callout">
-              <h3 class="panel__h3">{greenFormers.chemicals.title}</h3>
-              <p class="panel__text">
-                <Rich text={greenFormers.chemicals.text} />
-              </p>
-              <p class="panel__text callout__foot">
-                <Rich text={greenFormers.chemicals.summary} />
-              </p>
-              <p class="panel__text">
-                <a href={path('/results/longer-cleaning-agent-life')}>{links.relatedCase}</a>
-              </p>
+              <h3 class="panel__h3">{greenFormers.savings.title}</h3>
+              <ul class="ticks">
+                <li><Rich text={greenFormers.savings.rejects} /></li>
+                <li><Rich text={greenFormers.savings.maintenance} /></li>
+                <li><Rich text={greenFormers.savings.materials} tags={{ link: { href: path('/results/longer-cleaning-agent-life') } }} /></li>
+              </ul>
+              <p class="panel__text callout__foot">{greenFormers.savings.note}</p>
             </div>
           </div>
         </div>
@@ -381,6 +387,29 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
   .photo--square { aspect-ratio: 1; }
   .photo--tall { aspect-ratio: 4 / 5; object-position: top; }
 
+  /* Why a colour works */
+  .why { margin-top: 36px; }
+  .why__text { max-width: 68ch; }
+
+  .why__points {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .why__points li {
+    padding-top: 14px;
+    border-top: 2px solid var(--green);
+  }
+
+  .why__title {
+    font-size: var(--title-small);
+    font-variation-settings: 'wdth' 108;
+  }
+
   /* Upright clip beside the text */
   .panel__film {
     display: grid;
@@ -432,7 +461,8 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
     border-radius: var(--radius);
   }
 
-  .callout .panel__text { color: var(--ink-soft); }
+  .callout :is(.panel__text, .ticks) { color: var(--ink-soft); }
+  .callout .ticks li::before { border-color: var(--green); }
 
   .callout__foot {
     margin-top: 14px;
@@ -614,7 +644,8 @@ const cases = getCases(text, path).filter((c) => shown.includes(c.slug));
       align-items: center;
     }
 
-    .seen { grid-template-columns: minmax(0, 1fr); }
+    .seen,
+    .why__points { grid-template-columns: minmax(0, 1fr); }
     .seen span { margin-top: 0; }
 
     .panel__split { gap: 24px; }
