@@ -1,5 +1,8 @@
 ---
 // Below the Contact page title. Who to talk to: Matthew's details, a button that opens the chat, and where the factory is.
+import { Image } from 'astro:assets';
+import factoryFloor from '../assets/gotaj-factory-floor.jpg';
+import matthew from '../assets/about/matthew.webp';
 import { contact } from '../data/site';
 import { useI18n } from '../i18n';
 
@@ -13,7 +16,7 @@ const { salesRole, malaysia } = text.common.chat;
     <div class="team__grid">
       <div class="team__card">
         <div class="team__person">
-          <img src="/sales-placeholder.jpg" alt="" width="72" height="72" />
+          <img class="sales-photo" src={matthew.src} alt="" width="72" height="72" />
           <div>
             <h2 class="team__name">{contact.name}</h2>
             <p class="team__role">{salesRole}</p>
@@ -37,7 +40,8 @@ const { salesRole, malaysia } = text.common.chat;
       </div>
 
       <figure class="team__photo">
-        <img src="/images/contact-studio.webp" alt="" decoding="async" />
+        <Image src={factoryFloor} alt="Workers and rows of moulds on the Gotaj factory floor" width={1600}
+          widths={[640, 960, 1280, 1600]} sizes="(max-width: 900px) 100vw, 55vw" loading="eager" />
         <figcaption class="team__place">
           <p class="eyebrow team__label">{t.locationLabel}</p>
           <p class="team__town">{t.location}</p>
@@ -96,7 +100,6 @@ const { salesRole, malaysia } = text.common.chat;
     border-bottom: 1px solid var(--line);
   }
 
-  .team__person img { border-radius: 50%; }
 
   .team__name { font-size: var(--title); }
 
@@ -156,10 +159,23 @@ const { salesRole, malaysia } = text.common.chat;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .team__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--ink) 60%, transparent), transparent 70%),
+      linear-gradient(125deg, color-mix(in srgb, var(--orange) 22%, transparent),
+        color-mix(in srgb, var(--cream) 8%, transparent));
   }
 
   .team__place {
     position: relative;
+    z-index: 1;
     width: 100%;
     padding: 22px 24px;
     border-radius: var(--radius-sm);
