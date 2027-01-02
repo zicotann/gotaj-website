@@ -11,12 +11,18 @@ type ProductItem = {
 };
 type ServiceItem = { id: string; serviceName: string; heroImage?: string };
 
+// Digits only, with the country code.
+const mobile = contact.phoneHref.replace(/\D/g, '');
+
 export const sales = {
   whatsapp: '60123456789',
   wechat: 'GotajCeramicsMY',
   telegram: 'gotajceramics',
-  line: import.meta.env.VITE_LINE_CHAT_URL || '',
-  viber: import.meta.env.VITE_VIBER_CHAT_URL || '',
+  // Placeholder LINE Official Account ID, until Gotaj confirms it.
+  line: '@gotajceramics',
+  // Assumes the sales number is also registered on Viber and Zalo.
+  viber: mobile,
+  zalo: mobile,
   email: contact.email,
   phoneHref: contact.phoneHref,
 };

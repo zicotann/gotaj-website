@@ -20,8 +20,11 @@ const secondary = 'sales-secondary';
 const channelAction = 'sales-channel';
 const circle = 'sales-circle';
 const greetingKey = 'gotaj-contact-seen';
+const handoffNames = { wechat: 'WeChat', line: 'LINE', viber: 'Viber', zalo: 'Zalo' };
+// LINE only accepts a prefilled message in its phone app.
+const onPhone = /Android|iPhone|iPad/i.test(navigator.userAgent);
 
-function Brand({ name }: { name: 'whatsapp' | 'wechat' | 'telegram' | 'line' | 'viber' }) {
+function Brand({ name }: { name: 'whatsapp' | 'wechat' | 'telegram' | 'line' | 'viber' | 'zalo' }) {
   return <svg aria-hidden="true" width={31} viewBox="0 0 24 24">
     {name === 'whatsapp' ? <>
       <path d="M3 21l1.4-5A9.4 9.4 0 1 1 8 19.8Z" fill="none" stroke="currentColor" strokeWidth="1.8"/>
@@ -33,6 +36,11 @@ function Brand({ name }: { name: 'whatsapp' | 'wechat' | 'telegram' | 'line' | '
       <path fill="currentColor" d="M12 1C3 1 1.5 4 1.5 11c0 5 1.3 7.6 4.8 8.8V23l4-2.7C20 21 22.5 18 22.5 11S21 1 12 1Z"/>
       <path fill="white" d="M7 5.7q-2.8 1.6-.7 5.3 3 5.3 8 6 2.3.2 3.3-2.4l-3.3-2.4-1.8 1.4q-3-1.3-3.5-3.7l1.1-1.4-2-2.8Z"/>
       <path fill="none" stroke="white" strokeLinecap="round" d="M12 5q6 0 6 6m-6-4q4 0 4 4m-4-2q2 0 2 2"/>
+    </> : name === 'zalo' ? <>
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/>
+      <path stroke="white" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" d="M4 8.5h4L4 15h4M13 11v4M15.5 8v7"/>
+      <circle cx="11.2" cy="13" r="1.9" fill="none" stroke="white" strokeWidth="1.4"/>
+      <circle cx="19" cy="13" r="1.9" fill="none" stroke="white" strokeWidth="1.4"/>
     </> : name === 'telegram'  ? <>
       <circle cx="12" cy="12" r="11" fill="currentColor"/>
       <path fill="white" d="M5 11.5 18 6q1-.3.8 1l-2 10q-.2 1-1.4.4L11 14q-.5-.4.1-1l5-4.5-7 4.3q-.6.4-1.3.2L5 12.2q-.7-.3 0-.7"/>
@@ -44,7 +52,7 @@ function Brand({ name }: { name: 'whatsapp' | 'wechat' | 'telegram' | 'line' | '
   </svg>;
 }
 
-function AppIcon({ app }: { app: 'whatsapp' | 'wechat' | 'telegram' | 'line' | 'viber' | 'email' }) {
+function AppIcon({ app }: { app: 'whatsapp' | 'wechat' | 'telegram' | 'line' | 'viber' | 'zalo' | 'email' }) {
   return (
     <span aria-hidden="true" className="sales-icon">
       {app === 'email' ? <Mail size={26}/> : <Brand name={app}/>}
@@ -152,7 +160,7 @@ function OmnichannelChat() {
   const [attempted, setAttempted] = useState(false);
   const startY = useRef(0);
   const [greeting, setGreeting] = useState(false);
-  const [handoff, setHandoff] = useState<'wechat' | 'line' | 'viber' | null>(null);
+  const [handoff, setHandoff] = useState<keyof typeof handoffNames | null>(null);
   const wechat = handoff === 'wechat';
   const [feedback, setFeedback] = useState('');
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
@@ -191,6 +199,14 @@ function OmnichannelChat() {
   const content = [message.trim(), details, link].filter(Boolean).join('\n');
   const body = [content, signature].filter(Boolean).join('\n\n');
   const query = body ? '?text=' + encodeURIComponent(body) : '';
+  const encoded = encodeURIComponent(body);
+  const lineId = encodeURIComponent(sales.line);
+  const lineMessage = 'https://line.me/R/oaMessage/' + lineId + '/?' + encoded;
+  const launchLinks = {
+    line: 'https://line.me/R/ti/p/' + lineId,
+    viber: 'viber://chat?number=%2B' + sales.viber + '&draft=' + encoded,
+    zalo: 'https://zalo.me/' + sales.zalo,
+  };
   const subject = ['Gotaj', label(draft.topic), item].filter(Boolean).join(' — ');
 
   useEffect(() => {
@@ -259,6 +275,13 @@ function OmnichannelChat() {
     } catch { setFeedback('manual'); }
   }
 
+  // These apps can't be relied on to prefill the message, so it goes on the clipboard.
+  function startHandoff(app: keyof typeof handoffNames) {
+    setHandoff(app);
+    copy(body, 'body');
+    dialog.current?.querySelector<HTMLButtonElement>('header button')?.focus();
+  }
+
   return <>
     <div className="sales-launcher">
       {greeting && <div className="sales-greeting">
@@ -285,7 +308,7 @@ function OmnichannelChat() {
               <div>
                 <h2 id="sales-title" className="sales-title">{contact.name}</h2>
                 <p className="sales-role">
-                  {handoff ? { wechat: 'WeChat', line: 'LINE', viber: 'Viber' }[handoff] : label('salesRole')}
+                  {handoff ? handoffNames[handoff] : label('salesRole')}
                 </p>
               </div>
             </div>
@@ -296,17 +319,19 @@ function OmnichannelChat() {
         </header>
         <div className="sales-body" key={String(handoff)}>
           {handoff ? <>
-            {wechat ? <>
+            <p role="status" className="sales-status">
+              {label(({ body: 'messageCopied', id: 'idCopied', manual: 'manual' } as Record<string, string>)[feedback] ?? 'paste')}
+            </p>
+            {wechat && <>
             <p className="sales-instructions">{label('search')}</p>
             <div className="sales-id">{sales.wechat}</div>
             <button className={secondary} onClick={() => copy(sales.wechat,'id')}><Copy size={16}/>{label(feedback === 'id' ? 'copiedOk' : 'copyId')}</button>
-            </> : <p>{label('paste')}</p>}
+            </>}
             {body && <>
               <p className="sales-draft">{body}</p>
               <button className={secondary} onClick={() => copy(body,'body')}><Copy size={16}/>{label(feedback === 'body' ? 'copiedOk' : 'copy')}</button>
             </>}
-            {handoff !== 'wechat' && <a className={secondary} href={sales[handoff]} target="_blank" rel="noopener noreferrer">{label('launch')}</a>}
-            <div role="status" className="sales-feedback">{feedback === 'manual' ? label('manual') : feedback && label('copiedOk')}</div>
+            {handoff !== 'wechat' && <a className={secondary} href={launchLinks[handoff]} target="_blank" rel="noopener noreferrer">{label('launch')}</a>}
           </> : <>
             {item && (
               <section className="sales-item">
@@ -372,7 +397,6 @@ function OmnichannelChat() {
                 invalid.current?.focus();
                 return;
               }
-              if ((channel === 'line' || channel === 'viber') && !sales[channel]) return;
               if (channel) window.dispatchEvent(new CustomEvent('sales:channel', { detail: { source: inquiry.type, channel } }));
             }}>
               <h3 className="sales-choose">
@@ -381,16 +405,15 @@ function OmnichannelChat() {
               </h3>
               <div className="sales-apps">
                 <a data-channel="whatsapp" className={channelAction} href={'https://wa.me/' + sales.whatsapp + query} target="_blank" rel="noopener noreferrer"><AppIcon app="whatsapp"/>WhatsApp</a>
-                <button data-channel="wechat" className={channelAction} onClick={() => { setHandoff('wechat'); dialog.current?.querySelector<HTMLButtonElement>('header button')?.focus(); }}><AppIcon app="wechat"/>WeChat</button>
+                <button data-channel="wechat" className={channelAction} onClick={() => startHandoff('wechat')}><AppIcon app="wechat"/>WeChat</button>
                 <a data-channel="telegram" className={channelAction} href={'https://t.me/' + sales.telegram + query} target="_blank" rel="noopener noreferrer"><AppIcon app="telegram"/>Telegram</a>
-                {(['line', 'viber'] as const).map(app => {
-                  const name = app === 'line' ? 'LINE' : 'Viber';
-                  const content = <><AppIcon app={app}/>{name}</>;
-                  return sales[app] ? (
-                    <button key={app} data-channel={app} type="button" className={channelAction}
-                      onClick={() => setHandoff(app)}>{content}</button>
-                  ) : null;
-                })}
+                {onPhone
+                  ? <a data-channel="line" className={channelAction} href={lineMessage} target="_blank" rel="noopener noreferrer"><AppIcon app="line"/>LINE</a>
+                  : <button data-channel="line" type="button" className={channelAction} onClick={() => startHandoff('line')}><AppIcon app="line"/>LINE</button>}
+                {(['viber', 'zalo'] as const).map(app => (
+                  <button key={app} data-channel={app} type="button" className={channelAction}
+                    onClick={() => startHandoff(app)}><AppIcon app={app}/>{handoffNames[app]}</button>
+                ))}
                 <a data-channel="email" className={channelAction} href={'mailto:' + sales.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)}><AppIcon app="email"/>{label('email')}</a>
               </div>
               <div className="sales-footer">
