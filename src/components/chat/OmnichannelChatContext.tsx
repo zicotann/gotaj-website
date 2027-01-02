@@ -22,14 +22,14 @@ export const sales = {
 };
 
 type Inquiry =
-  | { type: 'general' | 'comparison' | 'selection' | 'rework' }
+  | { type: 'general' | 'comparison' | 'selection' | 'rework' | 'other' }
   | { type: 'product'; product: ProductItem }
   | { type: 'service'; service: ServiceItem };
 
 interface ChatContext {
   inquiry: Inquiry | null;
   close: () => void;
-  openInquiry: (source?: 'general' | 'comparison' | 'selection' | 'rework') => void;
+  openInquiry: (source?: 'general' | 'comparison' | 'selection' | 'rework' | 'other') => void;
   openProductInquiry: (product: ProductItem) => void;
   openServiceInquiry: (service: ServiceItem) => void;
 }

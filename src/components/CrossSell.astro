@@ -1,10 +1,8 @@
 ---
 import Rich from './Rich.astro';
-import { quoteHref } from '../data/site';
 import { useI18n } from '../i18n';
 
-const i18n = useI18n(Astro.url);
-const t = i18n.text.common.crossSell;
+const t = useI18n(Astro.url).text.common.crossSell;
 ---
 
 <section class="cross">
@@ -21,7 +19,8 @@ const t = i18n.text.common.crossSell;
       <h2 class="cross__title"><Rich text={t.title} /></h2>
       <p class="cross__sub">{t.text}</p>
     </div>
-    <a href={quoteHref(i18n)} class="btn btn--light">{t.button} <span class="arrow">→</span></a>
+    {/* opens the chat on its own topic, see chat/mount.tsx */}
+    <button type="button" class="btn btn--light" data-chat="other" aria-haspopup="dialog">{t.button} <span class="arrow">→</span></button>
   </div>
 </section>
 
