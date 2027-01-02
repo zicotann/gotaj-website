@@ -3,46 +3,49 @@ import GlobalNetwork from './GlobalNetwork.astro';
 import Rich from './Rich.astro';
 import { useI18n } from '../i18n';
 
-const { text } = useI18n(Astro.url);
+const { text, path } = useI18n(Astro.url);
 const { glance, team, journey } = text.about;
+const portraits = ['/images/about/portrait-placeholder-1.webp', '/images/about/portrait-placeholder-2.webp'];
 ---
 
 <section class="section story" id="how-we-do-it">
-  <div class="container split">
-    <div>
-      <p class="eyebrow">{glance.eyebrow}</p>
-      <h2 class="h2"><Rich text={glance.title} /></h2>
-      <p class="copy">{glance.intro}</p>
-      <ol class="principles">
-        {glance.principles.map(({ lead, text }) => (
-          <li><strong>{lead}</strong> {text}</li>
-        ))}
-      </ol>
+  <div class="container">
+    <div class="split opening">
+      <div>
+        <h1><Rich text={glance.title} /></h1>
+        <p class="copy">{glance.intro}</p>
+      </div>
+      <div class="scene">
+        <img class="workshop" src="/images/about/workshop.webp" alt={glance.alt} width="1280" height="635" fetchpriority="high" />
+        <img class="detail" src="/images/about/finishing.webp" alt="" width="416" height="635" />
+      </div>
     </div>
-    <img class="workshop" src="/images/about/workshop.webp" alt={glance.alt} width="1280" height="635" />
+    <ol class="principles">
+      {glance.principles.map(({ lead, text }) => (
+        <li><strong>{lead}</strong> {text}</li>
+      ))}
+    </ol>
   </div>
 </section>
 
 <section class="section team">
-  <div class="container">
-    <div class="split">
-      <div>
-        <p class="eyebrow">{team.eyebrow}</p>
-        <h2 class="h2"><Rich text={team.title} /></h2>
-      </div>
+  <div class="container team-layout">
+    <div class="team-intro">
+      <p class="eyebrow">{team.eyebrow}</p>
+      <h2 class="h2"><Rich text={team.title} /></h2>
       <p class="copy">{team.intro}</p>
     </div>
-    <!-- Illustrative workshop scenes, not portraits of the named team members. -->
-    <div class="photos">
-      {['team', 'finishing', 'colleagues'].map((scene) => (
-        <img src={`/images/about/${scene}.webp`} width="416" height="635" alt="" loading="lazy" />
-      ))}
-    </div>
-    <div class="split profiles">
-      {team.members.map(({ name, role, text }) => (
+    <div class="profiles">
+      {team.members.map(({ name, role, text }, index) => (
         <article>
-          <h3>{name}</h3>
-          <p class="eyebrow role">{role}</p>
+          <figure>
+            <img src={portraits[index]} width="476" height="574" alt="" loading="lazy" />
+            <figcaption>{team.placeholder}</figcaption>
+          </figure>
+          <div class="identity">
+            <h3>{name}</h3>
+            <p class="eyebrow role">{role}</p>
+          </div>
           <p class="copy">{text}</p>
         </article>
       ))}
@@ -58,6 +61,11 @@ const { glance, team, journey } = text.about;
       {journey.stops.map(({ date, text }) => (
         <li><h3>{date}</h3><p class="copy">{text}</p></li>
       ))}
+      <li class="today">
+        <h3>{journey.today.title}</h3>
+        <p class="copy">{journey.today.text}</p>
+        <a href={path('/innovations#fir-former')}>{journey.today.link} <span aria-hidden="true">→</span></a>
+      </li>
     </ol>
   </div>
 </section>
@@ -67,30 +75,140 @@ const { glance, team, journey } = text.about;
 <style>
   .story { background: var(--cream); }
   .team { background: var(--cream-2); }
-  .split, .photos, .history { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center; }
   .copy, .principles { color: var(--ink-soft); font-size: var(--text-body); line-height: 1.6; }
-  h2 + .copy { margin-top: 16px; }
+  #how-we-do-it {
+    padding-block: clamp(40px, 4vw, 64px);
+    background: radial-gradient(ellipse at 85% 26%, var(--sand-2), transparent 55%), var(--cream);
+  }
+  h1 { font-size: var(--page-title); text-wrap: balance; }
+  h1 + .copy { margin-top: 22px; font-size: var(--text-lead); max-width: 50ch; }
   h3 { font-size: var(--title); }
-  ol { list-style: none; padding: 0; margin: 0; }
-  .principles { margin-top: 24px; }
-  .principles li { position: relative; padding-left: 36px; }
-  .principles li + li { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  ol, figure { padding: 0; margin: 0; }
+  ol { list-style: none; }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 48px);
+    margin-top: clamp(40px, 4vw, 64px);
+  }
+  .principles li { border-top: 1px solid #d9c9ba; padding-top: 16px; }
   .principles li::before {
     content: counter(list-item, decimal-leading-zero);
-    position: absolute;
-    left: 0;
     color: var(--orange-600);
     font-family: var(--font-mono);
+    margin-right: 10px;
   }
   strong { color: var(--ink); }
-  img { width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); }
-  .workshop { aspect-ratio: 1.12; object-position: 91% center; }
-  .photos { gap: clamp(8px, 1.4vw, 20px); margin-block: clamp(24px, 3.5vw, 48px); }
-  .photos img { aspect-ratio: .92; }
-  .profiles { align-items: start; }
-  .role { margin: 10px 0; }
-  .history { margin-top: 48px; }
+  strong::after { content: ''; display: block; margin-bottom: 6px; }
+  img { display: block; width: 100%; object-fit: cover; }
+  .scene { position: relative; }
+  .workshop { height: auto; aspect-ratio: 1.35; object-position: 91% center; border-radius: 38% var(--radius-lg) var(--radius-lg); }
+  .detail {
+    position: absolute;
+    left: -6%;
+    bottom: -5%;
+    width: 29%;
+    height: auto;
+    aspect-ratio: 1;
+    border: 7px solid var(--cream);
+    border-radius: 50%;
+  }
+  .team-layout {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: clamp(36px, 6vw, 96px);
+  }
+  .team-intro h2 { max-width: 16ch; text-wrap: balance; }
+  .team-intro .copy {
+    margin: clamp(48px, 7vw, 104px) 0 0 12%;
+    font-size: var(--text-lead);
+    max-width: 34ch;
+  }
+  .profiles { display: grid; gap: 36px; }
+  .profiles article {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 12px clamp(20px, 2.5vw, 40px);
+    align-content: center;
+  }
+  .identity { align-self: end; }
+  .identity h3 { font-size: clamp(24px, 2.15vw, 32px); }
+  .role { display: block; margin: 10px 0 0; }
+  figure {
+    grid-row: span 2;
+    align-self: center;
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  figure::before {
+    content: '';
+    position: absolute;
+    inset: 17% 0 0;
+    z-index: -1;
+    border-radius: var(--radius);
+    background: #e4a183;
+  }
+  figure img { height: auto; }
+  figcaption {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    background: rgb(35 26 21 / 82%);
+    color: white;
+    font: 11px/1.5 var(--font-mono);
+  }
+  @media (max-width: 1100px) {
+    .team-layout { grid-template-columns: 1fr; }
+    .team-intro .copy { margin: 20px 0 0; max-width: 55ch; }
+    .team-intro h2 { max-width: none; }
+    .profiles article { grid-template-columns: min(26%, 180px) 1fr; }
+  }
+  @media (max-width: 480px) {
+    .profiles article { grid-template-columns: 36% 1fr; column-gap: 16px; }
+    .profiles .copy { grid-column: 1 / -1; }
+    .identity { align-self: center; }
+    figure { grid-row: auto; }
+    .role { letter-spacing: .04em; }
+  }
+  .history { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 48px; }
+  .history .today { padding-right: 0; border-color: var(--orange); }
+  .today::before { box-shadow: 0 0 0 5px var(--orange-050); }
+  @media (prefers-reduced-motion: no-preference) {
+    .today::before {
+      z-index: 1;
+      animation: today-pulse 3.2s ease-out infinite;
+    }
+    .today::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 40%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--orange), #ffa579, transparent);
+      filter: drop-shadow(0 0 4px var(--orange));
+      pointer-events: none;
+      animation: today-sweep 3.2s ease-in-out infinite;
+    }
+  }
+  @keyframes today-pulse {
+    0%, 65%, 100% { box-shadow: 0 0 0 5px var(--orange-050), 0 0 0 0 transparent; }
+    15% { box-shadow: 0 0 0 5px var(--orange-050), 0 0 6px 5px rgb(196 89 58 / 42%); }
+    60% { box-shadow: 0 0 0 5px var(--orange-050), 0 0 8px 15px transparent; }
+  }
+  @keyframes today-sweep {
+    0%, 12% { transform: translateX(0); opacity: 0; }
+    25%, 55% { opacity: 1; }
+    76%, 100% { transform: translateX(150%); opacity: 0; }
+  }
+  .today h3, .today a { color: var(--orange-600); }
+  .today a { display: inline-block; margin-top: 12px; font-size: var(--text-body); font-weight: 600; }
+  .today a:hover { text-decoration: underline; }
   .history li { position: relative; border-top: 1px solid var(--line); padding: 24px 24px 0 0; }
   .history li::before {
     content: '';
@@ -106,11 +224,14 @@ const { glance, team, journey } = text.about;
   @media (max-width: 900px) {
     .split { grid-template-columns: 1fr; gap: 24px; }
     .workshop { aspect-ratio: 2; }
+    .detail { width: 20%; left: -2%; }
+    .opening { gap: 32px; }
   }
   @media (max-width: 720px) {
-    .history { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+    .principles { grid-template-columns: 1fr; gap: 14px; }
+    .detail { width: 26%; border-width: 4px; }
+    .history { grid-auto-flow: row; grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
     .history li { padding: 20px 0 0; }
-    .photos img { aspect-ratio: .72; }
     .workshop { aspect-ratio: 1.35; }
   }
 </style>

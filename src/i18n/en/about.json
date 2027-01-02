@@ -3,34 +3,30 @@
     "title": "About Gotaj — ceramic former maker in Malaysia",
     "description": "Gotaj makes ceramic formers and moulds to specification in Selangor, Malaysia, for the glove industry and specialised industrial applications."
   },
-  "hero": {
-    "title": "About Gotaj",
-    "intro": "At Gotaj, we design and make ceramic glove formers in Selangor, Malaysia. Since 2001, we’ve worked with glove makers to rethink what a former can do."
-  },
   "glance": {
-    "eyebrow": "Who we are",
     "title": "Curiosity shapes <accent>everything we make.</accent>",
-    "intro": "At Gotaj, innovation begins with a willingness to question how things are done and imagine how they could be done better.",
+    "intro": "At Gotaj, we’ve made ceramic glove formers in Selangor, Malaysia, since 2001. We still ask the same question with every design. What else could this former do?",
     "principles": [
       {
         "lead": "Think differently.",
-        "text": "We look beyond conventional approaches to uncover new possibilities in ceramic manufacturing."
+        "text": "We ask glove makers which part of their daily routine they’d change and why."
       },
       {
         "lead": "Experiment with purpose.",
-        "text": "We explore materials, designs and manufacturing techniques to turn ideas into working solutions."
+        "text": "We try different shapes, materials and finishes, then make a sample to test on the line."
       },
       {
         "lead": "Refine continuously.",
-        "text": "We work closely with glove manufacturers to test, learn and improve with every iteration."
+        "text": "Glove makers tell us what changed during the trial. We use their feedback to refine the next sample."
       }
     ],
     "alt": "Illustration of a technician inspecting a ceramic glove former"
   },
   "team": {
     "eyebrow": "Our team",
-    "title": "From the dipping line <accent>to our workshop.</accent>",
-    "intro": "Matthew Tee brings the glove maker’s perspective into the workshop. Gary Goh brings three decades of experience turning ideas into ceramic formers.",
+    "title": "Meet the people <accent>behind Gotaj.</accent>",
+    "intro": "At Gotaj, we draw on more than 25 years of ceramic manufacturing experience. Our design and production teams work together to tailor the shape, texture and coating of each custom former to the glove maker’s requirements.",
+    "placeholder": "Placeholder",
     "members": [
       {
         "name": "Gary Goh",
@@ -40,13 +36,13 @@
       {
         "name": "Matthew Tee",
         "role": "Sales and Marketing",
-        "text": "Matthew works with glove makers from the first conversation through sample trials. He shares their feedback with the workshop so the team can refine the design around real production conditions."
+        "text": "Matthew works with glove makers from the first conversation through sample trials. He shares their trial results with our manufacturing team so they can refine the design together."
       }
     ]
   },
   "journey": {
     "eyebrow": "Our journey",
-    "title": "From Klang <accent>to Kapar.</accent>",
+    "title": "How Gotaj <accent>keeps growing.</accent>",
     "stops": [
       {
         "date": "2000–2001",
@@ -60,7 +56,12 @@
         "date": "2017–2020",
         "text": "We developed the Birkin pattern for better grip in 2017 and launched coloured formers in 2019. In July 2020, we established a second plant in Kapar."
       }
-    ]
+    ],
+    "today": {
+      "title": "Today",
+      "text": "We work with glove makers to test new designs on their lines. Our far-infrared former tackles a familiar challenge — latex and nitrile slipping during dipping.",
+      "link": "Explore the FIR Former"
+    }
   },
   "network": {
     "eyebrow": "Global footprint",
@@ -91,7 +92,7 @@
     }
   },
   "cta": {
-    "title": "Talk to <accent>the factory.</accent>",
+    "title": "Talk to <accent>our team.</accent>",
     "text": "What would you change about the former you use today? Send us a drawing, photo or sample so we can review the shape and finish with you."
   }
 }
