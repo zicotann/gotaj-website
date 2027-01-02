@@ -1,5 +1,4 @@
 ---
-import ImagePlaceholder from './ImagePlaceholder.astro';
 import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { contact } from '../data/site';
@@ -101,7 +100,7 @@ const { intentLabel, intents } = text.common.request;
           <li>{visit.address}</li>
           <li><span>{visit.hours}</span> <Note id="contact.hours" /></li>
         </ul>
-        <div class="info__map"><ImagePlaceholder note={visit.map} ratio="16 / 7" /></div>
+        <img class="info__photo" src="/images/contact-factory.webp" alt={visit.photo} width="1200" height="525" loading="lazy" />
       </div>
     </aside>
   </div>
@@ -345,7 +344,13 @@ const { intentLabel, intents } = text.common.request;
 
   .info__list a:hover { color: var(--orange-600); }
 
-  .info__map { margin-top: 18px; }
+  .info__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 18px;
+    border-radius: var(--radius-sm);
+  }
 
   @media (max-width: 900px) {
     .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }

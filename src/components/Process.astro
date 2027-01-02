@@ -8,10 +8,10 @@ const t = text.home.process;
 const { requestQuote } = text.common.actions;
 
 const steps = [
-  { ...t.steps.send, img: 'process-3.jpg' },
-  { ...t.steps.model, img: 'process-2.jpg' },
-  { ...t.steps.trial, img: 'former-3.jpg' },
-  { ...t.steps.production, img: 'process-4.jpg' },
+  { ...t.steps.send, img: 'process-send-sample.webp' },
+  { ...t.steps.model, img: 'process-modelling.webp' },
+  { ...t.steps.trial, img: 'process-sample.webp' },
+  { ...t.steps.production, img: 'process-production.webp' },
 ];
 ---
 
@@ -40,7 +40,7 @@ const steps = [
       {steps.map((s, i) => (
         <article class="step" id={`step-${i + 1}`} data-step={i}>
           <div class="step__img">
-            <img src={`/images/${s.img}`} alt="" width="1200" height="720" loading="lazy" />
+            <img src={`/images/${s.img}`} alt="" width="1290" height="600" loading="lazy" />
             <span class="step__tag">{fill(t.stepLabel, { number: i + 1 })}</span>
           </div>
           <h3 class="step__title">{s.title}</h3>
