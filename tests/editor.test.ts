@@ -8,7 +8,8 @@ import { ANSWERS, applyChanges, NOTES, readAll, TEXT_FILES, textPath, type Files
 
 const paths = [NOTES, ANSWERS, ...TEXT_FILES.map((f) => textPath('en', f))];
 const load = (): Files => ({ ...Object.fromEntries(paths.map((p) => [p, JSON.parse(readFileSync(p, 'utf8'))])), [ANSWERS]: {} });
-const TITLE = 'about.glance.title'; // "Who we <accent>are.</accent>"
+const TITLE = 'about.glance.title';
+const originalTitle = readAll(load(), 'en').texts[TITLE];
 
 test('every text on the site passes its own rules', () => {
   for (const [key, text] of Object.entries(readAll(load(), 'en').texts)) assert.equal(checkText(text, text), null, key);
@@ -48,7 +49,7 @@ test('text rules', () => {
 
 test('changes text, answers a gap, confirms a sample', () => {
   const result = applyChanges(load(), 'en', [
-    { key: TITLE, from: 'Who we <accent>are.</accent>', to: 'Who <accent>we are.</accent>' },
+    { key: TITLE, from: originalTitle, to: 'Who <accent>we are.</accent>' },
     { key: 'note:contact.replyTime', from: null, to: 'Within 2 days ' },
     { key: 'note:about.forming', from: null, to: true },
   ]);
@@ -61,7 +62,7 @@ test('changes text, answers a gap, confirms a sample', () => {
 test('refuses a text somebody else changed, and unknown or unsafe keys', () => {
   const conflict = applyChanges(load(), 'en', [{ key: TITLE, from: 'Old <accent>x</accent>', to: 'New <accent>x</accent>' }]);
   assert.ok(!conflict.ok);
-  assert.deepEqual(conflict.conflicts, [{ key: TITLE, current: 'Who we <accent>are.</accent>' }]);
+  assert.deepEqual(conflict.conflicts, [{ key: TITLE, current: originalTitle }]);
   for (const key of ['about.nope', 'about', 'package.name', 'about.__proto__.x', 'about.constructor.name', '../x.y', 'note:nope', 'note:__proto__']) {
     const result = applyChanges(load(), 'en', [{ key, from: 'a', to: 'b' }]);
     assert.ok(!result.ok && result.invalid[0].problem === 'unknown', key);
@@ -70,8 +71,8 @@ test('refuses a text somebody else changed, and unknown or unsafe keys', () => {
 
 test('another language stores its own text and falls back to English', () => {
   const files = load();
-  assert.equal(readAll(files, 'ms').texts[TITLE], 'Who we <accent>are.</accent>');
-  const result = applyChanges(files, 'ms', [{ key: TITLE, from: 'Who we <accent>are.</accent>', to: 'Siapa <accent>kami.</accent>' }]);
+  assert.equal(readAll(files, 'ms').texts[TITLE], originalTitle);
+  const result = applyChanges(files, 'ms', [{ key: TITLE, from: originalTitle, to: 'Siapa <accent>kami.</accent>' }]);
   assert.ok(result.ok);
   assert.deepEqual(JSON.parse(result.changed[textPath('ms', 'about')]), { glance: { title: 'Siapa <accent>kami.</accent>' } });
 });
@@ -106,7 +107,7 @@ beforeEach(() => {
 const ask = (init: RequestInit & { passcode?: string } = {}, query = '?lang=en') =>
   handler(new Request(`https://x.test/api/editor${query}`, { ...init, headers: { 'x-editor-passcode': init.passcode ?? PASSCODE } }));
 const post = (body: unknown) => ask({ method: 'POST', body: JSON.stringify(body) }, '');
-const edit = { key: TITLE, from: 'Who we <accent>are.</accent>', to: 'Who <accent>we are.</accent>' };
+const edit = { key: TITLE, from: originalTitle, to: 'Who <accent>we are.</accent>' };
 
 test('needs the passcode, and does nothing without one', async () => {
   assert.equal((await ask({ passcode: 'wrong' })).status, 401);
