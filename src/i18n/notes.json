@@ -81,27 +81,5 @@
   "innovations": {
     "coatingReport": "gap: measured coating report",
     "firResults": "gap: FIR trial results"
-  },
-  "results": {
-    "cases": {
-      "diluted-cleaning-agent": {
-        "date": "gap: date"
-      },
-      "worn-cleaning-brushes": {
-        "date": "gap: date"
-      },
-      "anti-stick-agent-residue": {
-        "date": "gap: date"
-      },
-      "chemical-dosage-by-size": {
-        "date": "gap: date"
-      },
-      "longer-cleaning-agent-life": {
-        "date": "gap: date"
-      },
-      "locally-mixed-chemicals": {
-        "date": "gap: date"
-      }
-    }
   }
 }
