@@ -4,7 +4,7 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import Cart from '../../components/Cart.astro';
 import { languagePaths, useI18n } from '../../i18n';
-import { countryNames } from '../../data/countries';
+import { countryOptions } from '../../data/countries';
 import { contact } from '../../data/site';
 
 export function getStaticPaths() {
@@ -89,7 +89,7 @@ const requests = [
             <label class="country">{t.country}
               <select name="country" autocomplete="country-name" required>
                 <option value="" disabled selected>{t.chooseCountry}</option>
-                {countryNames(language).map(name => <option value={name}>{name}</option>)}
+                {countryOptions(language).map(({ value, name }) => <option value={value}>{name}</option>)}
               </select>
             </label>
           </div>

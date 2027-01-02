@@ -11,7 +11,12 @@ SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC
 VN VU WF WS YE YT ZA ZM ZW
 `.trim().split(/\s+/);
 
-export function countryNames(language: string) {
+/** `name` is shown in the page's language. `value` is always English, so sales gets the same name from every language. */
+export function countryOptions(language: string) {
   const names = new Intl.DisplayNames(language, { type: 'region' });
-  return codes.map(code => names.of(code) ?? code).sort(new Intl.Collator(language).compare);
+  const english = new Intl.DisplayNames('en', { type: 'region' });
+  const { compare } = new Intl.Collator(language);
+  return codes
+    .map(code => ({ value: english.of(code) ?? code, name: names.of(code) ?? code }))
+    .sort((a, b) => compare(a.name, b.name));
 }
