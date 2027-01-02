@@ -2,6 +2,7 @@
 import Choices from './Choices.astro';
 import FormerImage from './FormerImage.astro';
 import FormerSpecs from './FormerSpecs.astro';
+import { formerImages, type FormerId } from '../data/formers';
 import { specs, type SpecId } from '../data/specs';
 import { useI18n } from '../i18n';
 import { fill } from '../i18n/format';
@@ -9,22 +10,8 @@ import { fill } from '../i18n/format';
 const { text } = useI18n(Astro.url);
 const t = text.formers.range;
 
-type Former = { id: keyof typeof t.items; img: string };
-
-const general: Former[] = [
-  { id: 'examination', img: 'former-examination.webp' },
-  { id: 'surgical', img: 'former-surgical.webp' },
-  { id: 'electrical', img: 'former-electrical.webp' },
-  { id: 'household', img: 'former-household.webp' },
-  { id: 'pvc', img: 'former-pvc.webp' },
-  { id: 'industrial', img: 'former-industrial.webp' },
-];
-
-const niche: Former[] = [
-  { id: 'rubberShoes', img: 'former-rubber-shoes.webp' },
-  { id: 'cattleHoof', img: 'former-cattle-hoof.webp' },
-  { id: 'miniHand', img: 'former-mini-hand.webp' },
-];
+const general: FormerId[] = ['examination', 'surgical', 'electrical', 'household', 'pvc', 'industrial'];
+const niche: FormerId[] = ['rubberShoes', 'cattleHoof', 'miniHand'];
 
 const groups = [
   { key: 'general', items: general },
@@ -65,12 +52,12 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
 
     {groups.map((group) => (
       <div class="range__grid" data-panel={group.key} hidden={group.key !== 'general'}>
-        {group.items.map(({ id, img }) => {
+        {group.items.map((id) => {
           const former = t.items[id];
           return (
             <article class="card" id={`former-${id}`} data-name={`${former.name} ${former.text} ${former.use}`.toLowerCase()}>
               <div class="card__img">
-                <FormerImage file={img} alt={former.name} fallbackClass="card__glove" />
+                <FormerImage file={formerImages[id]} alt={former.name} fallbackClass="card__glove" />
               </div>
               <div class="card__body">
                 <h2 id={`name-${id}`} class="card__name">{former.name}</h2>
@@ -91,7 +78,7 @@ const hasSpecs = (id: string): id is SpecId => id in specs;
       </div>
     ))}
 
-    {general.map((f) => hasSpecs(f.id) && <FormerSpecs id={f.id} name={t.items[f.id].name} />)}
+    {general.map((id) => hasSpecs(id) && <FormerSpecs id={id} name={t.items[id].name} />)}
 
   </div>
 </section>

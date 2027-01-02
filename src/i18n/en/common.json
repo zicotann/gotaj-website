@@ -107,7 +107,6 @@
   },
   "basket": {
     "name": "My selection",
-    "title": "Selected formers",
     "buttonEmpty": "My selection, empty",
     "button": {
       "one": "My selection, {count} former",
@@ -118,15 +117,13 @@
       "other": "{count} formers selected"
     },
     "close": "Close selection",
-    "empty": "No formers selected yet.",
-    "emptyHint": "Select formers to discuss with us or include in a quote.",
+    "empty": "See a former you like? Add it here and we’ll take it from there.",
     "browse": "Browse formers",
-    "clear": "Clear selection",
-    "clearConfirm": "Remove all selected formers?",
+    "addMore": "Add more formers",
     "removeItem": "Remove {name}",
-    "remove": "Remove",
     "view": "View selection",
-    "chat": "Chat with us"
+    "chat": "Chat with us",
+    "orChat": "or chat with us"
   },
   "request": {
     "intentLabel": "I would like to",
