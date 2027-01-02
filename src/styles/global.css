@@ -502,7 +502,7 @@ button {
 }
 .sales-choose { font-size: var(--text-small); line-height: 20px; }
 .sales-external { color: var(--muted); }
-.sales-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); margin-block: 8px; row-gap: 8px; }
+.sales-apps { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 8px; row-gap: 8px; }
 .sales-channel {
   display: flex;
   flex-direction: column;
@@ -521,6 +521,7 @@ button {
 [data-channel=telegram] .sales-icon { color: #209ed9; }
 [data-channel=line] .sales-icon { color: #06b951; }
 [data-channel=viber] .sales-icon { color: #7360f2; }
+[data-channel=zalo] .sales-icon { color: #0068ff; }
 [data-channel=email] .sales-icon, .sales-call { color: var(--orange-600); }
 .sales-footer { border-top: 1px solid var(--line); padding-top: 4px; gap: 8px; }
 .sales-clock { flex-wrap: wrap; gap: 0 8px; font-weight: 400; }
@@ -530,6 +531,7 @@ button {
 .sales-call { min-height: 44px; flex: none; }
 .sales-call:hover { text-decoration: underline; }
 .sales-secondary { width: 100%; min-height: 48px; gap: 10px; padding-inline: 12px; }
+.sales-status { font-weight: 600; }
 .sales-id, .sales-draft { user-select: all; overflow-wrap: anywhere; white-space: pre-wrap; }
 .sales-id { padding: 12px; border: 0; font: var(--text-base)/24px var(--font-mono); }
 
@@ -540,9 +542,7 @@ button {
   .sales-head { padding-top: 8px; }
   .sales-grip { display: block; width: 40px; height: 4px; margin: 0 auto 12px; border-radius: var(--radius-pill); background: var(--line); }
   .sales-input, .sales-message { font-size: var(--text-base); line-height: 24px; }
-  /* Six labels fit once the sheet has 340px inside its padding. */
   @container (width < 380px) {
-    .sales-apps { grid-template-columns: repeat(3, 1fr); }
     .sales-channel { font-size: 11px; line-height: 16.5px; }
   }
 }

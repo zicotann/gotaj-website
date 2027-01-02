@@ -46,6 +46,8 @@
     "other": "Other ceramic shapes",
     "otherText": "Hi Matthew, I need a ceramic shape other than glove formers. Could you make it?",
     "paste": "Copy your message and paste it into the app.",
+    "messageCopied": "Message copied. Paste it into the chat.",
+    "idCopied": "WeChat ID copied. Copy your message again before you paste it.",
     "launch": "Open app"
   },
   "brand": {
