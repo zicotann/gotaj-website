@@ -1,6 +1,5 @@
 // Case studies. Each entry makes one row on /results and one page at /results/<slug>.
 // All wording is in i18n/<language>/results.json under cases.<slug>.
-// The "gap" tags are in i18n/notes.json under results.cases.<slug>.
 import type { Text } from '../i18n';
 
 type Slug = keyof Text['results']['cases'];
@@ -24,7 +23,7 @@ interface CaseData {
   topic: Topic;
   /** file in public/images/cases */
   image?: string;
-  /** e.g. 'Dec 2026'. Shows a "gap" tag until it is filled in */
+  /** e.g. 'Dec 2026'. Nothing shows until it is filled in */
   date?: string;
 }
 

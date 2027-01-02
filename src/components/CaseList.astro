@@ -1,7 +1,6 @@
 ---
 // Top of the Results page: every case study, with topic tabs, sorting and a list / grid switch.
 import ImagePlaceholder from './ImagePlaceholder.astro';
-import Note from './Note.astro';
 import Rich from './Rich.astro';
 import { getCases } from '../data/cases';
 import { useI18n } from '../i18n';
@@ -55,7 +54,7 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
           <div class="case-row__img">{c.image ? <img class="case-row__photo" src={c.image} alt="" loading="lazy" /> : <ImagePlaceholder note={c.title} ratio="16 / 10" />}</div>
           <div class="case-row__meta">
             <span class="case-row__topic">{t.topics[c.topic]}</span>
-            {c.date ? <span class="case-row__date">{c.date}</span> : <Note id={`results.cases.${c.slug}.date`} answerClass="case-row__date" />}
+            {c.date && <span class="case-row__date">{c.date}</span>}
           </div>
           <div class="case-row__body">
             <h2 class="case-row__title">
@@ -212,7 +211,8 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
   .case-row {
     position: relative;
     display: grid;
-    grid-template-columns: 23% minmax(0, 1fr);
+    grid-template-columns: 148px minmax(0, 1fr);
+    column-gap: 24px;
     padding: 40px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -233,12 +233,21 @@ const topics = ['all' as const, ...new Set(cases.map((c) => c.topic))];
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
-    padding-top: 4px;
+    gap: 10px;
     font-size: var(--text-small);
   }
 
-  .case-row__topic { font-weight: 500; }
+  .case-row__topic {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--orange-050);
+    color: var(--orange-600);
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
   .case-row__date { color: var(--muted); }
 
   .case-row__title {
