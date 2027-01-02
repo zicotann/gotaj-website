@@ -159,7 +159,7 @@ function OmnichannelChat() {
   useEffect(() => {
     function launch(event: MouseEvent) {
       const source = (event.target as Element).closest<HTMLElement>('[data-chat]')?.dataset.chat;
-      if (source === 'selection' || source === 'rework') openInquiry(source);
+      if (source === 'selection' || source === 'rework' || source === 'other') openInquiry(source);
     }
     document.addEventListener('click', launch);
     return () => document.removeEventListener('click', launch);
@@ -172,13 +172,13 @@ function OmnichannelChat() {
   const photo = product?.coverImage || service?.heroImage;
   const key = selected.length ? JSON.stringify(selected) : product || service ? inquiry?.type + ':' + (product?.id ?? service?.id) : inquiry?.type ?? 'general';
   const topics = selected.length ? ['selection','spec','sample','quote']
-    : inquiry?.type === 'rework' ? ['rework','quote','engineer']
+    : inquiry?.type === 'rework' || inquiry?.type === 'other' ? [inquiry.type,'quote','engineer']
     : service ? ['custom','quote','engineer'] : item ? ['sample','quote','spec'] : ['general','quote','spec'];
   const draft = drafts[key] ?? { topic: topics[0] };
   const update = (change: Partial<Draft>) => setDrafts(prev => ({ ...prev, [key]: { ...draft, ...change } }));
   const intro = label(draft.topic + 'Text');
   const initial = selected.length ? [intro, ...selected.map(name => '• ' + name)].join('\n')
-    : inquiry?.type === 'rework' && draft.topic !== 'rework' ? label('rework') + ' — ' + intro : intro;
+    : (inquiry?.type === 'rework' || inquiry?.type === 'other') && draft.topic !== inquiry.type ? label(inquiry.type) + ' — ' + intro : intro;
   const message = draft.edits?.[draft.topic] ?? initial;
   const nameError = attempted && !name.trim();
   const messageError = attempted && !message.trim();

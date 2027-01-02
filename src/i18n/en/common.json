@@ -43,6 +43,8 @@
     "selectionText": "Hi Matthew, could you tell me more about these formers?",
     "rework": "Reworking",
     "reworkText": "Hi Matthew, could you recoat my existing formers? What details do you need?",
+    "other": "Other ceramic shapes",
+    "otherText": "Hi Matthew, I need a ceramic shape other than glove formers. Could you make it?",
     "paste": "Copy your message and paste it into the app.",
     "launch": "Open app"
   },
