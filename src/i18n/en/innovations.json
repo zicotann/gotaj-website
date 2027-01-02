@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Innovations: Green Formers, dipped coating and more — Gotaj",
-    "description": "See residue on Green Formers, compare dipped and spray-on coating under a microscope, and explore our Crackle texture and FIR Former."
+    "description": "Cut production costs with Green Formers, compare dipped and spray-on coating under a microscope, and explore our Crackle texture and FIR Former."
   },
   "hero": {
     "title": "We improve <br/>what matters.",
@@ -17,12 +17,11 @@
     "fir": "FIR Former"
   },
   "links": {
-    "relatedCase": "Related case study",
     "allCases": "See all case studies on Results"
   },
   "greenFormers": {
     "title": "<green>Green</green> Formers",
-    "intro": "Green Formers are ceramic formers coloured green so leftover production residue is easier to see during the cleaning.",
+    "intro": "Green Formers help you cut production costs. Their colour makes leftover residue easy to see, so your team can fix a problem before it becomes waste.",
     "white": {
       "title": "White former",
       "text": "The residue cannot be seen. Cleaning can look complete when it is not.",
@@ -35,12 +34,26 @@
     },
     "why": {
       "title": "Why a colour works",
-      "text": "Coagulant and slurry residue is white, so it is hard to see on a white former. On green, the contrast shows it."
+      "text": "Coagulant and slurry residue is white. On a white former it blends in, so a former can look clean and go back into production with residue still on it. Green gives your team something to see, and a problem you can see is one you can fix early.",
+      "contrast": {
+        "title": "The contrast shows it",
+        "text": "White residue stands out against green, even when it is only a thin streak or a small patch."
+      },
+      "check": {
+        "title": "Your team checks by eye",
+        "text": "Residue can be spotted on the line, without waiting for rejected gloves to reveal it."
+      },
+      "clue": {
+        "title": "Where it shows is a clue",
+        "text": "On one client's line, residue only on sizes L and XL showed that those sizes needed a different setting."
+      }
     },
-    "chemicals": {
-      "title": "Fewer chemical changes",
-      "text": "Because residue shows on a Green Former, one client could see how long its cleaning agent stayed effective. It went from changing the agent every 48 hours to every 13 days, 11 extra days per cycle.",
-      "summary": "<strong>What it shows:</strong> you can monitor the cleaning bath and make it last longer. Savings depend on your line."
+    "savings": {
+      "title": "How it cuts your costs",
+      "rejects": "<strong>Fewer rejected gloves:</strong> when rejects rise, visible residue helps your team find the cause and fix it sooner.",
+      "maintenance": "<strong>Maintenance at the right time:</strong> residue shows when cleaning brushes are worn, so you can adjust them in good time.",
+      "materials": "<strong>Materials that last longer:</strong> replace them when they stop working, not by guesswork. For example, one client now uses its cleaning agent for <link>13 days instead of 2</link>.",
+      "note": "Savings depend on your line."
     },
     "pairNote": "Both formers were filmed on the same client line.",
     "video": {

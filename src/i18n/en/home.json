@@ -54,18 +54,24 @@
   "greenFormer": {
     "eyebrow": "A Gotaj innovation",
     "title": "<green>One colour</green> <br/>reveals all.",
-    "text": "Residue that hides on a white former shows up on our Green Former, while your line is running.",
+    "text": "Residue that hides on a white former shows up on our Green Former. Your team can fix the cause early, before it costs you gloves, time and materials.",
     "whiteAlt": "White ceramic hand former on a stone base; residue is hard to see",
     "greenAlt": "The same former in green ceramic; white residue streaks are clearly visible",
     "whiteTag": "White former",
     "greenTag": "Green former",
     "sliderLabel": "Compare white and green former",
     "chart": {
-      "title": "Time between cleaning chemical changes",
+      "title": "A <green>cost-saving tool</green> for your line",
+      "text": "It helps you cut costs in several ways, from fewer rejected gloves to materials that last longer.",
+      "tag": "One way it saves",
+      "example": "85% lower cleaning agent cost",
+      "measure": "How long one batch of cleaning agent lasts",
       "white": "White",
-      "whiteValue": "Every 2 days",
+      "whiteValue": "2 days",
       "green": "Green",
-      "greenValue": "Every 13 days"
+      "greenValue": "13 days",
+      "note": "Result from one client's line. Savings depend on your line.",
+      "link": "See the case study for this saving"
     },
     "link": "See how it works"
   },

@@ -43,17 +43,30 @@ const t = text.home.greenFormer;
 
       <div class="chart">
         <div class="chart__head">
-          <strong>{t.chart.title}</strong>
+          <h3 class="chart__title"><Rich text={t.chart.title} /></h3>
+          <p class="chart__text">{t.chart.text}</p>
+        </div>
+        <div class="chart__example">
+          <p class="chart__tag">{t.chart.tag}</p>
+          <h4 class="chart__claim">{t.chart.example}</h4>
+          <p class="chart__measure">{t.chart.measure}</p>
         </div>
         <div class="chart__row">
           <span class="chart__label">{t.chart.white}</span>
           {/* bars are to scale: 2 of 13 days. The short bar has its value beside it */}
-          <div class="chart__track"><span class="chart__bar chart__bar--white" style="width:14.8%"></span><span class="chart__value">{t.chart.whiteValue}</span></div>
+          <div class="chart__track"><span class="chart__bar chart__bar--white" style="width:15.4%"></span><span class="chart__value">{t.chart.whiteValue}</span></div>
         </div>
         <div class="chart__row">
           <span class="chart__label">{t.chart.green}</span>
-          <div class="chart__track"><span class="chart__bar chart__bar--green" style="width:96%">{t.chart.greenValue}</span></div>
+          <div class="chart__track"><span class="chart__bar chart__bar--green" style="width:100%">{t.chart.greenValue}</span></div>
         </div>
+        <p class="chart__note">
+          {t.chart.note}
+          <a class="chart__link" href={path('/results/longer-cleaning-agent-life')}>
+            <span>{t.chart.link}</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
+          </a>
+        </p>
       </div>
 
       <a href={path('/innovations#green-formers')} class="hides__link">
@@ -231,17 +244,49 @@ const t = text.home.greenFormer;
     box-shadow: var(--shadow-sm);
   }
 
-  .chart__head {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: var(--text-small);
-    color: var(--muted);
-    margin-bottom: 14px;
+  .chart__title {
+    font-size: var(--title);
+    font-variation-settings: 'wdth' 110;
+    line-height: 1.25;
   }
 
-  .chart__head strong { color: var(--ink); font-weight: 600; }
+  .chart__text {
+    margin-top: 8px;
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* one saving, set apart from the statement above it */
+  .chart__example {
+    margin-block: 18px 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .chart__tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--green-050);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--green-600);
+  }
+
+  .chart__claim {
+    margin-top: 12px;
+    font-size: var(--title-small);
+    font-variation-settings: 'wdth' 108;
+    line-height: 1.3;
+  }
+
+  .chart__measure {
+    margin-top: 4px;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
 
   .chart__row {
     display: grid;
@@ -281,6 +326,30 @@ const t = text.home.greenFormer;
 
   .chart__bar--white { padding-right: 0; background: #ead7c5; }
   .chart__bar--green { background: var(--green); color: #fff; }
+
+  .chart__note {
+    margin-top: 14px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .chart__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--green-600);
+  }
+
+  .chart__link span {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .chart__link svg { transition: transform 0.2s ease; }
+  .chart__link:hover svg { transform: translate(2px, -2px); }
 
   .hides__link {
     display: inline-flex;
